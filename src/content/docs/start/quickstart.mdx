@@ -1,0 +1,37 @@
+---
+title: "Quick start: Docker"
+description: "Run ScribeWorks on one machine with Docker Compose."
+---
+
+import { image } from '@/config/site';
+
+ScribeWorks ships as one container image, <code>{image}</code>, with the web app and the API inside. Data is a SQLite file on a volume.
+
+1. Save this as `docker-compose.yml`:
+
+   ```yaml
+   services:
+     scribeworks:
+       image: ghcr.io/scribeworksapp/scribeworks:latest
+       ports:
+         - "8080:8080"
+       environment:
+         - SCRIBEWORKS_API_TOKEN=${SCRIBEWORKS_API_TOKEN}
+       volumes:
+         - scribeworks-data:/data
+
+   volumes:
+     scribeworks-data:
+   ```
+
+2. Pick a token and start it:
+
+   ```sh
+   SCRIBEWORKS_API_TOKEN=$(openssl rand -hex 24) docker compose up -d
+   ```
+
+3. Check it is up: `curl http://localhost:8080/health` answers `{"status":"ok", ...}`.
+
+Keep the volume on a local disk. SQLite can corrupt its file on a network share (NFS, SMB).
+
+See the [configuration reference](/start/configuration/) for every setting.

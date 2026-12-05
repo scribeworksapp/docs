@@ -1,0 +1,22 @@
+---
+title: ScribeWorks documentation
+description: Set up and run ScribeWorks on your own infrastructure.
+template: splash
+hero:
+  tagline: Open source, and yours to run on your own infrastructure.
+  actions:
+    - text: What is ScribeWorks
+      link: /start/overview/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/scribeworksapp/scribeworks
+      icon: external
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <LinkCard title="Start here" description="What ScribeWorks is and how to run it with Docker." href="/start/overview/" />
+  <LinkCard title="Configuration" description="Every setting the server reads." href="/start/configuration/" />
+</CardGrid>

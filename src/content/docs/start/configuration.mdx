@@ -1,0 +1,13 @@
+---
+title: "Configuration reference"
+description: "The environment variables the ScribeWorks server reads."
+---
+
+| Variable | What |
+|---|---|
+| `SCRIBEWORKS_API_TOKEN` | Bearer token for `/api`. Unset means fail closed: everything but `/health` answers 401. |
+| `SCRIBEWORKS_API_EXTRA_TOKENS` | Comma-separated further tokens, one per other caller, so each can be rotated alone. |
+| `SCRIBEWORKS_DB_PATH` | The SQLite file. Default `/data/scribe-works.db`. |
+| `SCRIBEWORKS_SEQ_URL`, `SCRIBEWORKS_SEQ_API_KEY` | Also send logs to Seq when set. Logs always go to the console. |
+
+`GET /health` needs no token and reports the version and commit the image was built from.
