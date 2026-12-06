@@ -11,7 +11,7 @@ ScribeWorks calls one endpoint that speaks the OpenAI chat API. It sends `POST {
 
 The server never sends audio to the model, only transcript text, the recording's title and the instructions. If the endpoint is a cloud service, that text goes to it. Settings › Summaries shows everyone on the server where it goes. To keep it all on your own network, run the model yourself, as in the example below.
 
-Each request must be answered within 2 minutes, or the summary fails with "didn't answer within 2 minutes".
+Each request has a time limit, 2 minutes unless you change it. A request that takes longer fails with "didn't answer within 2 minutes" (or whatever the limit is).
 
 ## Set it up
 
@@ -27,6 +27,7 @@ Open Settings › Summaries as an admin. Under Language model you will find thes
 | API key | Stored encrypted on the server and never shown again. Leave it empty for Ollama and llama.cpp. |
 | Model | The model name. The list comes from the endpoint once you press Test connection, and you can also type a name. |
 | Context window (tokens) | How much the model can read at once. Longer transcripts are split into parts that fit. Leave 8,192 if you aren't sure. |
+| Request timeout (seconds) | How long to wait for one answer, from 10 to 3,600. The default is 120. Raise it for a slow local model. |
 
 **Test connection** checks the endpoint before you save. Under Defaults, **Summarise automatically** turns summaries after each upload on or off (turn it off on a paid endpoint if you want people to ask for them). **Default for new people** sets Detect or a fixed template for people who haven't chosen. Existing recordings shows how many recordings have no summary and has **Summarise all**, which works through them one at a time in the background. You can stop it.
 
@@ -40,6 +41,7 @@ Press **Save**. New settings apply to new summaries. Summaries already made are 
 | `SCRIBEWORKS_LLM_API_KEY` | unset | The key for the endpoint. |
 | `SCRIBEWORKS_LLM_MODEL` | unset | The model name sent to the endpoint. |
 | `SCRIBEWORKS_LLM_CONTEXT_TOKENS` | the value in Settings, else `8192` | The model's context window in tokens. A value that isn't a whole number of at least 1 is ignored without a warning, and the field stays editable. |
+| `SCRIBEWORKS_LLM_TIMEOUT_SECONDS` | the value in Settings, else `120` | How long one request may take, in seconds. A value that isn't a whole number from 10 to 3600 is ignored, and the field stays editable. |
 
 A variable that is set and not blank wins over the web app and locks its field there. The field turns read-only and says which variable sets it. Change it in your compose file and restart. Blank values count as unset. The full list of server settings is in the [configuration reference](/start/configuration/).
 
@@ -79,13 +81,13 @@ volumes:
 
 What the flags do: `-hf` downloads the model from Hugging Face on first start and keeps it in the `llm-models` volume. `--alias` is the model name ScribeWorks sends, and `--jinja` uses the model's own chat template. `-c 8192` is the context size, and `-np 1` serves one request at a time. `-t 3` uses three CPU threads, which was the fastest setting on a 4-vCPU server (four was no faster). `-fa on` with the two `q8_0` flags keeps the context cache small. The image tag is a pinned llama.cpp release; pin one rather than following `server`, so an update doesn't change the model's behaviour under you. Don't publish the port: the `scribeworks` container reaches `llm` over the compose network.
 
-The ScribeWorks image does not include a model or this service. The image and flags are the ones a live ScribeWorks server runs with. Check that the Hugging Face repository is still there when you set it up. After it starts, open Settings › Summaries and press **Test connection**. If the model name in the list differs from the example, use the one in the list. If you set `SCRIBEWORKS_LLM_CONTEXT_TOKENS`, keep it no larger than `-c`.
+The ScribeWorks image does not include a model or this service. A live ScribeWorks server ran with this image and these flags. Check that the Hugging Face repository is still there when you set it up. After it starts, open Settings › Summaries and press **Test connection**. If the model name in the list differs from the example, use the one in the list. If you set `SCRIBEWORKS_LLM_CONTEXT_TOKENS`, keep it no larger than `-c`.
 
 ### How slow it is
 
 On a 4-vCPU, 8 GB server this model reads at about 10 tokens a second and writes at about 3.5 tokens a second. A recording takes a long time: an hour of speech takes tens of minutes. A model on a GPU, or a hosted one, is far faster.
 
-Each request has to finish within 2 minutes, so the size of a part matters. ScribeWorks cuts a transcript into parts of about 60% of the context window, and never more than 6,000 tokens of transcript. At 10 tokens a second, a full-size part takes several minutes to read, so on a CPU-only server like this one, summaries of long recordings fail with "didn't answer within 2 minutes". Lowering the context window makes each part smaller, but a part has to stay under roughly 1,000 tokens to finish in time, which makes for a lot of parts. Until that limit changes, a GPU or a hosted model is the dependable choice for long recordings.
+ScribeWorks cuts a transcript into parts of about 60% of the context window, and never more than 6,000 tokens of transcript. At 10 tokens a second, a full-size part takes about 8 minutes to read, far past the default 2-minute limit. On a CPU-only server like this one, set Request timeout to 900 seconds (15 minutes) or more, or `SCRIBEWORKS_LLM_TIMEOUT_SECONDS=900`. Summaries then finish, slowly. A GPU or a hosted model is much faster: the live server moved to OpenRouter for that reason.
 
 ## Clean-up uses the same AI model
 
