@@ -74,6 +74,7 @@ One OpenAI-compatible endpoint serves [summaries](/admin/summaries/) and clean-u
 | `SCRIBEWORKS_LLM_API_KEY` | unset | The key for the endpoint. A key saved through Settings is stored encrypted. |
 | `SCRIBEWORKS_LLM_MODEL` | unset | The model name sent to the endpoint. |
 | `SCRIBEWORKS_LLM_CONTEXT_TOKENS` | `8192` | The model's context window in tokens. A value that isn't a whole number of at least 1 is ignored without a warning. |
+| `SCRIBEWORKS_LLM_TIMEOUT_SECONDS` | `120` | How long one request to the model may take, in seconds. A value that isn't a whole number from 10 to 3600 is ignored. |
 
 With no base URL or no model, nothing is summarised or cleaned up.
 
