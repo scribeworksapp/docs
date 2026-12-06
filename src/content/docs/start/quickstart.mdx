@@ -45,7 +45,7 @@ SCRIBEWORKS_GOOGLE_CLIENT_ID=...
 SCRIBEWORKS_GOOGLE_CLIENT_SECRET=...
 ```
 
-- `SCRIBEWORKS_PUBLIC_URL` is the address people and phones type, with no path. Set it to exactly that. When the web app is opened at any other address, the pages load but live updates are refused with a 403, so screens stop refreshing. The repository's own example compose file defaults this to `http://localhost:8080`, which is why the file above refuses to start without it.
+- `SCRIBEWORKS_PUBLIC_URL` is the address people and phones type, with no path. Set it to exactly that: if the web app is opened at any other address, the pages load but live updates are refused with a 403, so screens stop refreshing. The repository's own example compose file defaults this to `http://localhost:8080`, which is why the file above refuses to start without it.
 - `SCRIBEWORKS_ADMIN_EMAIL` is your Google account's email. That person becomes the first admin on their first sign-in. Without it, nobody can approve the first person who signs in.
 
 ## 3. Start it
@@ -71,7 +71,7 @@ Phones need `https` to reach your server, and plain `http` is accepted only on y
 
 ## Optional: summaries
 
-Summaries and clean-up need a language model that speaks the OpenAI API: OpenRouter, OpenAI, Ollama, llama.cpp and the like. Without one, nothing is summarised. Add `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_MODEL` and, if the endpoint needs it, `SCRIBEWORKS_LLM_API_KEY` to the environment, or set them in the web app under Settings › Summaries. See [Run the summary model](/admin/summaries/).
+Summaries and clean-up need an AI model behind an OpenAI-compatible endpoint, such as OpenRouter, OpenAI, Ollama or llama.cpp. Without one, nothing is summarised. Add `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_MODEL` and, if the endpoint needs it, `SCRIBEWORKS_LLM_API_KEY` to the environment, or set them in the web app under Settings › Summaries. See [The AI model for summaries](/admin/summaries/).
 
 ## Next
 

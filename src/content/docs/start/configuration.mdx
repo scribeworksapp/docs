@@ -12,7 +12,7 @@ A few rules apply to every variable on this page:
 - Change a variable and restart the container.
 - Some settings can also be set in the web app, under Settings. Where an environment variable is set it wins and locks that field.
 
-`GET /health` needs no sign-in. It answers `{"status":"ok","version":"..."}`, where the version carries the commit the image was built from. Health checks and monitors can use it.
+`GET /health` needs no sign-in. It answers `{"status":"ok","version":"..."}`, where the version carries the commit the image was built from. Use it for health checks and monitors.
 
 ## Storage
 
@@ -52,7 +52,7 @@ If a reverse proxy or tunnel ends TLS in front of ScribeWorks, also set `ASPNETC
 |---|---|---|
 | `SCRIBEWORKS_PUBLIC_URL` | unset | The address people and phones use to reach the server, such as `https://scribe.example.com`. It builds sign-in redirects, invite links, share links, the links in webhook payloads and the MCP and OAuth addresses. |
 
-Unset, the server falls back to the scheme and host of each request. Set it in any real deployment, and set it to the address people actually type.
+Unset, the server falls back to the scheme and host of each request. Set it in any real deployment, to the address people actually type.
 
 It also decides who may open the live-updates connection. A browser whose `Origin` differs from this address gets a 403 on `/hubs`: pages load but screens stop updating by themselves. The example `docker-compose.yml` in the repository defaults it to `http://localhost:8080`, so a server opened by its LAN IP or another name hits this. The [quick start](/start/quickstart/) makes you set it. See [Live updates](/admin/live-updates/) for the proxy side.
 

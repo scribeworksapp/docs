@@ -17,17 +17,17 @@ ScribeWorks speaks MCP over Streamable HTTP. There is no token to paste: the age
 
 Open Settings › Agents on the web to copy the address, then add it to your client.
 
-- **Claude (claude.ai and the apps).** Open Settings › Connectors, choose Add custom connector, name it ScribeWorks and paste the address. Press Connect. A ScribeWorks window opens. Sign in and press Allow. Once it's added on claude.ai, the desktop and phone apps have it too.
-- **Claude Code.** Run:
+- Claude (claude.ai and the apps): open Settings › Connectors, choose Add custom connector, name it ScribeWorks and paste the address. Press Connect. A ScribeWorks window opens. Sign in and press Allow. Once it's added on claude.ai, the desktop and phone apps have it too.
+- Claude Code: run:
 
   ```sh
   claude mcp add --transport http scribeworks https://scribe.example.com/mcp
   ```
 
   Then run `/mcp` in Claude Code, pick scribeworks and choose Authenticate. Your browser opens. Sign in and press Allow. Add `--scope user` to use it in every project.
-- **Cursor.** Settings › Agents has an Add to Cursor link and a config snippet for `~/.cursor/mcp.json`. In Cursor Settings › MCP, scribeworks shows Needs login. Click it, sign in and press Allow.
-- **ChatGPT.** Open Settings › Apps and connectors, turn on developer mode under Advanced if your plan needs it, and choose Create. Name it ScribeWorks, paste the address and pick OAuth. Which plans allow custom connectors changes from time to time.
-- **Any other client** that supports Streamable HTTP and OAuth needs only the address.
+- Cursor: Settings › Agents has an Add to Cursor link and a config snippet for `~/.cursor/mcp.json`. In Cursor Settings › MCP, scribeworks shows Needs login. Click it, sign in and press Allow.
+- ChatGPT: open Settings › Apps and connectors, turn on developer mode under Advanced if your plan needs it, and choose Create. Name it ScribeWorks, paste the address and pick OAuth. Which plans allow custom connectors changes from time to time.
+- Any other client that supports Streamable HTTP and OAuth needs only the address.
 
 The client must be able to reach your server over the internet or your network, so the address has to work from where the agent runs. A hosted client such as claude.ai calls your server from outside, so it needs a public address.
 

@@ -135,7 +135,7 @@ A phone build and the server ship together: a phone built for this feature can't
 
 ## Block direct access
 
-Proxy sign-in is only as strong as the proxy. Make the server unreachable except through it: publish the container's port on the proxy's network only, or bind it to loopback, and firewall the rest. A session cookie lasts up to 14 days, so someone removed from your identity provider keeps access wherever the server can be reached directly. When someone leaves, disable them in Settings › People as well.
+ScribeWorks trusts the proxy, so make the server unreachable except through it: publish the container's port on the proxy's network only, or bind it to loopback, and firewall the rest. A session cookie lasts up to 14 days, so someone removed from your identity provider keeps access wherever the server can be reached directly. When someone leaves, disable them in Settings › People as well.
 
 ## Check it works
 

@@ -13,7 +13,7 @@ The app is built for Android and iOS. Builds go to testers through TestFlight an
 2. Tap **Sign in**. The app checks that the address is a ScribeWorks server, then opens your browser.
 3. Sign in there if you aren't already, check the page says you are signing in on your phone, and tap **Continue**. The browser hands you back to the app. If it doesn't, tap **Open the app**.
 
-The phone gets its own key for this server. It is not your Google password, and when your server uses an identity proxy the phone never sees your sign-in at all. The sign-in link lasts a few minutes. If it expires, start again; nothing was saved on the phone.
+The phone gets its own key for this server, not your Google password. With an identity proxy it never sees your sign-in at all. The sign-in link lasts a few minutes. If it expires, start again; nothing was saved on the phone.
 
 A new account waits until an admin approves it. Until then the app says so and nothing uploads. Once the admin approves you, the app notices by itself.
 
@@ -90,7 +90,7 @@ Nothing is lost. Recording, importing, copying from a Plaud and transcribing all
 
 ## Live updates
 
-While the app is open and you're signed in, it keeps a live connection to the server. The phone uses it for one thing: your account. When an admin approves you, the app moves on without a restart. When a phone is signed out on the web, the server ends its connection and the app returns to the sign-in screen. It doesn't show other server recordings live. See [Live updates](/admin/live-updates/) if you run the server.
+While the app is open and you're signed in, it keeps a live connection to the server. The phone uses it for one thing: your account. When an admin approves you, the app moves on without a restart. When a phone is signed out on the web, the server ends its connection and the app returns to the sign-in screen. Other recordings on the server don't update live on the phone. See [Live updates](/admin/live-updates/) if you run the server.
 
 ## Phones list on the web
 

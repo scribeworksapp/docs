@@ -7,7 +7,7 @@ ScribeWorks can work out who spoke when in a recording and show the transcript a
 
 ## What you need
 
-Speakers are found on the **server**, from the uploaded **audio**. The phone doesn't do it. So a recording needs its audio on the server. If you turned off Upload audio on the phone, the recording's Speakers card says "Needs the audio" and tells you which phone has it. Open the recording on that phone and choose **Upload audio for this one**.
+The server finds speakers, from the uploaded audio; the phone doesn't. So a recording needs its audio on the server. If you turned off Upload audio on the phone, the recording's Speakers card says "Needs the audio" and tells you which phone has it. Open the recording on that phone and choose **Upload audio for this one**.
 
 Identification starts by itself after the audio arrives. The Speakers card on the recording page shows "Waiting to identify speakers", then "Identifying speakers" with a progress bar and a rough time estimate (about a minute for every 16 minutes of audio). When it's done, the transcript regroups into turns, and a timeline shows who spoke when.
 
@@ -27,7 +27,7 @@ On the phone, open a recording to see speaker chips and turns, and tap a speaker
 
 ## Fix mistakes
 
-The voice finder gets some things wrong. On the web you can:
+The speaker finder sometimes gets it wrong. On the web you can:
 
 - **Merge** two speakers who are really one person. Open the ⋯ menu on a speaker, choose **Merge into…**, listen to a sample, and pick who it is. A toast offers **Undo** for 10 seconds.
 - **Move lines** to another speaker. Tick the lines, then use **Move to** and choose a speaker or a new one.
@@ -48,17 +48,15 @@ If identification fails, the card says "Couldn't identify speakers" with a **Ret
 
 ## Limits
 
-- It needs the audio on the server and takes time on long recordings.
-- Names don't carry from one recording to the next.
 - A line goes to the speaker who talks most during it, so a line with two voices lands on one of them. Use **Split** to separate them.
 
 ## For admins
 
 Identification runs inside the ScribeWorks container using two model files and `ffmpeg`.
 
-- **The official image has both.** The models are in `/app/models` and `ffmpeg` is installed. Nothing to set up.
-- **`SCRIBEWORKS_MODELS_PATH`** is the folder the server reads the models from. It defaults to `/app/models`. Change it only to use your own copy. It must hold `segmentation.onnx` and `embedding.onnx`.
-- **Running from source** (no image): fetch the models with `src/tools/fetch-speaker-models.sh [folder]` from the product repository. It downloads both files and checks them against pinned checksums; without a folder it uses `SCRIBEWORKS_MODELS_PATH`, then `./models`. It needs `curl`, `tar` with bzip2 and `sha256sum`. Install `ffmpeg` yourself.
+- The official image has both: the models are in `/app/models` and `ffmpeg` is installed, so there is nothing to set up.
+- `SCRIBEWORKS_MODELS_PATH` is the folder the server reads the models from. It defaults to `/app/models`. Change it only to use your own copy. It must hold `segmentation.onnx` and `embedding.onnx`.
+- When running from source (no image), fetch the models with `src/tools/fetch-speaker-models.sh [folder]` from the product repository. It downloads both files and checks them against pinned checksums; without a folder it uses `SCRIBEWORKS_MODELS_PATH`, then `./models`. It needs `curl`, `tar` with bzip2 and `sha256sum`. Install `ffmpeg` yourself.
 - If a model file is missing, identification fails and the recording's card shows an error naming the file and the command that fetches it.
 
 The models and `ffmpeg` make the image noticeably larger, so allow for the disk. How much memory identification needs isn't documented yet.

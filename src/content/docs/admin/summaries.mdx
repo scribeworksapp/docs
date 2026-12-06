@@ -3,7 +3,7 @@ title: "The AI model for summaries"
 description: "Connect an OpenAI-compatible model for summaries and clean-up: the settings, a llama.cpp example with an open model, and what happens without one."
 ---
 
-Summaries and [clean-up](/using/cleanup-vocabulary/) both use one AI model, which you set once for the whole server. ScribeWorks works without it. Recordings are still uploaded, transcribed and searchable. With no model they just get no summary and no clean-up.
+Summaries and [clean-up](/using/cleanup-vocabulary/) both use one AI model, which you set once for the whole server. ScribeWorks works without it. Recordings are still uploaded, transcribed and searchable. With no model they get no summary and no clean-up.
 
 ## What it talks to
 
@@ -19,7 +19,7 @@ There are two ways, and you can mix them.
 
 ### In the web app
 
-Open Settings › Summaries as an admin. Under Language model you will find:
+Open Settings › Summaries as an admin. Under Language model you will find these fields:
 
 | Field | What it is |
 |---|---|
@@ -28,9 +28,9 @@ Open Settings › Summaries as an admin. Under Language model you will find:
 | Model | The model name. The list comes from the endpoint once you press Test connection, and you can also type a name. |
 | Context window (tokens) | How much the model can read at once. Longer transcripts are split into parts that fit. Leave 8,192 if you aren't sure. |
 
-Test connection checks the endpoint before you save. Under Defaults, Summarise automatically turns summaries after each upload on or off (turn it off on a paid endpoint if you want people to ask for them). Default for new people sets Detect or a fixed template for people who haven't chosen. Existing recordings shows how many recordings have no summary and has Summarise all, which works through them one at a time in the background. You can stop it.
+**Test connection** checks the endpoint before you save. Under Defaults, **Summarise automatically** turns summaries after each upload on or off (turn it off on a paid endpoint if you want people to ask for them). **Default for new people** sets Detect or a fixed template for people who haven't chosen. Existing recordings shows how many recordings have no summary and has **Summarise all**, which works through them one at a time in the background. You can stop it.
 
-Press Save. New settings apply to new summaries. Summaries already made are not redone.
+Press **Save**. New settings apply to new summaries. Summaries already made are not redone.
 
 ### With environment variables
 
@@ -79,22 +79,22 @@ volumes:
 
 What the flags do: `-hf` downloads the model from Hugging Face on first start and keeps it in the `llm-models` volume. `--alias` is the model name ScribeWorks sends, and `--jinja` uses the model's own chat template. `-c 8192` is the context size, and `-np 1` serves one request at a time. `-t 3` uses three CPU threads, which was the fastest setting on a 4-vCPU server (four was no faster). `-fa on` with the two `q8_0` flags keeps the context cache small. The image tag is a pinned llama.cpp release; pin one rather than following `server`, so an update doesn't change the model's behaviour under you. Don't publish the port: the `scribeworks` container reaches `llm` over the compose network.
 
-The ScribeWorks image does not include a model or this service. The image and flags are the ones a live ScribeWorks server runs with. Check that the Hugging Face repository is still there when you set it up. After it starts, open Settings › Summaries and press Test connection. The model name in the list is the one to use if it differs from the example. If you set `SCRIBEWORKS_LLM_CONTEXT_TOKENS`, keep it no larger than `-c`.
+The ScribeWorks image does not include a model or this service. The image and flags are the ones a live ScribeWorks server runs with. Check that the Hugging Face repository is still there when you set it up. After it starts, open Settings › Summaries and press **Test connection**. If the model name in the list differs from the example, use the one in the list. If you set `SCRIBEWORKS_LLM_CONTEXT_TOKENS`, keep it no larger than `-c`.
 
-### How slow is it
+### How slow it is
 
 On a 4-vCPU, 8 GB server this model reads at about 10 tokens a second and writes at about 3.5 tokens a second. A recording takes a long time: an hour of speech takes tens of minutes. A model on a GPU, or a hosted one, is far faster.
 
-The 2-minute limit per request matters here. ScribeWorks cuts a transcript into parts of about 60% of the context window, and never more than 6,000 tokens of transcript. If summaries fail with "didn't answer within 2 minutes", lower the context window so that each part is smaller and finishes in time. A smaller part means more parts and a longer total time.
+Each request has to finish within 2 minutes, so the size of a part matters. ScribeWorks cuts a transcript into parts of about 60% of the context window, and never more than 6,000 tokens of transcript. At 10 tokens a second, a full-size part takes several minutes to read, so on a CPU-only server like this one, summaries of long recordings fail with "didn't answer within 2 minutes". Lowering the context window makes each part smaller, but a part has to stay under roughly 1,000 tokens to finish in time, which makes for a lot of parts. Until that limit changes, a GPU or a hosted model is the dependable choice for long recordings.
 
-## Clean-up uses the same model
+## Clean-up uses the same AI model
 
-Clean-up has no separate connection. Each person chooses whether new recordings are cleaned up on their own, which mode they use and whether a recording opens in Clean or Raw, under Settings › Clean-up. Admins don't have extra clean-up settings. That page shows whether a model is set up and its address. See the [clean-up guide](/using/cleanup-vocabulary/) for how it works, and [docs/cleanup.md](https://github.com/scribeworksapp/scribeworks/blob/main/docs/cleanup.md) for the details.
+Clean-up has no separate connection. Each person chooses whether new recordings are cleaned up on their own, which mode they use and whether a recording opens in Clean or Raw, under Settings › Clean-up. Admins don't have extra clean-up settings. That page shows whether an AI model is set up and its address. See the [clean-up guide](/using/cleanup-vocabulary/) for how it works, and [docs/cleanup.md](https://github.com/scribeworksapp/scribeworks/blob/main/docs/cleanup.md) for the details.
 
 ## With no model set
 
-- A recording's summary card says "Summaries aren't set up on this server". Admins see a Set up summaries button, and everyone else sees the admin's name.
+- A recording's summary card says "Summaries aren't set up on this server". Admins see a **Set up summaries** button, and everyone else sees the admin's name.
 - Nothing is queued after an upload, and Summarise has nothing to run.
 - Settings › Clean-up says "No AI model is set up", and recordings are not cleaned up.
 
-Everything else works as before. Add the model at any time. Press Summarise all under Existing recordings to catch up on what you already have.
+Everything else works as before. Add the model at any time. Press **Summarise all** under Existing recordings to catch up on what you already have.

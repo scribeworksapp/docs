@@ -5,7 +5,7 @@ description: "Who can use your ScribeWorks server: Google sign-in, sign-up modes
 
 ScribeWorks has no passwords. People sign in with Google, or through your company's [identity proxy](/admin/identity-proxy/). This page covers Google sign-in, which is the default.
 
-Every person on the server is either a **Member** or an **Admin**, and is either waiting, active or disabled. Admins manage people under Settings › People. Admin-only pages sit under the "This server" heading in Settings.
+Every person on the server is either a Member or an Admin, and is either waiting, active or disabled. Admins manage people under Settings › People. Admin-only pages sit under the "This server" heading in Settings.
 
 ## Set up Google sign-in
 
@@ -13,7 +13,7 @@ Until you do this nobody can sign in.
 
 1. In the Google Cloud console, create an OAuth client of type Web application.
 2. Add `<your public URL>/api/auth/google/callback` as an authorised redirect URI. For `https://scribe.example.com` that is `https://scribe.example.com/api/auth/google/callback`.
-3. Set both of these on the server and restart it:
+3. Set these on the server and restart it:
 
 | Variable | What |
 |---|---|
@@ -44,7 +44,7 @@ What happens when someone new signs in is set by two variables. Both are read fr
 | `SCRIBEWORKS_SIGNUP_ENABLED` | on | `false` makes the server invite only. Any other value, or none, means new people wait for approval. |
 | `SCRIBEWORKS_ALLOWED_DOMAINS` | none | Comma-separated email domains, such as `acme.example,example.org`. A new person from one of them is approved at once. The match is on the whole domain after the `@`, so a subdomain needs its own entry. |
 
-Put together:
+In practice:
 
 - By default, a new person signs in and sees "Waiting for approval". An admin approves them, and the page moves on by itself.
 - People from a listed domain skip the wait. Everyone else follows the mode.

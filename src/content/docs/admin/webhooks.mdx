@@ -9,8 +9,8 @@ The full reference, with more payload examples and two step-by-step Slack recipe
 
 ## Personal and server webhooks
 
-- A **personal webhook** gets your own recordings. Anyone approved adds one in Settings › Webhooks.
-- A **server webhook** gets every recording on the server. Only admins add one, under Settings › Server webhooks (or "This server" when adding).
+- A personal webhook gets your own recordings. Anyone approved adds one in Settings › Webhooks.
+- A server webhook gets every recording on the server. Only admins add one, under Settings › Server webhooks (or "This server" when adding).
 - Everyone sees the names and hosts of the server webhooks in their own Settings › Webhooks, so nobody's recordings leave the server unseen.
 
 A personal webhook must use `https` and a public address. A server webhook may use any address, `http` included. This is on purpose: a webhook runs from inside your network, so a member who could point one at `10.0.0.5` could make the server reach internal systems. An admin who needs a private address adds it as a server webhook.

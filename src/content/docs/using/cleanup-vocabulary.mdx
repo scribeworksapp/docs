@@ -7,7 +7,7 @@ Clean-up turns a raw transcript into text you can read: punctuation, casing, par
 
 The raw transcript is never changed. Every recording keeps both versions, and a switch above the transcript moves between **Clean**, **Changes** and **Raw**. Changes marks what clean-up altered.
 
-Clean-up needs an AI model set up on the server. Without one, nothing is cleaned up and Settings › Clean-up says so. If that's the case, ask your admin (see "For admins" below).
+Clean-up needs an AI model set up on the server. Without one, nothing is cleaned up and Settings › Clean-up says so. In that case, ask your admin to set one up; the "For admins" section below has the steps.
 
 ## Modes
 
@@ -19,13 +19,13 @@ Clean-up needs an AI model set up on the server. Without one, nothing is cleaned
 
 After the model answers, the server checks each line against its raw text. A line that lost too much of what was said stays raw.
 
-Under **Settings › Clean-up** (on the web, or the Clean-up group in the phone's Settings) you choose:
+Under Settings › Clean-up (on the web, or the Clean-up group in the phone's Settings) you choose:
 
 - **Clean up new recordings**: on by default. Clean-up runs right after each upload. Off means you press **Clean up** on a recording yourself.
 - **Show first on a recording**: Clean or Raw. The other is always one click away.
 - **Default mode**: Verbatim, Light or Polished, for new recordings.
 
-On a single recording, the **mode** menu above the transcript cleans that recording up again in another mode. The Clean-up card in the side panel shows when it was cleaned, with which model, how many changes were made and how many lines were kept raw, and has **Clean up again**.
+On a single recording, the mode menu above the transcript cleans that recording up again in another mode. The Clean-up card in the side panel shows when it was cleaned, with which model, how many changes were made and how many lines were kept raw, and has **Clean up again**.
 
 A recording uploaded before clean-up existed isn't cleaned in bulk. It shows "Not cleaned up" with a button to do it.
 
@@ -39,13 +39,13 @@ Your vocabulary is a list of words, with what to write and, optionally, what cle
 
 Add words in any of these ways:
 
-- On the web, **Settings › Vocabulary › Add word**.
+- On the web, Settings › Vocabulary, then **Add word**.
 - Select a word or phrase in a transcript and pick **Add to vocabulary** (adds it as it is spelled there), or **Always write as…** to say what it should be written as. You can choose whether the word goes in your list or, if you are an admin, the server's.
 - On the phone, Settings › Vocabulary, or long-press a transcript line and use the Write as sheet.
 
 There are two lists. **Mine** applies to your recordings. **Server** applies to everyone's recordings and only admins edit it. When both list the same word, yours wins.
 
-After you add a word with a heard-as form, ScribeWorks offers to clean up again the recordings whose raw text contains it. It never does so for recordings that don't.
+After you add a word with a heard-as form, ScribeWorks offers to clean up again the recordings whose raw text contains it.
 
 ### CSV import and export
 
@@ -71,13 +71,13 @@ For each recording, clean-up sends the AI model:
 - your vocabulary, yours and the server's, as write-as and heard-as pairs;
 - the mode.
 
-Audio is never sent. If the model is a cloud service, the transcript text goes to that service, so point it at one you trust with that text. Settings › Clean-up shows the address the text goes to. The server's logs name ids, counts and failure kinds, never transcript or vocabulary words.
+Audio is never sent. If the AI model is a cloud service, the transcript text goes to that service, so point it at one you trust with that text. Settings › Clean-up shows the address the text goes to. The server's logs name ids, counts and failure kinds, never transcript or vocabulary words.
 
 ## For admins
 
-Clean-up uses the same AI model as summaries, so there is no second connection to set up. Configure it in **Settings › Summaries** on the web, or with the `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_API_KEY`, `SCRIBEWORKS_LLM_MODEL` and `SCRIBEWORKS_LLM_CONTEXT_TOKENS` environment variables. See [Running the summary model](/admin/summaries/) and the [configuration reference](/start/configuration/).
+Clean-up uses the same AI model as summaries, so there is no second connection to set up. Configure it in Settings › Summaries on the web, or with the `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_API_KEY`, `SCRIBEWORKS_LLM_MODEL` and `SCRIBEWORKS_LLM_CONTEXT_TOKENS` environment variables. See [The AI model for summaries](/admin/summaries/) and the [configuration reference](/start/configuration/).
 
-Once a model is set, Settings › Clean-up shows its name and address to every user, and new recordings are cleaned up for people who have the setting on.
+Once an AI model is set, Settings › Clean-up shows its name and address to every user, and new recordings are cleaned up for people who have the setting on.
 
 Admins also edit the **Server** vocabulary list: add, edit, delete and import CSV into it. Everyone's clean-up uses those words, so keep it to terms the whole team needs.
 
