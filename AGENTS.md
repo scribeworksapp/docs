@@ -19,7 +19,7 @@ pnpm run build   # also checks every internal link (starlight-links-validator)
 
 ## Rules
 
-- Write only about what is on `main` in the product repo. Don't describe planned or unmerged work.
+- Describe a shipped feature only as it works on `main` in the product repo. A feature that is not built yet gets a page in the nav with a Planned badge, saying what is planned and linking its ShipLean item, and nothing more (SCR-11 D4).
 - Internal links are absolute with a trailing slash: `/admin/webhooks/`.
 - Write for someone running or using ScribeWorks, not for someone working on its code.
 
