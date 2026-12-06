@@ -1,0 +1,84 @@
+---
+title: "Clean-up and vocabulary"
+description: "Turn raw transcripts into readable text, and teach ScribeWorks how to spell your words."
+---
+
+Clean-up turns a raw transcript into text you can read: punctuation, casing, paragraphs and, depending on the mode, fewer fillers. It also writes your own words the way you want them, so "cube control" comes out as "kubectl".
+
+The raw transcript is never changed. Every recording keeps both versions, and a switch above the transcript moves between **Clean**, **Changes** and **Raw**. Changes marks what clean-up altered.
+
+Clean-up needs an AI model set up on the server. Without one, nothing is cleaned up and Settings › Clean-up says so. In that case, ask your admin to set one up; the "For admins" section below has the steps.
+
+## Modes
+
+| Mode | What it does |
+|---|---|
+| Verbatim | Keeps every word. Fixes punctuation, casing and vocabulary words. |
+| Light | Also removes fillers, repeats and false starts, and adds paragraphs. This is the default. |
+| Polished | Also smooths broken sentences and grammar. It never adds facts. |
+
+After the model answers, the server checks each line against its raw text. A line that lost too much of what was said stays raw.
+
+Under Settings › Clean-up (on the web, or the Clean-up group in the phone's Settings) you choose:
+
+- **Clean up new recordings**: on by default. Clean-up runs right after each upload. Off means you press **Clean up** on a recording yourself.
+- **Show first on a recording**: Clean or Raw. The other is always one click away.
+- **Default mode**: Verbatim, Light or Polished, for new recordings.
+
+On a single recording, the mode menu above the transcript cleans that recording up again in another mode. The Clean-up card in the side panel shows when it was cleaned, with which model, how many changes were made and how many lines were kept raw, and has **Clean up again**.
+
+A recording uploaded before clean-up existed isn't cleaned in bulk. It shows "Not cleaned up" with a button to do it.
+
+## Vocabulary
+
+Your vocabulary is a list of words, with what to write and, optionally, what clean-up often hears instead.
+
+- **Write as** is the spelling you want: `kubectl`.
+- **Heard as** is what the transcript says instead, such as `cube control`. Separate several forms with commas. Leave it empty if only the spelling matters.
+- **Note** is for you.
+
+Add words in any of these ways:
+
+- On the web, Settings › Vocabulary, then **Add word**.
+- Select a word or phrase in a transcript and pick **Add to vocabulary** (adds it as it is spelled there), or **Always write as…** to say what it should be written as. You can choose whether the word goes in your list or, if you are an admin, the server's.
+- On the phone, Settings › Vocabulary, or long-press a transcript line and use the Write as sheet.
+
+There are two lists. **Mine** applies to your recordings. **Server** applies to everyone's recordings and only admins edit it. When both list the same word, yours wins.
+
+After you add a word with a heard-as form, ScribeWorks offers to clean up again the recordings whose raw text contains it.
+
+### CSV import and export
+
+Settings › Vocabulary has **Import CSV** and **Export CSV**. The columns are `write_as,heard_as,note`, with several heard-as forms in one cell separated by `|`. Put fields containing commas, quotes or line breaks in double quotes.
+
+```csv
+write_as,heard_as,note
+kubectl,cube control,
+MinIO,min io|mini o,Our object store
+```
+
+An import shows what each row would do before anything changes: new, adds forms to a word you already have, skipped because nothing is new, or a problem with the row's line number and a reason. A file can be up to 1 MB and 5,000 rows. Words you import are never cleaned up again automatically; a banner afterwards offers it. Export writes the list in write-as order.
+
+## On the phone
+
+The phone downloads your merged list (yours and the server's) so it can show and edit it. The server's clean-up applies the words either way. The phone's own transcription doesn't use them yet: the current speech model needs an extra vocabulary file that isn't downloaded today. Recordings transcribed earlier are not transcribed again.
+
+## What leaves the server
+
+For each recording, clean-up sends the AI model:
+
+- the transcript's text, in numbered lines;
+- your vocabulary, yours and the server's, as write-as and heard-as pairs;
+- the mode.
+
+Audio is never sent. If the AI model is a cloud service, the transcript text goes to that service, so point it at one you trust with that text. Settings › Clean-up shows the address the text goes to. The server's logs name ids, counts and failure kinds, never transcript or vocabulary words.
+
+## For admins
+
+Clean-up uses the same AI model as summaries, so there is no second connection to set up. Configure it in Settings › Summaries on the web, or with the `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_API_KEY`, `SCRIBEWORKS_LLM_MODEL` and `SCRIBEWORKS_LLM_CONTEXT_TOKENS` environment variables. See [The AI model for summaries](/admin/summaries/) and the [configuration reference](/start/configuration/).
+
+Once an AI model is set, Settings › Clean-up shows its name and address to every user, and new recordings are cleaned up for people who have the setting on.
+
+Admins also edit the **Server** vocabulary list: add, edit, delete and import CSV into it. Everyone's clean-up uses those words, so keep it to terms the whole team needs.
+
+More detail, including the full flow, is in the product repository's [clean-up notes](https://github.com/scribeworksapp/scribeworks/blob/main/docs/cleanup.md).

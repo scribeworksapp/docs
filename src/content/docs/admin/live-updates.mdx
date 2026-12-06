@@ -1,0 +1,88 @@
+---
+title: "Live updates and scaling"
+description: "Running ScribeWorks behind a reverse proxy, the public URL and origin check, more than one instance with Redis, and the pending-events file."
+---
+
+Open ScribeWorks screens update when something changes on the server, without a reload. The web app and the phone app hold a SignalR connection to the server, which sends each screen a small event naming what changed. The screen then reads it again through the API. Events carry IDs only, never titles, names or text.
+
+| Event | Who gets it | Sent when |
+|---|---|---|
+| `recordingChanged` | the recording's owner | a recording is uploaded, its transcript is ready, or it is renamed |
+| `recordingDeleted` | the recording's owner | a recording is deleted |
+| `devicesChanged` | the person | a phone signs in, or a phone's session ends |
+| `accountChanged` | the person | an admin approves or rejects them |
+| `peopleChanged` | every admin | someone signs up and waits, or a person is approved or rejected |
+
+Someone with no connection open misses the event, and their screens read fresh data the next time they load. When a phone's session is ended from the web, the server closes its connection at once and the phone signs out.
+
+SignalR tries WebSockets first, then Server-Sent Events, then long polling. All three are on by default. Your reverse proxy has to let them through.
+
+## The public URL and the origin check
+
+So that another website can't open the live connection with a signed-in person's cookie, the server refuses (403) any `/hubs` request whose `Origin` header differs from ScribeWorks' own origin. That origin is the scheme, host and port of `SCRIBEWORKS_PUBLIC_URL`. When it's unset, the server uses the scheme and host of the request itself.
+
+Open the web app at exactly the address in `SCRIBEWORKS_PUBLIC_URL`. Otherwise pages still load, but every live connection gets a 403 and screens stop updating by themselves. These setups hit it:
+
+- The example `docker-compose.yml` defaults `SCRIBEWORKS_PUBLIC_URL` to `http://localhost:8080`. Opening the app by the machine's LAN IP or another host name is refused. Set it to the address people really type.
+- Behind a TLS proxy, browsers send `Origin: https://…` while the container sees plain `http`. With the setting unset, the two never match. Set it to the public `https` address, such as `https://scribe.example.com`.
+- A proxy that rewrites `Host` breaks the unset case in the same way. Keep `Host`, or set the variable.
+- A value that isn't an absolute `http` or `https` URL makes every browser connection 403. The server logs a warning naming the value.
+
+A path or trailing slash in the value doesn't matter, and nor does a default port written out. The phone isn't affected: it connects with its own key and no cookie.
+
+## Behind a reverse proxy
+
+The proxy has to:
+
+- pass the WebSocket upgrade (the `Upgrade` and `Connection` headers);
+- keep the browser's `Host` header;
+- for Server-Sent Events and long polling, not buffer responses on `/hubs`, and allow requests that stay open. With nginx that means `proxy_buffering off;` and a `proxy_read_timeout` of at least 100 seconds.
+
+An nginx example:
+
+```nginx
+location /hubs/ {
+    proxy_pass http://scribe-works:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_buffering off;
+    proxy_read_timeout 100s;
+}
+```
+
+Caddy does all of this by default:
+
+```
+scribe.example.com {
+    reverse_proxy scribe-works:8080
+}
+```
+
+The phone sends its key as the `access_token` query value on the live connection, because a WebSocket can't carry a header. That value is a credential. ScribeWorks doesn't log query strings, but most proxies do, so remove `access_token` from your proxy's access logs for `/hubs` and `/api/app/hubs`. With nginx, log `$uri` instead of `$request_uri` for those paths.
+
+If an identity-aware proxy (oauth2-proxy, Cloudflare Access, Pomerium) sits in front, the phone's requests must be let through under `/api/app/`, including its live connection at `/api/app/hubs/live`. See [Sign in through an identity proxy](/admin/identity-proxy/).
+
+## More than one instance
+
+Run more than one instance only with Redis. Set `SCRIBEWORKS_REDIS_URL` to a StackExchange.Redis connection string, such as `redis:6379` or `redis.example.com:6380,password=…,ssl=true`. With it set:
+
+- Live events use Redis as the SignalR backplane, so an event raised on one instance reaches a person connected to any instance.
+- When a phone's session ends on one instance, every instance closes that phone's connections at once.
+- The webhook event queue and retry schedule live in Redis, so the instances share them and each event is delivered once. See [Webhooks](/admin/webhooks/).
+
+Put the instances behind a load balancer with cookie-based sticky sessions. A SignalR connection starts with a negotiate request, and the connection it sets up lives on the instance that answered it, so every later request from that client must reach the same instance. IP-based affinity is unreliable for phones, which change IP on cellular.
+
+Redis channels start with the connection string's `channelPrefix`, or `scribeworks` when it sets none. Give each deployment that shares one Redis its own prefix, such as `redis:6379,channelPrefix=scribeworks-staging`.
+
+Redis pub/sub delivers each message at most once. If a session-end message is lost, or an instance can't reach Redis, the once-a-minute session check closes the phone's connection instead. An instance that can't reach Redis at start still starts, logs the error and keeps trying.
+
+## Without Redis: the pending-events file
+
+Without Redis the event queue is in memory, which is right for one instance. A normal stop doesn't lose events: any still queued at shutdown are written to `pending-events.jsonl` beside the database and queued again at the next start. A server that's killed rather than stopped can lose what was in its queue. Webhook deliveries can be sent again with Redeliver. See [Webhooks](/admin/webhooks/).
+
+## Known limits
+
+- Signing out in one browser tab doesn't close the live connections of the person's other tabs. They stay open until the cookie they opened with expires, or until the once-a-minute check finds the person rejected or removed. They still receive only that person's events.
+- Open connections are checked once a minute: ones whose person was rejected or removed, or whose phone session ended or expired, are closed within 60 seconds.

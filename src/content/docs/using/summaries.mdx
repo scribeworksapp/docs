@@ -1,0 +1,68 @@
+---
+title: "Summaries"
+description: "Each recording gets an overview, key points, decisions and action items. How they are made, the templates, regenerating, and what is sent to the model."
+---
+
+A summary sits above the transcript on a recording's page. It has a short overview, then sections such as key points, decisions and action items. Each point carries a time, and selecting it plays the recording from that moment. The summary is written in the same language as the transcript, so a Thai recording gets a Thai summary.
+
+Summaries need an AI model that your admin has set up. If they haven't, the card says "Summaries aren't set up on this server" and, for an admin, offers **Set up summaries**. See [The AI model for summaries](/admin/summaries/) if you run the server.
+
+## When a summary appears
+
+After a recording is uploaded and its transcript is on the server, ScribeWorks adds it to a queue. While it waits, the card says Queued, with how many summaries are ahead of it. Then it shows the stage it is at: Detecting the type, Summarising, and Combining when a long transcript was split into parts ("Summarising part 3 of 5"). Several recordings are summarised one at a time.
+
+A few things stop that from happening on its own:
+
+- An admin can turn off **Summarise automatically** in Settings › Summaries. Then a recording shows "No summary yet" until someone presses **Summarise**.
+- A transcript under 80 words is not summarised on its own. The card says "Too short" and offers **Summarise anyway**.
+- If the model can't be reached or answers badly, the card says "Summary failed" with the reason. **Try again** runs it once more. Admins also get a link to Settings › Summaries.
+
+The Recordings list has a Summary column with the same states. On a row with no summary, **Summarise** there starts one. Only the owner of a recording can start one. On the phone you can read a summary and jump to the moments it names. To edit it or change its template, open the recording on the web.
+
+## Templates
+
+A template decides what the summary looks like: its sections and the instructions the model follows. ScribeWorks comes with six:
+
+| Template | For |
+|---|---|
+| Meeting | Several people discussing work: syncs, planning, project calls |
+| Interview | One side asks questions, the other answers |
+| Lecture | One person teaching or presenting |
+| 1:1 | Two people: a manager and a report, coaching, mentoring |
+| Voice note | One person thinking aloud or leaving themselves a note |
+| General | Anything else. It is the fallback and is never picked by Detect |
+
+Admins can change the built-in templates and add server templates for everyone. You can add your own, which only you see. Manage them under Settings › Summary templates. A template has a name, a note saying when to use it, its sections, and free instructions. ScribeWorks adds the output format, the times and the language itself. **Try on this recording** runs a template on one of your recordings before you save it.
+
+### Which template a recording gets
+
+Under Settings › Summaries, Your summaries sets the default for your new recordings:
+
+- **Detect the type** reads the first part of the transcript (a tenth of it, but at least 3 and at most 10 minutes) and picks the template that fits best from your templates and the server's that are in Detect. It costs one extra short request per recording.
+- **Always use** a template you choose skips that step.
+
+When Detect is under 60% sure, it uses General and the card says "Not sure · used General". It offers its top two guesses as buttons, and **Another template** lets you pick any.
+
+Changing your default does not redo old summaries. An admin sets the default for people who haven't chosen their own.
+
+## Change a summary
+
+The buttons in the summary's header work on the web:
+
+- The template name opens a picker. Choosing another template makes a new summary with it.
+- **Regenerate** writes a new summary from the transcript with the same template. If you edited the current one by hand, ScribeWorks asks first. Your edited version stays in History either way.
+- **Edit** opens the summary as one text box you can change by hand.
+- **History** lists every version, with the one you are on, and lets you go back to an earlier one.
+- **Copy** puts the summary on the clipboard as text.
+
+If a template changes after a summary was made with it, the summary stays as it was and shows "made with an older version" next to Regenerate.
+
+## What is sent to the AI model
+
+For each summary, ScribeWorks sends the model the recording's title and the transcript text with its segment times, together with the template's instructions. It never sends audio.
+
+Where that text goes depends on the endpoint your admin chose. It may be a model on your own network, or a cloud service such as OpenRouter or OpenAI. Settings › Summaries names the address under "Where transcripts go", so you can see it. If you need it changed, ask your admin.
+
+## How long it takes
+
+It depends on the model and on how long the recording is. A hosted model answers in seconds to a minute or two. A small model on a CPU is much slower. On one 4-vCPU server with a 4-billion-parameter model, an hour-long recording takes tens of minutes. Long transcripts are split into parts that are summarised one after another, then combined, so the card shows its progress as it goes. You can leave the page: the summary will be there when you come back.

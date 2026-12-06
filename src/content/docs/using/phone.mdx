@@ -1,0 +1,97 @@
+---
+title: "The phone app"
+description: "Record or import audio, transcribe it on your phone, and send it to your ScribeWorks server."
+---
+
+The phone app is where recordings start. It brings audio in, turns it into text on the phone, and uploads the result to your server. You read and manage the recordings in the [web app](/using/web/).
+
+The app is built for Android and iOS. Builds go to testers through TestFlight and Google Play internal testing; there is no public store listing yet, so ask whoever runs your server how to get the app.
+
+## Sign in
+
+1. Open the app and type your server's address, such as `scribe.example.com`. It must be `https`; plain `http` is accepted only for servers on your own computer or network.
+2. Tap **Sign in**. The app checks that the address is a ScribeWorks server, then opens your browser.
+3. Sign in there if you aren't already, check the page says you are signing in on your phone, and tap **Continue**. The browser hands you back to the app. If it doesn't, tap **Open the app**.
+
+The phone gets its own key for this server, not your Google password. With an identity proxy it never sees your sign-in at all. The sign-in link lasts a few minutes. If it expires, start again; nothing was saved on the phone.
+
+A new account waits until an admin approves it. Until then the app says so and nothing uploads. Once the admin approves you, the app notices by itself.
+
+To sign out, open **Settings** and tap **Sign out** in the Account section. You can also sign a phone out from the web, under Settings › Phones, which stops its uploads (see below).
+
+## Bring audio in
+
+Open the **Sources** tab. v1 has three sources:
+
+| Source | How |
+|---|---|
+| Phone microphone | Tap the record button on the Recordings tab, then **Stop**. You can pause and resume. |
+| Files and Share | On the Sources tab, pick an audio file. Or use "Share to ScribeWorks" from any other app, name it, and add it. |
+| Plaud recorder | Note and Note Pro, copied over Bluetooth with no Plaud cloud. |
+
+The Sources tab lists Other recorders, Watched folder and Cloud accounts as Later. They don't work yet.
+
+Importing the same file twice opens the recording you already have instead of adding a copy.
+
+New recordings are called after their source and time, for example "Plaud · 5 Dec 07:15". Rename one on the phone (the recording's menu) or on the web.
+
+### Connecting a Plaud
+
+Tap **Plaud recorder** on the Sources tab and follow the steps: the app scans for a Plaud nearby (wake it first), checks its firmware, and unlocks it once with your Plaud email and password. After that the recorder is copied directly over Bluetooth. Some firmware needs the Plaud cloud and isn't supported; the app says so.
+
+Each connected Plaud has a screen of its own, opened from the Sources tab, with two switches:
+
+- **Copy in the background**: copy new recordings whenever the Plaud is in range.
+- **Delete from device after copy**: off by default. Leave it off if you also use the Plaud app.
+
+Its **⋯** menu has **Forget**, which disconnects the Plaud. Recordings already copied stay on the phone.
+
+## Transcription on the phone
+
+Audio is transcribed on the phone, not on the server. Under Settings › Transcription you choose the speech model:
+
+- **Whisper small** handles many languages. With it you also pick the language, or leave it on Detect.
+- **Parakeet TDT 0.6B** is English only and faster.
+
+A model has to be downloaded before it can run; tap **Download model** and its size is shown next to it. Until it is on the phone, recordings wait with a "Waiting for model" label.
+
+Transcription pauses when the battery drops below 20% and the phone isn't charging, and carries on when you plug in. To transcribe a recording again, for example after changing model, use **Transcribe again** in its menu (it needs the audio to still be on the phone).
+
+## Upload
+
+Once a recording is transcribed, the phone sends it to your server. Under Settings › Upload:
+
+- **Upload audio** is on by default. Turn it off to send only the text and keep the audio on the phone. Finding speakers needs the audio (see [Speaker identification](/using/speakers/)). On a single recording, **Upload audio for this one** sends just that file.
+- **Use mobile data** is off by default, so uploads wait for Wi-Fi.
+- **Keep audio on phone** sets how long the phone keeps audio the server already has: 7 days, 30 days, 90 days or Forever.
+
+### What the labels mean
+
+Each recording on the phone has a label for where it is:
+
+| Label | Meaning |
+|---|---|
+| Copying | Being copied from a recorder. |
+| Queued, Transcribing | Waiting for, or running, transcription. |
+| Paused · battery | Waiting for charge. |
+| Waiting for model | The selected speech model isn't downloaded yet. |
+| Transcribed | Text is ready on the phone. |
+| Uploading | On its way to the server. |
+| Waiting for Wi-Fi | Mobile data is off and there is no Wi-Fi. |
+| Waiting for approval | Your account isn't approved yet. |
+| Synced | On the server. |
+| Failed, Upload failed | Something went wrong; open the recording to retry. |
+
+The recording's page on the web shows the same history in its details panel: **Copied** (when it reached the phone from a recorder), **Transcribed** and **Uploaded**.
+
+## When you're offline
+
+Nothing is lost. Recording, importing, copying from a Plaud and transcribing all work without a connection. Uploads wait, then retry on their own: if the server can't be reached, the phone tries again after about 5 seconds, then about 10, and so on, doubling up to roughly 10 minutes between tries, and gives up after eight tries with an "Upload failed" label. Speaker names you set while offline are queued and sent later.
+
+## Live updates
+
+While the app is open and you're signed in, it keeps a live connection to the server. The phone uses it for one thing: your account. When an admin approves you, the app moves on without a restart. When a phone is signed out on the web, the server ends its connection and the app returns to the sign-in screen. Other recordings on the server don't update live on the phone. See [Live updates](/admin/live-updates/) if you run the server.
+
+## Phones list on the web
+
+Settings › Phones in the web app lists every phone signed in as you: its name, the sources it has used, when it was last used, and how many recordings it has uploaded. **Sign out** next to a phone stops its uploads; recordings already on the server stay. The list updates as phones sign in and out.
