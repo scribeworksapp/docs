@@ -1,0 +1,64 @@
+---
+title: "Speaker identification"
+description: "How ScribeWorks finds who spoke when, how to name speakers, fix mistakes, and what the server needs to do it."
+---
+
+ScribeWorks can work out who spoke when in a recording and show the transcript as turns, one speaker after another. It labels speakers "Speaker 1", "Speaker 2" and so on. You give them real names.
+
+## What you need
+
+Speakers are found on the **server**, from the uploaded **audio**. The phone doesn't do it. So a recording needs its audio on the server. If you turned off Upload audio on the phone, the recording's Speakers card says "Needs the audio" and tells you which phone has it. Open the recording on that phone and choose **Upload audio for this one**.
+
+Identification starts by itself after the audio arrives. The Speakers card on the recording page shows "Waiting to identify speakers", then "Identifying speakers" with a progress bar and a rough time estimate (about a minute for every 16 minutes of audio). When it's done, the transcript regroups into turns, and a timeline shows who spoke when.
+
+## Name a speaker
+
+On the web, click **Name…** next to a speaker in the Speakers card, or the speaker's name above a turn.
+
+1. Play up to three short samples of the voice to hear who it is.
+2. Type a name (1 to 100 characters). As you type, names you've used on your other recordings are suggested, most used first.
+3. Press **Name**.
+
+Rename a speaker the same way, from the ⋯ menu on its row. Naming only affects this recording. ScribeWorks doesn't keep voice prints, so it can't recognise the same person in the next recording; the name suggestions are just names you typed before.
+
+Names appear in the transcript, in the speakers list, and in `.txt`, `.md`, `.srt` and `.vtt` downloads.
+
+On the phone, open a recording to see speaker chips and turns, and tap a speaker to name them. Names you set offline are sent when you are back online. Merging, moving lines and splitting are web-only.
+
+## Fix mistakes
+
+The voice finder gets some things wrong. On the web you can:
+
+- **Merge** two speakers who are really one person. Open the ⋯ menu on a speaker, choose **Merge into…**, listen to a sample, and pick who it is. A toast offers **Undo** for 10 seconds.
+- **Move lines** to another speaker. Tick the lines, then use **Move to** and choose a speaker or a new one.
+- **Split** a line between two speakers. Open the line's actions, pick the word where the second part starts, and choose who says it.
+
+A speaker with under 20 seconds of speech is flagged ("Is one of them someone else?"), because a very short speaker is often a mistake.
+
+## Identify again
+
+If it found one speaker and you know there were more, or the grouping is wrong, use **Identify again** on the Speakers card. You choose:
+
+- **Keep my names and fixes**, or **Start over**.
+- **Expected speakers**: leave it on Detect, or give a number from 2 to 10.
+
+Kept names and fixes follow the new result by overlap in time, not by voice, so they can end up on the wrong speaker if the new grouping is quite different.
+
+If identification fails, the card says "Couldn't identify speakers" with a **Retry** button.
+
+## Limits
+
+- It needs the audio on the server and takes time on long recordings.
+- Names don't carry from one recording to the next.
+- A line goes to the speaker who talks most during it, so a line with two voices lands on one of them. Use **Split** to separate them.
+
+## For admins
+
+Identification runs inside the ScribeWorks container using two model files and `ffmpeg`.
+
+- **The official image has both.** The models are in `/app/models` and `ffmpeg` is installed. Nothing to set up.
+- **`SCRIBEWORKS_MODELS_PATH`** is the folder the server reads the models from. It defaults to `/app/models`. Change it only to use your own copy. It must hold `segmentation.onnx` and `embedding.onnx`.
+- **Running from source** (no image): fetch the models with `src/tools/fetch-speaker-models.sh [folder]` from the product repository. It downloads both files and checks them against pinned checksums; without a folder it uses `SCRIBEWORKS_MODELS_PATH`, then `./models`. It needs `curl`, `tar` with bzip2 and `sha256sum`. Install `ffmpeg` yourself.
+- If a model file is missing, identification fails and the recording's card shows an error naming the file and the command that fetches it.
+
+The models and `ffmpeg` make the image noticeably larger, so allow for the disk. How much memory identification needs isn't documented yet.

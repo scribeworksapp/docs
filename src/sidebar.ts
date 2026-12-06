@@ -13,4 +13,36 @@ export const sidebar = [
       { label: 'Configuration reference', link: '/start/configuration/' },
     ],
   },
+  {
+    label: 'Using ScribeWorks',
+    items: [
+      { label: 'The phone app', link: '/using/phone/' },
+      { label: 'The web app', link: '/using/web/' },
+      { label: 'Speaker identification', link: '/using/speakers/' },
+      { label: 'Summaries', link: '/using/summaries/' },
+      { label: 'Clean-up and vocabulary', link: '/using/cleanup-vocabulary/' },
+      { label: 'Share a recording', link: '/using/sharing/' },
+    ],
+  },
+  {
+    label: 'Running a server',
+    items: [
+      { label: 'People and sign-in', link: '/admin/people/' },
+      { label: 'Sign in through an identity proxy', link: '/admin/identity-proxy/' },
+      { label: 'The AI model for summaries', link: '/admin/summaries/' },
+      { label: 'Webhooks', link: '/admin/webhooks/' },
+      { label: 'Live updates and scaling', link: '/admin/live-updates/' },
+    ],
+  },
+  {
+    label: 'AI agents',
+    items: [{ label: 'Connect an agent over MCP', link: '/agents/mcp/' }],
+  },
+  {
+    label: 'Planned',
+    items: [
+      { label: 'Choose the AI model', link: '/planned/llm-choice/', badge: 'Planned' },
+      { label: 'Use it with the phone locked', link: '/planned/locked-phone/', badge: 'Planned' },
+    ],
+  },
 ] satisfies StarlightUserConfig['sidebar'];

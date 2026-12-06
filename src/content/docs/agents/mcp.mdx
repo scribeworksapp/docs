@@ -1,0 +1,72 @@
+---
+title: "Connect an agent over MCP"
+description: "Let Claude, Cursor, ChatGPT or another MCP client search and read your recordings, transcripts and summaries: the address, sign-in, the tools, and revoking access."
+---
+
+ScribeWorks runs an MCP server, so an AI agent can search your recordings, read their transcripts and summaries, and list your action items. You ask the agent a question such as "what did I decide in last Tuesday's meeting?", and it looks the answer up in your recordings.
+
+An agent signs in as you and sees only your own recordings, never anyone else's, not even ones shared with you. It can't delete anything or download audio.
+
+## The address
+
+The MCP endpoint is your server's public address followed by `/mcp`, for example `https://scribe.example.com/mcp`. It is the server's `SCRIBEWORKS_PUBLIC_URL` plus `/mcp`. Settings › Agents shows it ready to copy, with set-up steps for each client.
+
+ScribeWorks speaks MCP over Streamable HTTP. There is no token to paste: the agent signs in with OAuth. A client that can't do OAuth can't connect yet.
+
+## Connect a client
+
+Open Settings › Agents on the web to copy the address, then add it to your client.
+
+- **Claude (claude.ai and the apps).** Open Settings › Connectors, choose Add custom connector, name it ScribeWorks and paste the address. Press Connect. A ScribeWorks window opens. Sign in and press Allow. Once it's added on claude.ai, the desktop and phone apps have it too.
+- **Claude Code.** Run:
+
+  ```sh
+  claude mcp add --transport http scribeworks https://scribe.example.com/mcp
+  ```
+
+  Then run `/mcp` in Claude Code, pick scribeworks and choose Authenticate. Your browser opens. Sign in and press Allow. Add `--scope user` to use it in every project.
+- **Cursor.** Settings › Agents has an Add to Cursor link and a config snippet for `~/.cursor/mcp.json`. In Cursor Settings › MCP, scribeworks shows Needs login. Click it, sign in and press Allow.
+- **ChatGPT.** Open Settings › Apps and connectors, turn on developer mode under Advanced if your plan needs it, and choose Create. Name it ScribeWorks, paste the address and pick OAuth. Which plans allow custom connectors changes from time to time.
+- **Any other client** that supports Streamable HTTP and OAuth needs only the address.
+
+The client must be able to reach your server over the internet or your network, so the address has to work from where the agent runs. A hosted client such as claude.ai calls your server from outside, so it needs a public address.
+
+## Sign in and consent
+
+The first call to `/mcp` is refused and points the client at the sign-in. The client registers itself and opens a ScribeWorks page in your browser. If you are signed out, it asks you to sign in first, the same way as the web app. Then it shows who is asking and what it would get:
+
+- Read your recordings, transcripts and summaries. This is always included.
+- Rename recordings and speakers. This appears only when the agent asks for it, and it is ticked by default. Untick it to keep the agent read-only.
+
+Press Allow, or Deny. You go back to the agent, which is now connected. The agent's access token lasts an hour and it renews itself for up to 30 days without asking again. After that it has to sign in again.
+
+If an admin has turned agent access off for the server, the page says so and agents can't connect or call tools.
+
+## What the agent can do
+
+The agent gets these eight tools. All but the last two only read.
+
+| Tool | What it does |
+|---|---|
+| `list_recordings` | Lists your recordings, newest first, optionally limited by date range or source. Paged, 20 by default and at most 50. |
+| `search_recordings` | Searches your recordings by title and by what was said. Each hit names the recording, and for a transcript match gives the line, its time and speaker. |
+| `get_recording` | One recording: when it was made, its length, where it came from, its language, and who speaks in it. |
+| `get_transcript` | The transcript of one recording, at most 15 minutes at a time, from a point you choose, with each line's time and speaker. It pages through longer recordings. It returns the raw transcript. |
+| `get_summary` | The recording's current summary: overview and sections with their times. It never starts a summary. If there is none, it says so. |
+| `list_action_items` | The action items from summaries, for one recording or for recordings in a date range. |
+| `rename_recording` | Changes a recording's title. |
+| `rename_speaker` | Names a speaker in a recording, or goes back to "Speaker N". |
+
+Every result carries a link that opens the recording in ScribeWorks, and where it makes sense, at the exact moment. The two rename tools need the rename permission you gave on the consent page. Without it they are refused.
+
+Summaries show up only if the server has an [AI model](/admin/summaries/) set up and the recording has been summarised.
+
+## See what agents did
+
+Settings › Agents lists each connected agent with when you allowed it and when it was last used. Activity opens a log of what it did: which tool, which recording and whether it worked. The log keeps 30 days and holds recording titles and search words, never transcript text.
+
+## Revoke access
+
+In Settings › Agents, under Connected agents, choose Revoke next to an agent and confirm. Its next call fails and it has to sign in again. You can connect it again later.
+
+Admins have a switch on the same page, Agent access (MCP). Turning it off stops every agent on the server from connecting or calling tools. Existing connections are kept and work again when it is turned back on.

@@ -1,0 +1,62 @@
+---
+title: "The web app"
+description: "Find, read, play, copy and download your recordings in the browser, and where each setting lives."
+---
+
+The web app is where you read what the phone uploaded. Open your server's address and sign in. An admin may have to approve a new account first; until then you see a waiting page that moves on by itself once you're approved.
+
+## Recordings
+
+The home page lists your recordings. Its heading shows how many there are and their total length, for example "Recordings 42 · 17:25:08".
+
+Above the table:
+
+- **Search** filters by title (the box says "Search titles and summaries").
+- **Mine / Shared with me / All** switches between your own recordings and ones other people shared with you. See [Sharing](/using/sharing/).
+- The **source** chips narrow the list to the phone microphone, imported files or a Plaud.
+- **Summary** filters by whether a recording has a summary: any, has one, none or failed. See [Summaries](/using/summaries/).
+
+Each row shows the title, source, when it was recorded, length, word count, summary state and which phone it came from. A title in italics is still the automatic one, like "Plaud · 5 Dec 07:15". A recording with no summary has a **Summarise** link in its row.
+
+An empty list means no phone has uploaded anything yet. Recordings arrive only from the [phone app](/using/phone/).
+
+## A recording
+
+Click a title to open it.
+
+- **Title.** The pencil next to it renames the recording.
+- **Player.** Play, pause and drag to seek. The clock shows HH:MM:SS.
+- **Transcript.** Every line starts with its time as HH:MM:SS. Click a line to play from there. While audio plays, the current line is highlighted. If the recording has speakers, lines are grouped into turns under the speaker's name; see [Speaker identification](/using/speakers/).
+- **Find in transcript** searches the text you are looking at. **Enter** goes to the next match and **Shift+Enter** to the previous one, or use the arrows.
+- **Clean, Changes and Raw** switch between the readable version, what clean-up changed, and the original. See [Clean-up and vocabulary](/using/cleanup-vocabulary/).
+- **Details** on the side shows source, when it was recorded, and, for your own recordings, when it was **Copied** (from a recorder to the phone), **Transcribed** and **Uploaded**, which phone it came from, the speech model, and whether the audio is on the server or kept on the phone.
+
+### Copy, download and delete
+
+To copy part of a transcript, select the words. A small toolbar appears with **Copy**, **Add to vocabulary** and **Always write as…**.
+
+**Download** offers the audio (if you may download it and it was uploaded), the transcript as `.txt`, `.md`, `.srt` or `.vtt` (clean text has all four, raw text has `.txt`, `.srt` and `.vtt`), and the summary once there is one. Files carry speaker names when speakers were found.
+
+**Delete recording**, at the bottom of the side panel, asks first and removes the recording from the server. The copy on your phone stays until you delete it there.
+
+There is no Forget on the web. Forget belongs to a Plaud recorder in the phone app (see [The phone app](/using/phone/)).
+
+## Settings
+
+Settings has a column of sections. Everyone sees the ones under **You**:
+
+| Section | What it does |
+|---|---|
+| Phones | Phones signed in as you, with **Sign out**. |
+| Vocabulary | Your words, and the server's, for clean-up. |
+| Clean-up | When and how recordings are cleaned up. |
+| Summaries | Summary settings. |
+| Summary templates | The shapes summaries can take. |
+| Agents | Connecting AI agents to your recordings. |
+| Webhooks | Sending events to other tools. |
+
+Admins also see a **This server** group: People, Sign-in, Storage and Server webhooks. See [People and sign-up](/admin/people/) and [Webhooks](/admin/webhooks/).
+
+## Live updates
+
+Open pages update by themselves. A recording that arrives from the phone appears in the list, a rename or deletion elsewhere shows up, and a phone signing in or out changes the Phones list, all without a reload. If you delete the recording you are looking at on another device, the page returns to the list. When the connection drops and comes back, pages read fresh data. If a page never updates by itself, tell whoever runs your server; see [Live updates](/admin/live-updates/).

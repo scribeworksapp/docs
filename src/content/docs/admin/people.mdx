@@ -1,0 +1,94 @@
+---
+title: "People and sign-in"
+description: "Who can use your ScribeWorks server: Google sign-in, sign-up modes, approval, invites, roles and the first admin."
+---
+
+ScribeWorks has no passwords. People sign in with Google, or through your company's [identity proxy](/admin/identity-proxy/). This page covers Google sign-in, which is the default.
+
+Every person on the server is either a **Member** or an **Admin**, and is either waiting, active or disabled. Admins manage people under Settings › People. Admin-only pages sit under the "This server" heading in Settings.
+
+## Set up Google sign-in
+
+Until you do this nobody can sign in.
+
+1. In the Google Cloud console, create an OAuth client of type Web application.
+2. Add `<your public URL>/api/auth/google/callback` as an authorised redirect URI. For `https://scribe.example.com` that is `https://scribe.example.com/api/auth/google/callback`.
+3. Set both of these on the server and restart it:
+
+| Variable | What |
+|---|---|
+| `SCRIBEWORKS_GOOGLE_CLIENT_ID` | The OAuth client's ID. |
+| `SCRIBEWORKS_GOOGLE_CLIENT_SECRET` | The client's secret. |
+| `SCRIBEWORKS_PUBLIC_URL` | The address people type, such as `https://scribe.example.com`. Defaults to `http://localhost:8080` in the example `docker-compose.yml`. |
+
+If only one of the two Google settings is set, sign-in stays off and the server logs a warning saying which one is missing. The server still starts. ScribeWorks asks Google for the person's email and always shows Google's account picker.
+
+Google sign-in and proxy sign-in can't be on together. The server refuses to start if both are configured.
+
+:::caution[Behind a TLS proxy]
+If a reverse proxy or tunnel ends TLS in front of ScribeWorks, also set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`. Without it the server builds the Google redirect URI as `http://`, and Google rejects the sign-in with a redirect mismatch. Only do this when the server's port is reachable through the proxy alone, because it makes ScribeWorks believe the forwarded headers on every request.
+:::
+
+## The first admin
+
+Set `SCRIBEWORKS_ADMIN_EMAIL` to your own email before the first sign-in. When that person signs in, they become an approved admin at once, whatever the sign-up mode. The setting only does this while the server has no approved admin. After that it does nothing, so leaving it set is harmless. Email matching ignores case.
+
+Without it, the first person to sign in waits for approval and nobody can approve them.
+
+## Sign-up modes
+
+What happens when someone new signs in is set by two variables. Both are read from the environment, so change them and restart. Settings › People shows the rule in force in a line above the list, and Settings › Sign-in shows the same under the Google entry.
+
+| Variable | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_SIGNUP_ENABLED` | on | `false` makes the server invite only. Any other value, or none, means new people wait for approval. |
+| `SCRIBEWORKS_ALLOWED_DOMAINS` | none | Comma-separated email domains, such as `acme.example,example.org`. A new person from one of them is approved at once. The match is on the whole domain after the `@`, so a subdomain needs its own entry. |
+
+Put together:
+
+- By default, a new person signs in and sees "Waiting for approval". An admin approves them, and the page moves on by itself.
+- People from a listed domain skip the wait. Everyone else follows the mode.
+- In invite-only mode, someone without an invite who signs in is turned away. Allowed domains still apply, and invited people still get in.
+- A person who arrives through an invite link is approved when they sign in, whichever mode is on.
+
+## Approve, disable and change roles
+
+Open Settings › People. The table lists everyone with their email, role, status and recording count. Waiting people come first. You can filter by All, Waiting, Invited and Admins, and search by name or email.
+
+| Status | What it means | Actions |
+|---|---|---|
+| Waiting | Signed in and not approved yet. | Approve, or Reject (it asks first). |
+| Active | Approved. | A ⋯ menu with Disable. |
+| Disabled | Rejected or disabled. They can't sign in. | Enable. |
+
+- Change someone's role with the Role menu on their row: Admin or Member. Admins manage people and the server-wide settings.
+- Disabling a person also removes any AI agents connected on their behalf.
+- You can't disable yourself, and the server keeps at least one approved admin: disabling or demoting the last one fails with "There has to be at least one admin."
+
+Admins' People pages, and the waiting person's own page, update live when anything changes.
+
+## Invite people
+
+Invites let someone in without waiting, and are the way into an invite-only server.
+
+1. In Settings › People, choose **+ Invite people**.
+2. Enter up to 50 email addresses and pick a role, Member or Admin.
+3. Choose **Create links**, then copy each link or **Copy all**.
+4. Send the links yourself. ScribeWorks doesn't send email.
+
+Each link works once, for one email address, and lasts 7 days. The invited person opens it and signs in with Google. If they sign in with a different Google account, the page tells them which address the invite is for. A person who is already a member is skipped when you create links.
+
+Open invites appear in the table with the status "Invited · until" and a date. On an open invite:
+
+- **Copy link** makes a new link and copies it. The one you sent before stops working, so it asks first.
+- **Cancel** removes the invite.
+
+Inviting the same address again replaces the earlier invite.
+
+## When something goes wrong
+
+- If everyone sees "Waiting for approval" and there's no admin, set `SCRIBEWORKS_ADMIN_EMAIL` to the right email and restart. It works only while no approved admin exists.
+- If sign-in is off, check that both Google settings are set. The server log names the missing one.
+- If an invite link says it was used or has expired: an expired invite drops off the list after its 7 days. Create a new one with **+ Invite people**. If the row is still there, **Copy link** makes a fresh link.
+
+For sign-in through a company proxy, see [Sign in through an identity proxy](/admin/identity-proxy/). There, sign-up mode, allowed domains and invites don't apply.

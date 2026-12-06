@@ -1,37 +1,78 @@
 ---
 title: "Quick start: Docker"
-description: "Run ScribeWorks on one machine with Docker Compose."
+description: "Run ScribeWorks on one machine with Docker Compose, sign in as the first admin and pair a phone."
 ---
 
 import { image } from '@/config/site';
 
-ScribeWorks ships as one container image, <code>{image}</code>, with the web app and the API inside. Data is a SQLite file on a volume.
+ScribeWorks is one container image, <code>{image}</code>, with the web app and the API inside. Data is a SQLite database and a folder of audio on one volume. You need Docker with Compose, a public address for the server, and a Google OAuth client for sign-in. Nothing is cloned or built.
 
-1. Save this as `docker-compose.yml`:
+## 1. Create a Google OAuth client
 
-   ```yaml
-   services:
-     scribeworks:
-       image: ghcr.io/scribeworksapp/scribeworks:latest
-       ports:
-         - "8080:8080"
-       environment:
-         - SCRIBEWORKS_API_TOKEN=${SCRIBEWORKS_API_TOKEN}
-       volumes:
-         - scribeworks-data:/data
+People sign in with Google. In the Google Cloud console, create an OAuth client of type Web application, and add `<your public URL>/api/auth/google/callback` as an authorised redirect URI. For `https://scribe.example.com` that is `https://scribe.example.com/api/auth/google/callback`. Keep the client ID and secret.
 
-   volumes:
-     scribeworks-data:
-   ```
+If your company runs an identity proxy and doesn't want Google, see [Sign in through an identity proxy](/admin/identity-proxy/) instead.
 
-2. Pick a token and start it:
+## 2. Write the compose file
 
-   ```sh
-   SCRIBEWORKS_API_TOKEN=$(openssl rand -hex 24) docker compose up -d
-   ```
+Save this as `compose.yml`:
 
-3. Check it is up: `curl http://localhost:8080/health` answers `{"status":"ok", ...}`.
+```yaml
+services:
+  scribeworks:
+    image: ghcr.io/scribeworksapp/scribeworks:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - SCRIBEWORKS_PUBLIC_URL=${SCRIBEWORKS_PUBLIC_URL:?set SCRIBEWORKS_PUBLIC_URL in .env}
+      - SCRIBEWORKS_ADMIN_EMAIL=${SCRIBEWORKS_ADMIN_EMAIL:?set SCRIBEWORKS_ADMIN_EMAIL in .env}
+      - SCRIBEWORKS_GOOGLE_CLIENT_ID=${SCRIBEWORKS_GOOGLE_CLIENT_ID:?set SCRIBEWORKS_GOOGLE_CLIENT_ID in .env}
+      - SCRIBEWORKS_GOOGLE_CLIENT_SECRET=${SCRIBEWORKS_GOOGLE_CLIENT_SECRET:?set SCRIBEWORKS_GOOGLE_CLIENT_SECRET in .env}
+    volumes:
+      - scribeworks-data:/data
 
-Keep the volume on a local disk. SQLite can corrupt its file on a network share (NFS, SMB).
+volumes:
+  scribeworks-data:
+```
 
-See the [configuration reference](/start/configuration/) for every setting.
+The image already stores everything under `/data`, so the volume is all the setup storage needs. Next to it, write a `.env` file:
+
+```sh
+SCRIBEWORKS_PUBLIC_URL=https://scribe.example.com
+SCRIBEWORKS_ADMIN_EMAIL=you@example.com
+SCRIBEWORKS_GOOGLE_CLIENT_ID=...
+SCRIBEWORKS_GOOGLE_CLIENT_SECRET=...
+```
+
+- `SCRIBEWORKS_PUBLIC_URL` is the address people and phones type, with no path. Set it to exactly that. When the web app is opened at any other address, the pages load but live updates are refused with a 403, so screens stop refreshing. The repository's own example compose file defaults this to `http://localhost:8080`, which is why the file above refuses to start without it.
+- `SCRIBEWORKS_ADMIN_EMAIL` is your Google account's email. That person becomes the first admin on their first sign-in. Without it, nobody can approve the first person who signs in.
+
+## 3. Start it
+
+```sh
+docker compose -f compose.yml up -d
+curl http://localhost:8080/health
+```
+
+The check answers `{"status":"ok","version":"..."}`.
+
+Keep the volume on a local disk. SQLite can corrupt its file on a network share (NFS, SMB). Back up the `/data` volume.
+
+## 4. Put TLS in front
+
+Phones need `https` to reach your server, and plain `http` is accepted only on your own computer or network. Put a reverse proxy such as Caddy or nginx in front of port 8080 and give it your public address. It must pass WebSocket upgrades, keep the browser's `Host` header and not buffer `/hubs`, or live updates fall back to slow polling or fail. [Live updates](/admin/live-updates/) has the proxy settings.
+
+## 5. First things to do
+
+1. Open your public URL and sign in with the admin email. You are now an approved admin.
+2. Decide who else may sign in. By default, new people wait in Settings › People until an admin approves them. You can switch the server to invite only, or approve a whole email domain at once. See [People and sign-in](/admin/people/).
+3. Pair a phone. Install the app, type your server's address and tap **Sign in**. See [the phone app](/using/phone/). The phone then appears under Settings › Phones.
+
+## Optional: summaries
+
+Summaries and clean-up need a language model that speaks the OpenAI API: OpenRouter, OpenAI, Ollama, llama.cpp and the like. Without one, nothing is summarised. Add `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_MODEL` and, if the endpoint needs it, `SCRIBEWORKS_LLM_API_KEY` to the environment, or set them in the web app under Settings › Summaries. See [Run the summary model](/admin/summaries/).
+
+## Next
+
+The [configuration reference](/start/configuration/) lists every setting.

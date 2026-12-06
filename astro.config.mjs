@@ -12,6 +12,13 @@ export default defineConfig({
       // A custom 404 page avoids duplicate routes and missing-entry warnings.
       disable404Route: true,
       description: 'Set up and run ScribeWorks on your own infrastructure.',
+      logo: {
+        light: './src/assets/brand/scribeworks-mark-light.svg',
+        dark: './src/assets/brand/scribeworks-mark-dark.svg',
+        replacesTitle: false,
+      },
+      favicon: '/favicon.svg',
+      customCss: ['./src/styles/brand.css'],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/scribeworksapp/scribeworks' }],
       sidebar,
       plugins: [starlightLinksValidator()],

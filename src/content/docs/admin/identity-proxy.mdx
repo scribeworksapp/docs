@@ -1,0 +1,154 @@
+---
+title: "Sign in through an identity proxy"
+description: "Let your company's identity proxy (oauth2-proxy, Cloudflare Access, Pomerium) sign people in to ScribeWorks instead of Google."
+---
+
+Some companies put internal apps behind an identity proxy and won't enable Google sign-in. ScribeWorks can trust that proxy instead: the proxy signs people in and ScribeWorks reads who they are. Nobody sees a ScribeWorks sign-in page, and the phone app keeps working.
+
+Proxy sign-in and Google sign-in never run together. If a proxy setting is on while `SCRIBEWORKS_GOOGLE_CLIENT_ID` or `SCRIBEWORKS_GOOGLE_CLIENT_SECRET` is set, the server refuses to start. Every startup error names the setting at fault and never prints its value. For Google, see [People and sign-in](/admin/people/).
+
+## Pick a mode
+
+Proxy sign-in turns on when one of two settings is present. With neither, it's off and every other proxy setting is ignored. Setting both stops startup.
+
+| Mode | Turned on by | What ScribeWorks trusts | Use it when |
+|---|---|---|---|
+| Token | `SCRIBEWORKS_AUTH_PROXY_TOKEN_HEADER` | A signed JWT in that header. ScribeWorks checks the signature against the issuer's keys, the issuer, the audience (if set) and the expiry. It doesn't matter who sent it. | The proxy can pass a signed token. This is the recommended mode. |
+| Header | `SCRIBEWORKS_AUTH_PROXY_EMAIL_HEADER` | A plain email header, and only when the connection comes from loopback or an address in `SCRIBEWORKS_TRUSTED_PROXIES`. Nothing is signed, so the network is the protection. | The proxy can only set plain headers. |
+
+In token mode a forged token fails the signature check, so a client that reaches ScribeWorks directly still can't pretend to be someone. In header mode, anyone who can reach ScribeWorks from a trusted address can. Keep that list short.
+
+## Settings
+
+All settings are environment variables. In token mode the issuer's keys are fetched on first use, cached for an hour, and re-read at most once a minute when a token names a key ScribeWorks hasn't seen.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `SCRIBEWORKS_AUTH_PROXY_TOKEN_HEADER` | unset | Turns on token mode. The header holding the proxy's signed JWT. A leading `Bearer ` is stripped, so `Authorization` works. |
+| `SCRIBEWORKS_AUTH_PROXY_TOKEN_ISSUER` | unset | Required in token mode. The token's `iss`, matched exactly. An `https` URL, or `http` to `127.0.0.1`, `[::1]` or `localhost` only. |
+| `SCRIBEWORKS_AUTH_PROXY_TOKEN_JWKS_URL` | unset | Where to fetch the signing keys. Unset means ScribeWorks reads `<issuer>/.well-known/openid-configuration` and follows its `jwks_uri`. Same URL rules as the issuer. |
+| `SCRIBEWORKS_AUTH_PROXY_TOKEN_AUDIENCE` | unset | When set, the token's `aud` must contain it. Set it whenever the proxy gives you one. |
+| `SCRIBEWORKS_AUTH_PROXY_EMAIL_CLAIM` | `email` | The claim holding the person's email. |
+| `SCRIBEWORKS_AUTH_PROXY_NAME_CLAIM` | `name` | The claim holding the display name. With none, the email's local part is used. |
+| `SCRIBEWORKS_AUTH_PROXY_EMAIL_HEADER` | unset | Turns on header mode. The header holding the person's email. |
+| `SCRIBEWORKS_AUTH_PROXY_NAME_HEADER` | unset | Header mode only: an optional header with the display name. |
+| `SCRIBEWORKS_AUTH_PROXY_SIGN_OUT_URL` | unset | Where the web goes after Sign out ends the ScribeWorks session: a path starting with a single `/`, or an absolute http(s) URL without a user name or password. With none set there is no Sign out, and the menu tells people to sign out of the proxy. |
+| `SCRIBEWORKS_AUTH_PROXY_NAME` | `Company sign-in` | What people see the proxy called. |
+| `SCRIBEWORKS_AUTH_PROXY_REQUIRE_APPROVAL` | `false` | `true` makes a new person wait for an admin to approve them. Any value but `true` or `false` stops startup. |
+| `SCRIBEWORKS_TRUSTED_PROXIES` | unset | Comma-separated CIDRs or single addresses, such as `172.18.0.0/16, fd00::/8`. See below. |
+| `SCRIBEWORKS_PUBLIC_URL` | unset | The address people and phones reach the server at, such as `https://scribe.example.com`. Set it behind a proxy. |
+
+`SCRIBEWORKS_TRUSTED_PROXIES` does two jobs. In header mode it lists who may send the identity header. In every mode, a request from one of those addresses takes its client address from the last `X-Forwarded-For` entry (one hop). `X-Forwarded-Proto` and `X-Forwarded-Host` are never trusted: the scheme and host come from `SCRIBEWORKS_PUBLIC_URL`. Loopback always counts as trusted for the header. An entry that isn't a CIDR or an address stops startup.
+
+`SCRIBEWORKS_PUBLIC_URL` matters here because the phone's sign-in issuer comes from it. Without it the issuer is the server's internal address, which the phone can't use, and the server logs a warning at startup.
+
+## Set it up
+
+The common case is token mode behind oauth2-proxy or Cloudflare Access. The steps are the same either way:
+
+1. Set `SCRIBEWORKS_PUBLIC_URL` to the public address.
+2. Set the token header, issuer and, if the proxy gives you one, the audience.
+3. Make the proxy let the [pass-through paths](#paths-the-proxy-must-let-through) through untouched.
+4. Make the ScribeWorks container reachable only through the proxy (see [Block direct access](#block-direct-access)).
+5. Restart ScribeWorks, then [check it works](#check-it-works).
+
+### Example: oauth2-proxy in token mode
+
+oauth2-proxy can pass the OIDC ID token as `Authorization: Bearer`. The issuer is your OIDC provider's issuer, and the audience is the client ID. Replace the example hosts.
+
+```sh
+SCRIBEWORKS_PUBLIC_URL=https://scribe.example.com
+SCRIBEWORKS_AUTH_PROXY_TOKEN_HEADER=Authorization
+SCRIBEWORKS_AUTH_PROXY_TOKEN_ISSUER=https://login.example.com
+SCRIBEWORKS_AUTH_PROXY_TOKEN_AUDIENCE=scribeworks-client-id
+SCRIBEWORKS_AUTH_PROXY_SIGN_OUT_URL=/oauth2/sign_out
+```
+
+```toml
+# oauth2-proxy.cfg
+upstreams = ["http://scribeworks:8080"]
+pass_authorization_header = true
+skip_auth_routes = [
+  "(?i)^/api/app(/|$)",
+  "(?i)^/api/hooks/fetch(/|$)",
+  "(?i)^/health(/|$)",
+  "(?i)^/mcp(/|$)",
+  "(?i)^/\\.well-known/oauth-protected-resource(/|$)",
+  "(?i)^/\\.well-known/oauth-authorization-server(/|$)",
+  "(?i)^/oauth/(token|register|revoke)(/|$)",
+]
+```
+
+On a real phone sign-in, check that `Authorization` still reaches ScribeWorks on `/api/app/`. If your oauth2-proxy strips it on skipped routes (`skip_auth_strip_headers` is on by default), turn that option off and strip the identity headers in the proxy in front instead.
+
+### Example: Cloudflare Access in token mode
+
+Cloudflare adds the signed token as `Cf-Access-Jwt-Assertion`. The issuer is `https://<team>.cloudflareaccess.com`, the keys are at `/cdn-cgi/access/certs`, and the audience is the application's AUD tag (Zero Trust › Access › Applications › the app › Additional settings).
+
+```sh
+SCRIBEWORKS_PUBLIC_URL=https://scribe.example.com
+SCRIBEWORKS_AUTH_PROXY_TOKEN_HEADER=Cf-Access-Jwt-Assertion
+SCRIBEWORKS_AUTH_PROXY_TOKEN_ISSUER=https://acme.cloudflareaccess.com
+SCRIBEWORKS_AUTH_PROXY_TOKEN_JWKS_URL=https://acme.cloudflareaccess.com/cdn-cgi/access/certs
+SCRIBEWORKS_AUTH_PROXY_TOKEN_AUDIENCE=<the AUD tag>
+```
+
+In Access, add a Bypass policy (or a separate application) for each pass-through path, with the same segment rule: `/api/app`, `/api/hooks/fetch`, `/health`, `/mcp`, `/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`, `/oauth/token`, `/oauth/register` and `/oauth/revoke`. Leave `/oauth/authorize` under the normal policy.
+
+Cloudflare's token has an `email` claim and no `name` claim, so people are named from their email. Sign out with `https://acme.cloudflareaccess.com/cdn-cgi/access/logout`. Token mode needs no header stripping.
+
+Header mode, Pomerium and the full oauth2-proxy header example are in the [product guide](https://github.com/scribeworksapp/scribeworks/blob/main/docs/identity-proxy.md).
+
+## Paths the proxy must let through
+
+These paths carry their own credentials. The proxy must let them through untouched, and ScribeWorks never reads proxy identity on them. Matching is case-insensitive and by path segment: `/Health` is `/health`, `/health/x` is on the list, and `/healthz` is not. Write the proxy's rules with the same meaning.
+
+| Path | Why |
+|---|---|
+| `/api/app/` | The phone: uploads, reads, live updates and the sign-in code exchange, each with the phone's own key |
+| `/api/hooks/fetch` | Webhook receivers fetch a payload with the token in their delivery |
+| `/health` | Health checks |
+| `/mcp` | AI agents, with their own OAuth tokens |
+| `/.well-known/oauth-protected-resource` | Agents discover how to sign in |
+| `/.well-known/oauth-authorization-server` | Agents discover how to sign in |
+| `/oauth/token`, `/oauth/register`, `/oauth/revoke` | Agents swap and refresh their tokens |
+
+`/oauth/authorize` and `/api/oauth/consent/*` stay behind the proxy, because a person must be signed in there. Settings › Sign-in lists these paths for you to copy.
+
+In header mode, a client can send the email and name headers itself. The proxy must remove them from every incoming request, pass-through routes included, and set its own only where it authenticates. Token mode doesn't need this.
+
+## What people see
+
+- A new person is created on their first visit, named from the proxy (or the email's local part), and approved at once. Set `SCRIBEWORKS_AUTH_PROXY_REQUIRE_APPROVAL=true` to make them wait, as they do with Google.
+- `SCRIBEWORKS_ADMIN_EMAIL` still names the first admin.
+- Sign-up mode, allowed domains and invites don't apply. People hides **Invite people**.
+- A person an admin has rejected or disabled gets no session, and the web shows a page saying so.
+- ScribeWorks reads the proxy's identity on every request outside the pass-through list, and issues the usual session cookie. If the proxy later sends a different person, the cookie is replaced with theirs. If the proxy sends nobody, an existing cookie keeps working.
+
+### The phone
+
+The phone signs in through its browser, the same way as without a proxy. The confirm page sits behind the proxy, so the proxy sends the person to the company sign-in and back, and the app then swaps a code for its own key. From then on it calls `/api/app/...`, which the proxy lets through. Live updates use `/api/app/hubs/live`.
+
+On `/api/app/` only the phone's key counts. Cookies and proxy identity are ignored there, and a wrong or missing key answers 401. The phone sends its key as the `access_token` query value on the live connection, so strip that value from the proxy's access logs for `/api/app/hubs/live`.
+
+A phone build and the server ship together: a phone built for this feature can't sign in to a server from before it.
+
+## Block direct access
+
+Proxy sign-in is only as strong as the proxy. Make the server unreachable except through it: publish the container's port on the proxy's network only, or bind it to loopback, and firewall the rest. A session cookie lasts up to 14 days, so someone removed from your identity provider keeps access wherever the server can be reached directly. When someone leaves, disable them in Settings › People as well.
+
+## Check it works
+
+Admins open Settings › Sign-in to see how the server is set up: the mode in use, the proxy settings (read-only, each with the variable that sets it, so change them in the environment and restart), how new people are treated, and the pass-through paths.
+
+**Check headers** shows what this request carried. It lists the address the request came from and whether it counts as a trusted proxy, then each check in order: peer (header mode only), header, signature, issuer and audience, expiry, email and name. The first failed check comes with a plain sentence about what to fix, such as "Token expired 3 min ago". It also says whether the page loaded because of your proxy sign-in or only because of an existing session cookie. It never shows a token, a signature or a header other than the email and name.
+
+Open it through the proxy as the person you want to check. If every check passes but it says "Your existing session (cookie)", the headers aren't arriving.
+
+A full check:
+
+1. Open ScribeWorks through the proxy in a private window. You should land signed in.
+2. In Settings › Sign-in, press Check headers. Every row should read passed.
+3. From a machine that isn't the proxy, call a protected endpoint such as `/api/recordings` directly with a made-up identity header or token. It should answer 401, or the connection should fail.
+4. Send the email header to a pass-through path such as `/health` through the proxy. The proxy must have removed it.
+5. Sign in on the phone, then record and upload.

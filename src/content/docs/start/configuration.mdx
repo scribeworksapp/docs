@@ -1,52 +1,105 @@
 ---
 title: "Configuration reference"
-description: "The environment variables the ScribeWorks server reads."
+description: "Every setting the ScribeWorks server reads: environment variables and the two appsettings keys, with their defaults."
 ---
 
-| Variable | What |
-|---|---|
-| `SCRIBEWORKS_API_TOKEN` | Bearer token for `/api`. Unset means fail closed: everything but `/health` answers 401. |
-| `SCRIBEWORKS_API_EXTRA_TOKENS` | Comma-separated further tokens, one per other caller, so each can be rotated alone. |
-| `SCRIBEWORKS_DB_PATH` | The SQLite file. Default `/data/scribe-works.db`. |
-| `SCRIBEWORKS_SEQ_URL`, `SCRIBEWORKS_SEQ_API_KEY` | Also send logs to Seq when set. Logs always go to the console. |
+The server is configured with environment variables. There is no settings file to write.
 
-`GET /health` needs no token and reports the version and commit the image was built from.
+A few rules apply to every variable on this page:
 
-## Behind an identity proxy
+- Use the names exactly as written, with single underscores. A double-underscore form such as `SCRIBEWORKS__PUBLIC_URL` is not read.
+- A blank value counts as unset. That is why the example compose file can pass `${VAR:-}` for settings you leave out.
+- Change a variable and restart the container.
+- Some settings can also be set in the web app, under Settings. Where an environment variable is set it wins and locks that field.
 
-ScribeWorks can sign people in through the identity proxy your company already runs (oauth2-proxy, Cloudflare Access, Pomerium) instead of Google. The proxy signs people in and ScribeWorks reads who they are. The phone app keeps working. Proxy sign-in and Google sign-in never run together: with a proxy header set and a Google client set, the server refuses to start.
+`GET /health` needs no sign-in. It answers `{"status":"ok","version":"..."}`, where the version carries the commit the image was built from. Health checks and monitors can use it.
+
+## Storage
 
 | Variable | Default | What |
 |---|---|---|
-| `SCRIBEWORKS_AUTH_PROXY_TOKEN_HEADER` | unset | Turns on token mode (recommended): the header holding the proxy's signed JWT. A leading `Bearer ` is stripped. |
-| `SCRIBEWORKS_AUTH_PROXY_TOKEN_ISSUER` | unset | Required in token mode. An `https` URL, or `http` to loopback only. |
-| `SCRIBEWORKS_AUTH_PROXY_TOKEN_JWKS_URL` | unset | Where to fetch the signing keys. Unset means the issuer's `/.well-known/openid-configuration`. |
-| `SCRIBEWORKS_AUTH_PROXY_TOKEN_AUDIENCE` | unset | When set, the token's `aud` must contain it. |
-| `SCRIBEWORKS_AUTH_PROXY_EMAIL_CLAIM`, `SCRIBEWORKS_AUTH_PROXY_NAME_CLAIM` | `email`, `name` | The claims for the email and display name. |
-| `SCRIBEWORKS_AUTH_PROXY_EMAIL_HEADER` | unset | Turns on header mode: the header holding the email, trusted only from loopback or `SCRIBEWORKS_TRUSTED_PROXIES`. Not together with the token header. |
-| `SCRIBEWORKS_AUTH_PROXY_NAME_HEADER` | unset | Header mode: an optional display-name header. |
-| `SCRIBEWORKS_AUTH_PROXY_SIGN_OUT_URL` | unset | Where Sign out goes after it ends the ScribeWorks session: a `/path` or an absolute http(s) URL. Unset means no Sign out. |
-| `SCRIBEWORKS_AUTH_PROXY_NAME` | `Company sign-in` | What people see the proxy called. |
-| `SCRIBEWORKS_AUTH_PROXY_REQUIRE_APPROVAL` | `false` | `true` makes a new person wait for an admin. Otherwise they are approved on their first visit. |
-| `SCRIBEWORKS_TRUSTED_PROXIES` | unset | Comma-separated CIDRs or addresses of the proxies in front. They may send the header-mode email header, and their `X-Forwarded-For` sets the client address. |
-| `SCRIBEWORKS_PUBLIC_URL` | unset | The address people and phones use, such as `https://scribe.example.com`. Set it behind a proxy: the phone's sign-in issuer comes from it. |
+| `SCRIBEWORKS_DB_PATH` | `/data/scribe-works.db` | The SQLite database. The cookie-signing keys live in a folder beside it (the same name with `-keys` added), and so does the file of pending events. |
+| `SCRIBEWORKS_BLOB_PATH` | `/data/blobs` | Where uploaded audio is stored, one file per recording. |
 
-### Paths the proxy must let through
+Put both on the same local volume, as the example compose file does with `/data`. SQLite can corrupt its file on a network share (NFS, SMB, 9p). Keep that volume in your backups.
 
-These paths carry their own credentials. The proxy must let them through untouched, and ScribeWorks never reads proxy identity on them. Matching is case-insensitive and by path segment.
+## Sign-in and sign-up
 
-| Path | Why |
-|---|---|
-| `/api/app/` | The phone: uploads, reads, live updates and the sign-in code exchange, each with the phone's own key |
-| `/api/hooks/fetch` | Webhook receivers fetch a payload with the token in their delivery |
-| `/health` | Health checks |
-| `/mcp` | AI agents, with their own OAuth tokens |
-| `/.well-known/oauth-protected-resource` | Agents discover how to sign in |
-| `/.well-known/oauth-authorization-server` | Agents discover how to sign in |
-| `/oauth/token`, `/oauth/register`, `/oauth/revoke` | Agents swap and refresh their tokens |
+| Variable | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_ADMIN_EMAIL` | unset | This email becomes an approved admin the first time it signs in, but only while the server has no approved admin. Without it, the first person to sign in waits for an approval nobody can give. |
+| `SCRIBEWORKS_SIGNUP_ENABLED` | on | Only `false` makes the server invite only. Any other value, including a typo such as `no`, leaves new people waiting for approval. |
+| `SCRIBEWORKS_ALLOWED_DOMAINS` | unset | Comma-separated email domains. People from these domains are approved as soon as they sign in. |
 
-`/oauth/authorize` and `/api/oauth/consent/*` stay behind the proxy.
+[People and sign-in](/admin/people/) explains the modes, invites and roles.
 
-In header mode the proxy must also remove the email and name headers from every incoming request, pass-through routes included, because a client can send them itself. Block direct access to the server too: a session cookie lasts up to 14 days, so a person removed from your identity provider keeps access wherever the server can be reached directly.
+## Google sign-in
 
-Settings › Sign-in shows the mode, the proxy settings and these paths, and its Check headers button shows what a request carried and which check failed. The full guide, with examples for oauth2-proxy, Cloudflare Access and Pomerium, is `docs/identity-proxy.md` in the [ScribeWorks repository](https://github.com/scribeworksapp/scribeworks).
+| Variable | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_GOOGLE_CLIENT_ID` | unset | The OAuth client ID. |
+| `SCRIBEWORKS_GOOGLE_CLIENT_SECRET` | unset | The client's secret. |
+
+Google sign-in is on only when both are set. With one of them missing it stays off and the server logs a warning. With neither, nobody can sign in unless you use an identity proxy. Register `<your public URL>/api/auth/google/callback` as the client's authorised redirect URI. Google and proxy sign-in can't run together: the server refuses to start with both.
+
+:::caution[Behind a TLS proxy]
+If a reverse proxy or tunnel ends TLS in front of ScribeWorks, also set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`. Without it the server builds the Google redirect URI as `http://`, and Google rejects the sign-in with a redirect mismatch. Only do this when the server's port is reachable through the proxy alone, because it makes ScribeWorks believe the forwarded headers on every request.
+:::
+
+## Public URL and live updates
+
+| Variable | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_PUBLIC_URL` | unset | The address people and phones use to reach the server, such as `https://scribe.example.com`. It builds sign-in redirects, invite links, share links, the links in webhook payloads and the MCP and OAuth addresses. |
+
+Unset, the server falls back to the scheme and host of each request. Set it in any real deployment, and set it to the address people actually type.
+
+It also decides who may open the live-updates connection. A browser whose `Origin` differs from this address gets a 403 on `/hubs`: pages load but screens stop updating by themselves. The example `docker-compose.yml` in the repository defaults it to `http://localhost:8080`, so a server opened by its LAN IP or another name hits this. The [quick start](/start/quickstart/) makes you set it. See [Live updates](/admin/live-updates/) for the proxy side.
+
+## Redis
+
+| Variable | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_REDIS_URL` | unset | A Redis connection string. It carries the event queue, the webhook retry schedule, the live-updates backplane and the messages that end phone sessions. Add `channelPrefix=...` to the string to change the key prefix from `scribeworks`. |
+
+Unset, all of that stays in memory, which is right for one instance. Set it before you run more than one. If Redis is down, the server keeps retrying in the background. See [Live updates](/admin/live-updates/).
+
+## AI model
+
+One OpenAI-compatible endpoint serves [summaries](/admin/summaries/) and clean-up. You can set it under Settings › Summaries instead of with variables. Any variable that is set wins over the stored value and locks that field in the web app.
+
+| Variable | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_LLM_BASE_URL` | unset | The endpoint's base URL, `http` or `https`. |
+| `SCRIBEWORKS_LLM_API_KEY` | unset | The key for the endpoint. A key saved through Settings is stored encrypted. |
+| `SCRIBEWORKS_LLM_MODEL` | unset | The model name sent to the endpoint. |
+| `SCRIBEWORKS_LLM_CONTEXT_TOKENS` | `8192` | The model's context window in tokens. A value that isn't a whole number of at least 1 is ignored without a warning. |
+
+With no base URL or no model, nothing is summarised or cleaned up.
+
+## Speakers
+
+| Variable | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_MODELS_PATH` | `/app/models` | The folder with `segmentation.onnx` and `embedding.onnx`, the models the speaker finder uses. The image already contains them, so change this only to use your own copy. |
+| `SCRIBEWORKS_SPEAKERS_MAX_MINUTES` | `240` | The longest recording, in minutes, that the speaker finder decodes. A value that isn't a whole number above 0 is ignored. |
+
+Both are read from the process environment, so set them as container environment variables.
+
+## Logging
+
+Logs always go to the console.
+
+| Setting | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_SEQ_URL` | unset | Also send logs to [Seq](https://datalust.co/seq) at this URL. |
+| `SCRIBEWORKS_SEQ_API_KEY` | unset | The API key sent to Seq. Read only when the URL is set. |
+| `Serilog:MinimumLevel` | `Default` is `Information`; `Microsoft.AspNetCore`, `Microsoft.EntityFrameworkCore.Database.Command` and `System.Net.Http.HttpClient` are `Warning` | The log levels. As an environment variable, write the colons as double underscores: `Serilog__MinimumLevel__Default=Debug`. |
+
+## Allowed hosts
+
+`AllowedHosts` is a standard ASP.NET Core setting, `*` by default, that filters the `Host` header. ScribeWorks does not use it itself. As an environment variable it is just `AllowedHosts`.
+
+## Identity proxy
+
+Signing in through an identity proxy has its own `SCRIBEWORKS_AUTH_PROXY_*` variables, plus `SCRIBEWORKS_TRUSTED_PROXIES`. [Sign in through an identity proxy](/admin/identity-proxy/) is the full guide.

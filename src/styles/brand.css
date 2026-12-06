@@ -1,0 +1,71 @@
+/* ScribeWorks Rubric palette from design/brand/tokens.json (SCR-13), mapped onto Starlight.
+   Dark is the default (:root); light is set on :root[data-theme='light'], as on the SlideWorks docs.
+   The UI and docs use the system sans stack, so no web font is loaded (README: "no web font ships"). */
+
+:root {
+  --color-ground: #151210;
+  --color-panel: #1e1a17;
+  --color-edge: #2f2925;
+  --color-edge-strong: #3d3530;
+  --color-ink: #f3eee7;
+  --color-ink-dim: #e2dbd2;
+  --color-ink-muted: #a89f95;
+  --color-ink-faint: #968d83;
+  --color-signal: #f0643f;
+  --color-signal-ink: #1a0d08;
+  --color-signal-text: #f47a58;
+  --color-signal-soft: #3a211a;
+
+  --sl-color-white: var(--color-ink);
+  --sl-color-gray-1: var(--color-ink-dim);
+  --sl-color-gray-2: var(--color-ink-muted);
+  --sl-color-gray-3: var(--color-ink-faint);
+  --sl-color-gray-4: var(--color-edge-strong);
+  --sl-color-gray-5: var(--color-edge);
+  --sl-color-gray-6: var(--color-panel);
+  --sl-color-gray-7: var(--color-ground);
+  --sl-color-black: var(--color-ground);
+  --sl-color-accent-low: var(--color-signal-soft);
+  --sl-color-accent: var(--color-signal);
+  --sl-color-accent-high: var(--color-signal-text);
+  --sl-color-bg: var(--color-ground);
+  --sl-color-bg-nav: var(--color-panel);
+  --sl-color-bg-sidebar: var(--color-panel);
+  --sl-color-hairline: var(--color-edge);
+  --sl-color-hairline-light: var(--color-edge);
+  --sl-color-hairline-shade: var(--color-edge);
+  --sl-color-text: var(--color-ink-dim);
+  --sl-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sl-font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+}
+
+:root[data-theme='light'] {
+  --color-ground: #faf7f2;
+  --color-panel: #ffffff;
+  --color-edge: #e8e1d6;
+  --color-edge-strong: #d6ccbe;
+  --color-ink: #1d1a17;
+  --color-ink-dim: #2f2a26;
+  --color-ink-muted: #6b635a;
+  --color-ink-faint: #756d64;
+  --color-signal: #c8401e;
+  --color-signal-ink: #ffffff;
+  --color-signal-text: #b23517;
+  --color-signal-soft: #fbe7df;
+
+  --sl-color-white: var(--color-ink);
+  --sl-color-gray-1: var(--color-ink-dim);
+  --sl-color-gray-2: var(--color-ink-muted);
+  --sl-color-gray-3: var(--color-ink-faint);
+  --sl-color-gray-4: var(--color-edge-strong);
+  --sl-color-gray-5: var(--color-edge);
+  --sl-color-gray-6: var(--color-panel);
+  --sl-color-gray-7: var(--color-ground);
+  --sl-color-black: var(--color-ground);
+}
+
+/* Selected sidebar item: the README's "selected rows" use, signal-soft with signal-text. */
+.sidebar-content a[aria-current='page'] {
+  color: var(--color-signal-text);
+  background-color: var(--color-signal-soft);
+}
