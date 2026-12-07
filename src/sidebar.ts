@@ -19,6 +19,7 @@ export const sidebar = [
       { label: 'The phone app', link: '/using/phone/' },
       { label: 'The web app', link: '/using/web/' },
       { label: 'Speaker identification', link: '/using/speakers/' },
+      { label: 'Speakers found on the phone', link: '/using/speakers-on-phone/' },
       { label: 'Summaries', link: '/using/summaries/' },
       { label: 'Clean-up and vocabulary', link: '/using/cleanup-vocabulary/' },
       { label: 'Share a recording', link: '/using/sharing/' },
