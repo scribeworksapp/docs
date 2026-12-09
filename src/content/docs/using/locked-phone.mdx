@@ -3,4 +3,155 @@ title: Use it with the phone locked
 description: Control and start recordings from the lock screen, and let the phone transcribe and upload while locked.
 ---
 
-This page is being written.
+You can record with the phone in your pocket. While a recording runs, a card on the lock screen holds the buttons you need. You can also start a recording without unlocking, and let the phone transcribe and upload it afterwards. This page covers each of those. The basics of recording are on [the phone app](/using/phone/) page.
+
+## The card while you record
+
+While the phone's microphone is recording, a card on the lock screen shows "Recording" or "Paused", the time, and three buttons: Pause or Resume, Bookmark and Stop. They work without unlocking. A recording has no time limit; it runs as long as the phone has space.
+
+On Android:
+
+- The card is a notification. On Android 16 and later the system can promote it to a Live Update at the top of the lock screen.
+- Samsung's Now Bar doesn't show it, because that bar only lists apps on Samsung's own list. You also won't see a chip in the status bar.
+- A phone call doesn't stop the recording.
+
+On iPhone:
+
+- The card is a Live Activity on the Lock Screen and in the Dynamic Island. It needs iOS 17 or later. On iOS 16 there is no card, but recording works in the app as usual.
+- A phone call or Siri pauses the recording and the card reads "Paused". Resume it from the card or in the app.
+- iOS removes any Live Activity after 8 hours. The recording carries on, and the microphone indicator still shows it.
+
+The card never shows a title, a person's name or any transcript text. It says only "Recording", "Paused" or "Saved", the time and how many bookmarks you've added. On Android the notification stays visible with its buttons even if you hide lock-screen content.
+
+Bookmarks are saved with the recording and sent to the server. Nothing shows them on a transcript yet.
+
+### Notifications and Live Activities
+
+ScribeWorks asks for notification permission the first time you record on Android. iPhone has no prompt, because Live Activities are a setting. If notifications (Android) or Live Activities (iPhone) are off, the Record screen shows a banner with a **Turn on** button. Recording still works without the card.
+
+## Start without unlocking
+
+With **Start from the lock screen** on, one tap on a locked phone starts a recording and the phone stays locked. A second tap on the same tile or control stops and saves it.
+
+Anyone holding your phone can start a recording while this is on. The microphone indicator and the recording card always show, so a recording can't start unseen, and stopping always saves. The setting is off by default.
+
+### Turn it on
+
+Open Settings › Recording › Start from the lock screen and switch it on. The setup page shows a readiness list. A row that isn't ready says why and has a button to fix it.
+
+On Android the list has Microphone, Notifications and Record tile:
+
+1. On Android 13 and later, tap **Add tile**. Android asks "Add tile to Quick Settings?". Tap **Add tile** again.
+2. On older versions the button reads **How to add**. Open the Quick Settings edit screen and drag the "Record" tile into the panel yourself.
+3. Lock the phone, swipe down and tap **Record**.
+
+On iPhone you need iOS 18 or later. On an older iPhone the row in Settings says "Needs iOS 18". The setup page asks for the microphone and Live Activities, then shows two ways in:
+
+- Lock Screen: touch and hold the Lock Screen, tap Customise, tap the minus on a bottom button, then the plus, and pick "ScribeWorks · Record". iOS asks you to press and hold a Lock Screen button.
+- Control Center: add the same control in edit mode. One tap is enough there.
+
+You can also ask Siri. Say "Start a recording in ScribeWorks" or "Record with ScribeWorks". It needs no setup.
+
+### What you'll see
+
+A start on Android gives one short vibration. A stop gives two. The tile or control shows "Recording" and the time while a recording runs, and "Paused" and the time while it's paused. It works for a recording you started in the app too.
+
+A recording started this way gets a small **Lock screen** tag on the phone and on the web. Recording doesn't need the server, so a start works the same when you're signed out or offline. Transcription and upload wait as usual.
+
+| You see | What it means |
+|---|---|
+| "Unlock to record" | The setting is off, or Android notifications are off. The phone asks you to unlock (Face ID on iPhone), then starts. With the setting off, the tile adds "Turn on 'Start from the lock screen' in ScribeWorks to skip this." |
+| "Unlock once to record", and "Needed after the phone restarts." | The phone hasn't been unlocked since it restarted. Nothing records until you unlock it once. |
+| "Couldn't start recording. The microphone is in use by a call." | A call or another app has the microphone. ScribeWorks doesn't retry. |
+| "Microphone not allowed. Open ScribeWorks to allow it." | Microphone permission was taken away. |
+| "Already recording" | Siri says this if a recording is already running. A tap on the tile or control stops it instead. |
+| "Not enough space to record" | A start from the lock screen is refused under 200 MB free. The Record button in the app has no such check. |
+
+## Buttons and shortcuts
+
+A hardware button can start the same recording as the tile.
+
+### Android
+
+Phones from most makers can only map a button to an app, so ScribeWorks adds a second app-list entry called Record.
+
+1. Open Settings › Recording › Start from the lock screen › Side key and Quick Tap.
+2. Turn on **Show Record in the app list**. It's off by default. Record appears in your app list with the ScribeWorks icon and a red dot.
+3. Map your phone's shortcut to Record using the steps below. The app shows your maker's steps first and folds the rest under "Other phones".
+4. Lock the phone and try it.
+
+If the microphone or notifications aren't allowed yet, the page shows "Finish the checks on Lock screen start first" above the steps. The **Open Settings** button opens your phone's Settings app. It doesn't jump straight to a maker's own page.
+
+Samsung, side key double press: open Settings › Advanced features › Side button, turn on **Double press**, pick **Open app**, then pick **Record**.
+
+Pixel, Quick Tap (double tap the back): open Settings › System › Gestures › Quick Tap to start actions, turn it on, pick **Open app**, then pick **Record**.
+
+Motorola, Quick Launch (double tap the back): open Settings › Gestures › Quick Launch, turn it on, pick **Open an app**, then pick **Record**.
+
+Nothing, Essential Key: open Settings › Essential Key, pick **Open an app**, then pick **Record**.
+
+Any other Android phone: if it has a button or gesture that opens an app, pick **Record**.
+
+Opening Record does what the tile does. On a locked phone it starts a recording and stays locked, with one vibration. Opening it again while recording stops and saves, with two vibrations. On an unlocked phone it starts silently and the app doesn't open. If the lock-screen setting is off, Record asks you to unlock and then starts.
+
+Because Record can be opened by a maker's shortcut, another app on screen could open it too. It only exists while **Show Record in the app list** is on, it only records without an unlock while the lock-screen setting is on, and the microphone indicator, the notification and the vibration always happen.
+
+If you turn **Show Record in the app list** off, Record leaves the app list at once. The app then warns that a shortcut that opened it has nothing to open. On a Samsung it says your side key goes back to Samsung's own setting, usually Quick launch camera.
+
+### iPhone
+
+The Action button row on the setup page opens a guide. The Action button steps show only on iPhones that have one. Other iPhones get the line "This iPhone has no Action button. Back Tap works on any iPhone." and then the Back Tap steps.
+
+Action button: open Settings › Action button, swipe to **Controls**, tap **Choose a Control** and pick **ScribeWorks · Record**. You can also swipe to **Shortcut** and pick **Start a recording in ScribeWorks**.
+
+Back Tap: open Settings › Accessibility › Touch › Back Tap, pick **Double Tap**, then pick **Start a recording in ScribeWorks**. Back Tap on a locked iPhone isn't confirmed. It may ask for Face ID first.
+
+### Not supported
+
+Volume keys, Bluetooth shutter remotes and headset buttons can't start a recording. Neither can the S Pen, Camera Control or the XCover key.
+
+## After you stop, while locked
+
+After Stop, ScribeWorks can carry on while the phone stays locked. It transcribes on the phone, then uploads the result to your server. A single card follows the recording from Record to Synced.
+
+Open Settings › While the phone is locked:
+
+- **Transcribe and upload** is on by default. Off means nothing runs after Stop until you open the app, and no card stays behind.
+- **Only while charging** is off by default ("Otherwise it runs on battery too"). With it on, locked sync runs only while the phone is charging.
+- **Lock-screen card** shows On or Off, depending on whether the system lets ScribeWorks show it. On iPhone the row is called Live Activities.
+
+No card, notification or widget shows a title, a name or transcript text. Only the stage, counts, a percentage and times appear.
+
+### Android
+
+The recording card carries on after Stop. It reads "Saving…", then "Transcribing 42%" with a progress bar and "1 of 2 · then uploads to" your server, then "Uploading", then "Synced" with "Goes away in a minute." Synced disappears after about a minute, with no sound.
+
+When the work has to wait, the card turns into a silent one you can swipe away:
+
+| Card | What it means |
+|---|---|
+| "1 waiting for Wi-Fi", "Transcribed. Uploads when you're on Wi-Fi." | Uploads wait for Wi-Fi. **Use mobile data** sends what is waiting once and leaves your setting alone. |
+| "Couldn't reach" your server, "Will try again." | The server didn't answer. **Try again** retries now. |
+| "Waiting for approval", "Carries on once the server approves it." | An admin hasn't approved your account yet. |
+| "Sign in to upload", "Opens ScribeWorks to sign in." | You need to sign in again. |
+| "Paused · battery NN%", "Carries on above 20% or when charging." | Below 20% battery and not charging. Plugging in starts the work. |
+| "Paused · phone hot", "Carries on when it cools down." | The phone is hot. It resumes from the last finished part. |
+| "Waits for charging", "Carries on when you plug in." | **Only while charging** is on and the phone is unplugged. |
+| "Paused", "Carries on later" | Android gives this kind of work about 6 hours in 24. Opening the app, or a window about an hour later, resumes it. |
+
+The work runs in short windows of up to about 9 minutes, even if you swiped the app away. A long recording carries on across windows, with about a minute between them. After two retry windows in a row make no progress, Android stops retrying until you open the app or tap the button on the card.
+
+### iPhone
+
+On iOS 26 and later the system's own progress card takes over after Stop. It reads "Saving…", then "Transcribing" with "ScribeWorks · 1 of 2 · then uploads" and a bar, then "Uploading". There is no percentage in the title. The system can refuse to run the work, and the cross on the card stops it. In both cases the recording syncs when you open the app, and the card reads "Saved · syncs when you open ScribeWorks" for 15 minutes.
+
+On iOS 17 to 25 nothing runs while the phone is locked. The recording transcribes and uploads the next time you open ScribeWorks.
+
+Two lock-screen widgets show sync status, with counts and a time and never a title. The rectangular one reads "ScribeWorks", "N to sync" and "synced HH:MM", or "All synced · HH:MM". When sync is waiting, the headline says why: "Wi-Fi wait", "Can't reach server", "Needs charging", "Sign in to upload", "Waiting for approval" or "Paused". The round one shows the number, or a check mark. Before the first unlock after a restart they say "Unlock once to see status". Tap a widget to open the app.
+
+### Limits
+
+- Transcription runs on the phone's processor, so a long recording takes a while, and locked it may run slower.
+- Nothing runs before the first unlock after a restart, on either platform. The phone's data isn't readable until then.
+- If an Android upload was cut off, it starts again from the beginning.
+- With **Transcribe and upload** off, or with **Only while charging** on and the phone unplugged, an iOS 26 Stop can briefly show "Saving…" before the card closes. The recording syncs when you open the app.
