@@ -13,10 +13,10 @@ Above the table:
 
 - **Search** filters by title (the box says "Search titles and summaries").
 - **Mine / Shared with me / All** switches between your own recordings and ones other people shared with you. See [Sharing](/using/sharing/).
-- The **source** chips narrow the list to the phone microphone, imported files or a Plaud.
+- The **source** chips narrow the list to the phone microphone, imported files or a Bluetooth voice recorder.
 - **Summary** filters by whether a recording has a summary: any, has one, none or failed. See [Summaries](/using/summaries/).
 
-Each row shows the title, source, when it was recorded, length, word count, summary state and which phone it came from. A title in italics is still the automatic one, like "Plaud · 5 Dec 07:15". A recording with no summary has a **Summarise** link in its row.
+Each row shows the title, source, when it was recorded, length, word count, summary state and which phone it came from. A title in italics is still the automatic one, like "Recorder · 5 Dec 07:15". A recording that was started from the phone's lock screen has a **Lock screen** tag next to its title. A recording with no summary has a **Summarise** link in its row.
 
 An empty list means no phone has uploaded anything yet. Recordings arrive only from the [phone app](/using/phone/).
 
@@ -31,15 +31,17 @@ Click a title to open it.
 - **Clean, Changes and Raw** switch between the readable version, what clean-up changed, and the original. See [Clean-up and vocabulary](/using/cleanup-vocabulary/).
 - **Details** on the side shows source, when it was recorded, and, for your own recordings, when it was **Copied** (from a recorder to the phone), **Transcribed** and **Uploaded**, which phone it came from, the speech model, and whether the audio is on the server or kept on the phone.
 
+If the server has an AI model set up, an **AI** card on the side shows what ran on your recording: the model and provider for each task, the tokens used and the cost, and a total. A mark shows when a fallback model did the work. While a provider is down, a task reads "Waiting for" and the provider's name, and the server retries. When a summary is ready and the title is still the automatic one, ScribeWorks may suggest a title with **Use this title** and **Not now**. The AI card and the suggested title are for the recording's owner. See [Summaries](/using/summaries/) and [AI models and providers](/admin/ai-models/).
+
 ### Copy, download and delete
 
 To copy part of a transcript, select the words. A small toolbar appears with **Copy**, **Add to vocabulary** and **Always write as…**.
 
 **Download** offers the audio (if you may download it and it was uploaded), the transcript as `.txt`, `.md`, `.srt` or `.vtt` (clean text has all four, raw text has `.txt`, `.srt` and `.vtt`), and the summary once there is one. Files carry speaker names when speakers were found.
 
-**Delete recording**, at the bottom of the side panel, asks first and removes the recording from the server. The copy on your phone stays until you delete it there.
+**Delete recording**, at the bottom of the side panel, asks first and removes the recording from your list, and from the lists of everyone you shared it with. The server keeps the data and the audio in its storage, so an admin can still find them there (see [Database and audio storage](/admin/storage/)). The copy on your phone stays until you delete it there.
 
-There is no Forget on the web. Forget belongs to a Plaud recorder in the phone app (see [The phone app](/using/phone/)).
+There is no Forget on the web. Forget belongs to a Bluetooth voice recorder in the phone app (see [The phone app](/using/phone/)).
 
 ## Settings
 
@@ -54,6 +56,8 @@ Settings has a column of sections. Everyone sees the ones under "You":
 | Summary templates | The shapes summaries can take. |
 | Agents | Connecting AI agents to your recordings. |
 | Webhooks | Sending events to other tools. |
+| AI | Which models write summaries and clean-up. Everyone can read it; only admins can change it. See [AI models and providers](/admin/ai-models/). |
+| Usage | Your own AI use by month, with tokens and cost. Admins see the whole server and can **Export CSV**. |
 
 Admins also see a "This server" group: People, Sign-in, Storage and Server webhooks. See [People and sign-in](/admin/people/) and [Webhooks](/admin/webhooks/).
 
