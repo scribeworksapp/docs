@@ -21,7 +21,7 @@ A provider is a place that serves models. An admin adds one under Settings › A
 
 Adding a provider fails when the address isn't a valid web address, when the key is refused, or when no model is ticked.
 
-Model lists refresh by themselves. A local server's list updates every 10 minutes, and OpenRouter's models and prices once a day. **Find models** and **Refresh** do it on demand. If a model disappears from its provider, each task that used it shows "Pick a model" and runs its fallback until an admin chooses another.
+Model lists refresh by themselves. A local server's list updates every 10 minutes, and OpenRouter's models and prices once a day. When you add a local server, **Find models** reads its list straight away. If a model disappears from its provider, each task that used it shows "Pick a model" and runs its fallback until an admin chooses another.
 
 Keys are encrypted on the server and the page shows only the last four characters. Keep the data volume together with its key folder (`-keys`, beside the database file), or the stored keys can't be read again. On Postgres the keys live in the database instead, so there is no folder to keep. See [Database and audio storage](/admin/storage/).
 
