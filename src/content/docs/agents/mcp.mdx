@@ -11,7 +11,7 @@ An agent signs in as you and sees only your own recordings, never anyone else's,
 
 The MCP endpoint is your server's public address followed by `/mcp`, for example `https://scribe.example.com/mcp`. It is the server's `SCRIBEWORKS_PUBLIC_URL` plus `/mcp`. Settings › Agents shows it ready to copy, with set-up steps for each client.
 
-ScribeWorks speaks MCP over Streamable HTTP. There is no token to paste: the agent signs in with OAuth. A client that can't do OAuth can't connect yet.
+ScribeWorks speaks MCP over Streamable HTTP. There is no token to paste: the agent signs in with OAuth. A client that can't do OAuth can't connect directly. An admin can put an MCP gateway in front instead, as described under [For admins](#for-admins-through-an-mcp-gateway).
 
 ## Connect a client
 
@@ -70,3 +70,23 @@ Settings › Agents lists each connected agent with when you allowed it and when
 In Settings › Agents, under Connected agents, choose Revoke next to an agent and confirm. Its next call fails and it has to sign in again. You can connect it again later.
 
 Admins have a switch on the same page, Agent access (MCP). Turning it off stops every agent on the server from connecting or calling tools. Existing connections are kept and work again when it is turned back on.
+
+## For admins: through an MCP gateway
+
+Some companies run an MCP gateway in front of their tools. The gateway signs people in upstream and tells ScribeWorks who is calling by setting a header on `/mcp`. To use it, set `SCRIBEWORKS_MCP_GATEWAY_EMAIL_HEADER` to that header's name, such as `x-user-email`, and restart. With it unset or blank, `/mcp` accepts only OAuth agents.
+
+The header value must be exactly one usable email address. ScribeWorks trusts it only on requests whose raw path is exactly `/mcp`, and the gateway needs no agent token.
+
+The setting doesn't make the header trustworthy by itself. If any of these fail, anyone who can reach `/mcp` can act as anyone else:
+
+- The gateway strips or replaces any copy of the header a client sends, on every request that reaches `/mcp`.
+- Clients can reach ScribeWorks only through the gateway.
+- The gateway forwards the path `/mcp` unchanged, so not `/MCP`, `/mcp/` or a decoded spelling.
+
+The gateway shows in Settings › Agents like any other agent, with read and rename scope, while it is in use. Revoking it signs the gateway out, and the person's next call through the gateway starts a new connection.
+
+New people are approved on their first call from the gateway unless you ask for approval:
+
+- If [proxy sign-in](/admin/identity-proxy/) is on, `SCRIBEWORKS_AUTH_PROXY_REQUIRE_APPROVAL=true` makes a new person wait for an admin, as it does in the browser.
+- If only the gateway setting is on, `SCRIBEWORKS_AUTH_PROXY_REQUIRE_APPROVAL` is ignored and any unknown email is approved at once. Restrict who can reach the gateway, or reject people in Settings › People who shouldn't be there.
+- `SCRIBEWORKS_ADMIN_EMAIL` still makes the first admin, while the server has no approved admin, on that person's first call through the gateway too.
