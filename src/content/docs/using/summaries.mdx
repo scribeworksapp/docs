@@ -5,7 +5,7 @@ description: "Each recording gets an overview, key points, decisions and action 
 
 A summary sits above the transcript on a recording's page. It has a short overview, then sections such as key points, decisions and action items. Each point carries a time, and selecting it plays the recording from that moment. The summary is written in the same language as the transcript, so a Thai recording gets a Thai summary.
 
-Summaries need an AI model that your admin has set up. If they haven't, the card says "Summaries aren't set up on this server" and, for an admin, offers **Set up summaries**. See [The AI model for summaries](/admin/summaries/) if you run the server.
+Summaries need an AI model that your admin has set up. If they haven't, the card says "Summaries aren't set up on this server" and, for an admin, offers **Set up summaries**. If you run the server, see [AI models and providers](/admin/ai-models/) and [Summaries settings and a local model](/admin/summaries/).
 
 ## When a summary appears
 
@@ -15,7 +15,8 @@ A few things stop that from happening on its own:
 
 - An admin can turn off **Summarise automatically** in Settings › Summaries. Then a recording shows "No summary yet" until someone presses **Summarise**.
 - A transcript under 80 words is not summarised on its own. The card says "Too short" and offers **Summarise anyway**.
-- If the model can't be reached or answers badly, the card says "Summary failed" with the reason. **Try again** runs it once more. Admins also get a link to Settings › Summaries.
+- If the model can't be reached or answers badly, the card says "Summary failed" with the reason. **Try again** runs it once more. Admins also get a link to Settings › AI.
+- If the AI provider is down, the card says "Waiting for" the provider's name. ScribeWorks tries again every 5 minutes, or uses the task's fallback model if the admin set one, and the summary carries on by itself once the provider answers. You don't need to press anything.
 
 The Recordings list has a Summary column with the same states. On a row with no summary, **Summarise** there starts one. Only the owner of a recording can start one. On the phone you can read a summary and jump to the moments it names. To edit it or change its template, open the recording on the web.
 
@@ -50,18 +51,48 @@ Changing your default does not redo old summaries. An admin sets the default for
 The buttons in the summary's header work on the web:
 
 - The template name opens a picker. Choosing another template makes a new summary with it.
-- **Regenerate** writes a new summary from the transcript with the same template. If you edited the current one by hand, ScribeWorks asks first. Your edited version stays in History either way.
+- **Regenerate** writes a new summary from the transcript with the same template. If you edited the current one by hand, ScribeWorks asks first. Your edited version stays in History either way. See below to use a different model.
 - **Edit** opens the summary as one text box you can change by hand.
 - **History** lists every version, with the one you are on, and lets you go back to an earlier one.
 - **Copy** puts the summary on the clipboard as text.
 
 If a template changes after a summary was made with it, the summary stays as it was and shows "made with an older version" next to Regenerate.
 
+### Regenerate with another model
+
+Regenerate offers the models your server already uses, with what each would cost, local ones first. Pick one to write the summary again with it. Admins also get **Pick another model…**, which opens the full list of the server's models. A pick applies to that one run, and if the model fails there is no fallback.
+
+## Suggested titles
+
+When a summary is ready, ScribeWorks may suggest a title for the recording, taken from the same summary. It appears on the recording's page as "Suggested title from the summary" with three buttons:
+
+- **Use this title** renames the recording. It is an ordinary rename, and Undo works as usual.
+- **Edit first** lets you change the wording before it is saved.
+- **Not now** hides the suggestion for good on every device, even after you regenerate.
+
+Nothing is renamed on its own. The suggestion shows only while all of these hold:
+
+- You own the recording. People it is shared with never see it.
+- Nobody has renamed the recording since it was uploaded, on the web, on the phone or through an AI agent.
+- You haven't chosen Not now for it.
+- The suggestion differs from the current title, ignoring capital letters.
+
+## Tokens and cost
+
+A recording's AI card says which model made each result, and marks one that a fallback model made. It also shows the tokens used and the cost. You see your own recordings' cost, and admins see the server's. Settings › Usage adds up your own use by month. See [AI models and providers](/admin/ai-models/) for the details.
+
 ## What is sent to the AI model
 
-For each summary, ScribeWorks sends the model the recording's title and the transcript text with its segment times, together with the template's instructions. It never sends audio.
+For each summary, ScribeWorks sends the model:
 
-Where that text goes depends on the endpoint your admin chose. It may be a model on your own network, or a cloud service such as OpenRouter or OpenAI. Settings › Summaries names the address under "Where transcripts go", so you can see it. If you need it changed, ask your admin.
+- the recording's title and its language;
+- the transcript text with its segment times;
+- the speaker names, when speaker identification found more than one person, so action items can say who took them on;
+- the template's instructions.
+
+It never sends audio.
+
+Where that text goes depends on the model your admin chose for the Summary task. It may run on your own network (marked Local), or at a cloud service such as OpenRouter (marked Cloud). Settings › AI shows which, so you can see it. A Local model never falls back to a Cloud one. If you need it changed, ask your admin.
 
 ## How long it takes
 

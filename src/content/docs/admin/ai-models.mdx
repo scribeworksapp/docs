@@ -1,6 +1,92 @@
 ---
 title: AI models and providers
-description: Pick the AI providers and models ScribeWorks uses for summaries and clean-up, with fallbacks and cost tracking.
+description: Add AI providers, choose a model and a fallback for each task, and see what the AI costs.
 ---
 
-This page is being written.
+ScribeWorks sends transcript text to an AI model to write [summaries](/using/summaries/) and to [clean up transcripts](/using/cleanup-vocabulary/). This page is for whoever runs the server. It covers adding providers, giving each task a model and a fallback, what happens when a provider is down, and where tokens and cost show up. Audio never goes to a model, only transcript text.
+
+## Who can change it
+
+Only admins configure AI, and only for the whole server. Everyone else sees a read-only Settings › AI with the privacy note and the model each task uses. People can't bring their own keys. Admins are made in Settings › People (see [People and sign-in](/admin/people/)), and Settings › AI adds no roles of its own.
+
+## Providers
+
+A provider is a place that serves models. An admin adds one under Settings › AI, ticks the models to enable, and can edit or remove it later.
+
+| Kind | Use it for | How to add it |
+|---|---|---|
+| OpenRouter | Cloud models from many makers behind one key | Paste the key. ScribeWorks checks it, shows the credit and the key's limit, and lists the models with their prices. |
+| Local server | A model on your own machine or network, such as Ollama or llama.cpp's `llama-server` | Enter the server's address. ScribeWorks asks it for its models and lists them. If the server can't list its models, the add fails and says so. |
+| Custom endpoint | Any other endpoint that speaks the OpenAI chat API | Enter the base URL, an optional key and the model names. |
+
+Adding a provider fails when the address isn't a valid web address, when the key is refused, or when no model is ticked.
+
+Model lists refresh by themselves. A local server's list updates every 10 minutes, and OpenRouter's models and prices once a day. **Find models** and **Refresh** do it on demand. If a model disappears from its provider, each task that used it shows "Pick a model" and runs its fallback until an admin chooses another.
+
+Keys are encrypted on the server and the page shows only the last four characters. Keep the data volume together with its key folder (`-keys`, beside the database file), or the stored keys can't be read again. On Postgres the keys live in the database instead, so there is no folder to keep. See [Database and audio storage](/admin/storage/).
+
+A removed provider is soft-deleted, so the calls it made stay in Usage. A provider can't be removed while a task still uses one of its models.
+
+## Local and Cloud
+
+Every provider is marked Local or Cloud. The admin sets this when adding the provider. ScribeWorks never guesses from the address, because it can't tell where a URL runs. Local means the text stays on your network. Cloud means it goes to another company's server.
+
+A task on a Local model never falls back to a Cloud one. Saving a Local model with a Cloud fallback is refused, and there is no setting to allow it.
+
+## Which model does what
+
+Settings › AI has a row for each task.
+
+| Task | What it runs |
+|---|---|
+| Default | The model any task uses when it has none of its own. It is required. |
+| Summary | Writing summaries. Detecting the type of a recording uses the same model. |
+| Clean-up | Cleaning up transcripts. |
+
+Each task has a model and an optional fallback. A task with no model uses the Default, shown as "Uses the default". Any enabled model of any provider will do.
+
+## Fallbacks and waiting
+
+A task switches to its fallback when its model fails at the provider level. That means the provider can't be reached, the key is refused, the account is out of credit (HTTP 402), or the model is gone. It then stays on the fallback for the rest of that run.
+
+Timeouts, server errors, rate limits and bad answers don't trigger the fallback. They go through the retries summaries and clean-up already have, and then fail with a reason.
+
+When a task has no fallback, or the fallback fails too, the task waits. The recording shows "Waiting for" the provider's name, ScribeWorks tries again every 5 minutes, and admins see a banner about the provider. The task carries on once the provider answers. A Local task waits rather than moving to a Cloud model.
+
+## The OpenRouter privacy switch
+
+OpenRouter forwards each request to one of several hosts, and some of them keep the text. Settings › AI has a server-wide switch labelled "Only use OpenRouter hosts that don't keep the text". It is on by default, and an admin can turn it off.
+
+With it on, the model picker lists only models that have a Zero Data Retention host, says how many it hid, and every OpenRouter call asks for hosts that don't collect data. The list of such hosts comes from OpenRouter's public Zero Data Retention list.
+
+## Environment variables
+
+`SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_API_KEY`, `SCRIBEWORKS_LLM_MODEL`, `SCRIBEWORKS_LLM_CONTEXT_TOKENS` and `SCRIBEWORKS_LLM_TIMEOUT_SECONDS` still work. The [configuration reference](/start/configuration/) lists them.
+
+When `SCRIBEWORKS_LLM_BASE_URL` is set, Settings › AI shows a locked Custom provider named "From environment", marked Cloud. Its model is the locked Default, with no fallback. Admins can't edit or remove that provider, but they can add others and set models and fallbacks for Summary and Clean-up. The context and timeout variables apply to that provider only.
+
+## Upgrading from a single endpoint
+
+If an admin had saved an endpoint in Settings › Summaries on an older version, the upgrade turns it into a Custom provider named "From setup", with its model as the Default. Nothing changes until an admin edits it. It is marked Cloud, because ScribeWorks can't tell where the URL runs. If it points at a model on your own network, change it to Local.
+
+## Regenerating with another model
+
+A recording's summary can be written again with a different model. People who can regenerate choose from the models the server already uses: each task's model and fallback, local ones first, with the cost shown. Only admins also get **Pick another model…**, which opens the full picker. A pick applies to that one run and has no fallback.
+
+## Cost and Usage
+
+Every call records its tokens in and out, the model, and whether a fallback made it. Cost comes from what the provider reports, or from the model's listed prices when it doesn't. A Local model is free.
+
+- Everyone sees tokens and cost for their own recordings on the recording's AI card.
+- Settings › Usage shows each person their own use by month. Admins see the whole server by month, task and person, and **Export CSV** gives every call.
+- Nobody sees another person's cost unless they are an admin.
+
+ScribeWorks has no budget or spend cap. Settings › AI shows an OpenRouter key's credit and limit, so set the limit on OpenRouter itself.
+
+The [phone app](/using/phone/) shows the server's models read-only, as Local or Cloud.
+
+## What is sent
+
+Each call sends transcript text only. Summaries also get the title, the language and the timestamps, and clean-up gets the vocabulary. The server's logs name the provider, host, model and kind of failure, and never a key or transcript text.
+
+For a model that runs on your own hardware, see [Summaries settings and a local model](/admin/summaries/).

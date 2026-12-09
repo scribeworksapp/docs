@@ -7,7 +7,7 @@ Clean-up turns a raw transcript into text you can read: punctuation, casing, par
 
 The raw transcript is never changed. Every recording keeps both versions, and a switch above the transcript moves between **Clean**, **Changes** and **Raw**. Changes marks what clean-up altered.
 
-Clean-up needs an AI model set up on the server. Without one, nothing is cleaned up and Settings › Clean-up says so. In that case, ask your admin to set one up; the "For admins" section below has the steps.
+Clean-up needs an AI model set up on the server. Without one, nothing is cleaned up and Settings › Clean-up says so. In that case, ask your admin to set one up; the "For admins" section below says where.
 
 ## Modes
 
@@ -71,13 +71,13 @@ For each recording, clean-up sends the AI model:
 - your vocabulary, yours and the server's, as write-as and heard-as pairs;
 - the mode.
 
-Audio is never sent. If the AI model is a cloud service, the transcript text goes to that service, so point it at one you trust with that text. Settings › Clean-up shows the address the text goes to. The server's logs name ids, counts and failure kinds, never transcript or vocabulary words.
+Audio is never sent. If the AI model is a cloud service, the transcript text goes to that service, so point it at one you trust with that text. Settings › Clean-up shows the model it uses, and Settings › AI marks each model Local or Cloud. The server's logs name ids, counts and failure kinds, never transcript or vocabulary words.
 
 ## For admins
 
-Clean-up uses the same AI model as summaries, so there is no second connection to set up. Configure it in Settings › Summaries on the web, or with the `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_API_KEY`, `SCRIBEWORKS_LLM_MODEL` and `SCRIBEWORKS_LLM_CONTEXT_TOKENS` environment variables. See [The AI model for summaries](/admin/summaries/) and the [configuration reference](/start/configuration/).
+Clean-up runs on the Clean-up task's model in Settings › AI. When none is chosen it uses the Default model, the same one summaries use. The task can have its own fallback too, and a Local model never falls back to a Cloud one. Add a provider and pick the models as described in [AI models and providers](/admin/ai-models/). The [configuration reference](/start/configuration/) lists the environment variables for a single endpoint.
 
-Once an AI model is set, Settings › Clean-up shows its name and address to every user, and new recordings are cleaned up for people who have the setting on.
+Once a model is available, Settings › Clean-up shows its name to every user, and new recordings are cleaned up for people who have the setting on. If the provider is down, clean-up waits and tries again every 5 minutes, or runs on the fallback.
 
 Admins also edit the **Server** vocabulary list: add, edit, delete and import CSV into it. Everyone's clean-up uses those words, so keep it to terms the whole team needs.
 
