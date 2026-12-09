@@ -1,6 +1,93 @@
 ---
 title: Database and audio storage
-description: Run ScribeWorks on SQLite and a local folder, or on Postgres with audio in S3.
+description: Run ScribeWorks on SQLite and a local folder, or on Postgres with audio in S3, and see what deleting a recording keeps.
 ---
 
-This page is being written.
+By default ScribeWorks needs no database server and no object store. The data is a SQLite database and a folder of audio on one local volume. That suits a single container. Move to Postgres and S3 when you want several instances, or when you want audio and data off the container's disk.
+
+| | Default | Larger installs |
+|---|---|---|
+| Application data | SQLite file at `SCRIBEWORKS_DB_PATH` | Postgres 17 or later, set with `SCRIBEWORKS_DB_CONNECTION` |
+| Sign-in keys | A `-keys` folder beside the SQLite file | The `DataProtectionKeys` table in the database |
+| Audio | Files in `SCRIBEWORKS_BLOB_PATH` | An S3-compatible bucket, set with `SCRIBEWORKS_BLOB_S3_CONNECTION` |
+
+You can switch the two independently. Postgres with a local audio folder works, and so does SQLite with S3.
+
+## The default: SQLite and a folder
+
+The example compose file keeps both under `/data` on one volume. Back that volume up. Keep it on a local disk, because SQLite can corrupt its file on a network share (NFS, SMB, 9p).
+
+The file of pending events, `pending-events.jsonl`, is always written in the folder of `SCRIBEWORKS_DB_PATH`. See [Live updates](/admin/live-updates/).
+
+## Postgres
+
+Set `SCRIBEWORKS_DB_CONNECTION` to an Npgsql connection string:
+
+```text
+Host=postgres;Port=5432;Database=scribeworks;Username=scribeworks;Password=replace-me
+```
+
+Use Postgres when you run more than one instance, or when you want a restart to leave everyone signed in without keeping a keys folder. With it set:
+
+- Postgres 17 or later is required. Transcript search relies on its built-in `pg_c_utf8` collation.
+- Pending migrations run at every start. The database user must be able to create objects in its schema, which usually means `CREATE` on the schema. To use a schema other than `public`, set `Search Path` in the connection string.
+- Do not set `Multiplexing=true`. Start-up runs migrations and takes advisory locks on one connection, and multiplexing breaks that. Ordinary pooling, which is on by default, is fine.
+- Sign-in keys live in the database, so several containers can share one database and a restart signs nobody out.
+
+Search over transcripts, which agents use, behaves slightly differently on Postgres:
+
+- Terms longer than 2,046 bytes are skipped in the index.
+- Results are ranked differently, so the order of hits can differ from SQLite.
+- Marks inside Arabic, Hebrew, Devanagari and Thai words are kept with the word, so a search for part of such a word can match less than on SQLite.
+- Combining marks in Greek and Cyrillic text are stripped when indexing and searching, so some queries match text that SQLite would not.
+- Where Thai text meets a symbol such as ฿, words can be split in a different place.
+- A trailing `*` is not a prefix search on either database.
+
+## Audio in S3
+
+Set `SCRIBEWORKS_BLOB_S3_CONNECTION` to a semicolon-separated list of `key=value` settings. Keys are not case sensitive.
+
+| Key | Required | Meaning |
+|---|---|---|
+| `bucket` | Yes | The bucket name. |
+| `serviceUrl` | One of `serviceUrl` or `region` | The base URL of an S3-compatible service, such as `http://minio:9000`. |
+| `region` | One of `serviceUrl` or `region` | The AWS region, such as `ap-southeast-1`. |
+| `accessKey` | With `secretKey`, or neither | The access key ID. Leave out both keys to use the AWS default credential chain (an IAM role, environment variables or a shared profile). |
+| `secretKey` | With `accessKey`, or neither | The secret access key. It is never logged. |
+| `forcePathStyle` | No | `true` or `false`, default `false`. Many self-hosted services need `true`. |
+| `prefix` | No | Text put in front of every object key. |
+| `anonymous` | No | `true` sends unsigned requests, for a service that identifies the caller itself. It can't be combined with `accessKey` or `secretKey`. |
+
+On AWS, let the host's role supply the credentials:
+
+```sh
+SCRIBEWORKS_BLOB_S3_CONNECTION="bucket=my-scribeworks-audio;region=ap-southeast-1"
+```
+
+For a self-hosted service such as MinIO:
+
+```sh
+SCRIBEWORKS_BLOB_S3_CONNECTION="bucket=scribeworks;serviceUrl=https://s3.example.internal;accessKey=scribeworks;secretKey=replace-me;forcePathStyle=true"
+```
+
+For a service that needs no signature:
+
+```sh
+SCRIBEWORKS_BLOB_S3_CONNECTION="bucket=scribeworks;serviceUrl=http://minio:9000;forcePathStyle=true;anonymous=true"
+```
+
+Create the bucket first, because ScribeWorks does not. An unknown key, a missing `bucket` or a bad true or false value stops the server at start with a message naming `SCRIBEWORKS_BLOB_S3_CONNECTION`. When it starts, the server logs a description of the connection without the secret key and checks that it can reach the bucket.
+
+With S3 set, `SCRIBEWORKS_BLOB_PATH` is not used for audio. The server still needs a writable temporary area on its own disk. Uploads are copied to a temporary file before they go to the bucket, and speaker identification downloads the audio to a temporary file while it works. Leave room for your largest upload and for the jobs that run at once.
+
+## Check disk use
+
+Admins see **Settings › Storage** in the web app. It shows the total size of audio, the number of recordings and the free space on the disk that holds the audio. With S3 there is no fixed limit, and the disk line reads "No fixed limit". Audio is kept until its recording is deleted. ScribeWorks never expires it.
+
+## What deleting a recording does
+
+Deleting a recording hides it everywhere, for its owner and for anyone it was shared with. The database row and the audio stay in the database and in the audio store. It also no longer counts in Settings › Storage. If you need to reclaim space or remove data for good, that has to be done on the storage itself.
+
+## Running more than one instance
+
+Several instances need Postgres, S3 and Redis together. [Live updates](/admin/live-updates/) covers the Redis and load balancer side.

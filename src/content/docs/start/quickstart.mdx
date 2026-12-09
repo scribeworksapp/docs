@@ -5,7 +5,7 @@ description: "Run ScribeWorks on one machine with Docker Compose, sign in as the
 
 import { image } from '@/config/site';
 
-ScribeWorks is one container image, <code>{image}</code>, with the web app and the API inside. Data is a SQLite database and a folder of audio on one volume. You need Docker with Compose, a public address for the server, and a Google OAuth client for sign-in. Nothing is cloned or built.
+ScribeWorks is one container image, <code>{image}</code>, with the web app and the API inside. By default, data is a SQLite database and a folder of audio on one volume. Larger installs can use Postgres and S3 instead, see [Database and audio storage](/admin/storage/). You need Docker with Compose, a public address for the server, and a Google OAuth client for sign-in. Nothing is cloned or built.
 
 ## 1. Create a Google OAuth client
 
@@ -71,7 +71,7 @@ Phones need `https` to reach your server, and plain `http` is accepted only on y
 
 ## Optional: summaries
 
-Summaries and clean-up need an AI model behind an OpenAI-compatible endpoint, such as OpenRouter, OpenAI, Ollama or llama.cpp. Without one, nothing is summarised. Add `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_MODEL` and, if the endpoint needs it, `SCRIBEWORKS_LLM_API_KEY` to the environment, or set them in the web app under Settings › Summaries. See [The AI model for summaries](/admin/summaries/).
+Summaries and clean-up need an AI model, such as OpenRouter, OpenAI, Ollama or llama.cpp. Without one, nothing is summarised. Sign in as an admin and add a provider in Settings › AI, then choose its model for each task. See [AI models and providers](/admin/ai-models/). You can also point the server at one OpenAI-compatible endpoint with `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_MODEL` and, if the endpoint needs it, `SCRIBEWORKS_LLM_API_KEY` in the environment. For a local model, see [Summaries settings and a local model](/admin/summaries/).
 
 ## Next
 
