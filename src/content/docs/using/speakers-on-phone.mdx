@@ -1,0 +1,47 @@
+---
+title: "Speakers found on the phone"
+description: "How the phone finds who spoke when before it uploads, what leaves the phone, how to change the number of people, and when your server does it instead."
+---
+
+The phone finds who spoke when, then transcribes, and gives each line a speaker before anything uploads. A recording has speakers even when you're offline and even when Upload audio is off.
+
+## What happens after you record
+
+The phone runs three steps and shows one progress bar over all of them: **Finding speakers**, **Transcribing**, then the upload. The pill on the list, the recording page and the lock-screen card all show the step's name with its own percent, such as `Finding speakers 40%`.
+
+- It splits the audio into 10-minute pieces and finds the speakers in each one. Each piece is saved as it finishes, so a stop for any reason carries on from the last saved piece.
+- It then joins the speakers across the pieces, so one person is one speaker for the whole recording. A speaker with very little speech (under 2% of the recording or under 10 seconds) is folded into the voice closest to it.
+- Transcription cuts each line where the speaker changes, so every line has one speaker.
+- A hot phone, or a battery under 20% that isn't charging, pauses Finding speakers the same way it pauses transcription.
+
+The first time, the phone downloads the speaker models (about 34 MB) along with the transcription model, on Wi-Fi unless **Use mobile data** is on. A phone that already has its transcription model gets them once when the app starts. Until they are there, your server finds the speakers.
+
+## What leaves the phone
+
+Voice embeddings and the voice summaries made from them never leave the phone.
+
+What the upload carries depends on **Upload audio**. With it on, the audio goes to your server as it always has. With it off, the audio stays on the phone, and only the transcript, a speaker number on each line, the names you gave and who spoke when go. The phone never uploads audio on its own. **Upload audio for this one** on a recording sends that one file when you press it.
+
+## Change the number of people
+
+Every run starts on Auto. You set the number afterwards, on the recording: next to `Found on this phone` tap **Change**, pick Auto, 1 to 7 or 8+, and confirm. The sheet says where it runs and what stays.
+
+- While the audio is still on the phone, it runs on the phone, in seconds. It doesn't transcribe again, and the text stays as it is.
+- Names follow the voice they were given to. If two old names land on the same new speaker, the one with more overlap keeps it.
+- Lines you moved by hand stay where you put them.
+- If the recording has already uploaded, the new result is sent to your server. A name you changed on the web in the meantime stays, unless the phone gave that same name to a different speaker.
+- If the audio has left the phone, the sheet runs **Identify again** on your server instead.
+
+## When your server finds the speakers
+
+Your server finds the speakers when the setting is off, the speaker models aren't on the phone yet, or the phone fails twice. The recording says `Your server will find the speakers` and why. The transcript uploads as usual, and the speakers arrive once your server has the audio. With Upload audio off, the recording offers **Upload audio for this one**.
+
+**Identify again** on the web always runs on your server. On a recording the phone found speakers for, the web shows a `Found on phone` tag on the Speakers card, a footer saying which phone found them and the People setting, and a People row in the details panel. **Identify again** opens a dialog titled `Identify speakers again on your server`. It says your server finds the speakers again from the uploaded audio, replaces the phone's result and leaves the transcript text alone. The People choice starts at what the phone found, marked `4 (what the phone found)`, and names and hand fixes are kept unless you choose Start over.
+
+## The setting
+
+Settings › Transcription › **Find speakers on this phone** is on by default and belongs to this phone. The **Speaker models** row under it shows the download. **Identify speakers** for the account is a separate switch.
+
+## For admins
+
+Your server uses the same method, in 10-minute pieces, for recordings it identifies itself. It runs the same sherpa-onnx version as the phone app, 1.12.35, and the official image already has it. The two versions give different results on some long recordings, so a custom build should keep them the same.
