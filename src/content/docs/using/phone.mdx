@@ -27,24 +27,38 @@ Open the **Sources** tab. v1 has three sources:
 |---|---|
 | Phone microphone | Tap the record button on the Recordings tab, then **Stop**. You can pause and resume. |
 | Files and Share | On the Sources tab, pick an audio file. Or use "Share to ScribeWorks" from any other app, name it, and add it. |
-| Plaud recorder | Note and Note Pro, copied over Bluetooth with no Plaud cloud. |
+| Bluetooth voice recorder | Recordings are copied from a supported recorder straight to your phone over Bluetooth. |
 
 The Sources tab lists Other recorders, Watched folder and Cloud accounts as Later. They don't work yet.
 
 Importing the same file twice opens the recording you already have instead of adding a copy.
 
-New recordings are called after their source and time, for example "Plaud · 5 Dec 07:15". Rename one on the phone (the recording's menu) or on the web.
+New recordings are called after their source and time, for example "Recorder · 5 Dec 07:15". Rename one on the phone (the recording's menu) or on the web.
 
-### Connecting a Plaud
+### Connecting a Bluetooth voice recorder
 
-Tap **Plaud recorder** on the Sources tab and follow the steps: the app scans for a Plaud nearby (wake it first), checks its firmware, and unlocks it once with your Plaud email and password. After that the recorder is copied directly over Bluetooth. Some firmware needs the Plaud cloud and isn't supported; the app says so.
+Tap **Bluetooth voice recorder** on the Sources tab and follow the steps. The app looks for a recorder nearby ("Looking for a recorder nearby…"), so wake it first. It then checks that the recorder's firmware can work offline and unlocks it once.
 
-Each connected Plaud has a screen of its own, opened from the Sources tab, with two switches:
+The recorder only hands over recordings to a key tied to the account its own app uses. To get that key you type your recorder account email and password once, and the app signs in to the recorder maker's service to fetch it. That is the one time ScribeWorks calls that vendor's cloud. The password goes to that service only and isn't kept. The key stays on your phone and the account isn't contacted again. After that, recordings are copied directly over Bluetooth with no cloud service. Some firmware still needs the vendor's cloud and isn't supported; the app tells you ("This firmware isn't supported yet").
 
-- **Copy in the background**: copy new recordings whenever the Plaud is in range.
-- **Delete from device after copy**: off by default. Leave it off if you also use the Plaud app.
+Each connected recorder has a screen of its own, opened from the Sources tab, with two switches:
 
-Its **⋯** menu has **Forget**, which disconnects the Plaud. Recordings already copied stay on the phone.
+- **Copy in the background** copies new recordings whenever the recorder is in range, even with the app closed.
+- **Delete from device after copy** is off by default. Leave it off if you also use the recorder's own app.
+
+Its **⋯** menu has **Forget**, which asks "Forget this recorder?" and then disconnects it. Recordings already copied stay on the phone.
+
+## Recording on the phone
+
+On the Record screen, tap the record button to start and **Stop** to finish. While you record:
+
+- **Pause** and **Resume** hold the recording without ending it.
+- **Bookmark** marks the moment. The screen shows how many bookmarks you have added. The bookmarks are saved with the recording, but the transcript doesn't show them yet.
+- **⋯** then **Name this recording** lets you give it a title straight away.
+
+If notifications (Android) or Live Activities (iPhone) are off, a banner says "Notifications are off" or "Live Activities are off", because the lock screen then can't show the recording or its Stop button. Tap **Turn on** to fix it in the phone's settings.
+
+You can also start a recording without unlocking the phone, and keep transcribing and uploading while it stays locked. See [Use it with the phone locked](/using/locked-phone/). A recording started that way carries a "Lock screen" tag in the web app. Controlling a recording from your wrist is covered in [The watch remote](/using/watch/).
 
 ## Transcription on the phone
 
@@ -86,11 +100,27 @@ The recording's page on the web shows the same history in its details panel: **C
 
 ## When you're offline
 
-Nothing is lost. Recording, importing, copying from a Plaud and transcribing all work without a connection. Uploads wait, then retry on their own: if the server can't be reached, the phone tries again after about 5 seconds, then about 10, and so on, doubling up to roughly 10 minutes between tries, and gives up after eight tries with an "Upload failed" label. Speaker names you set while offline are queued and sent later.
+Nothing is lost. Recording, importing, copying from a recorder and transcribing all work without a connection. Uploads wait, then retry on their own: if the server can't be reached, the phone tries again after about 5 seconds, then about 10, and so on, doubling up to roughly 10 minutes between tries, and gives up after eight tries with an "Upload failed" label. Speaker names you set while offline are queued and sent later.
+
+## Settings on the phone
+
+The Settings screen has these groups, from top to bottom.
+
+| Group | What is in it |
+|---|---|
+| Server | Your account and **Sign out**. |
+| Agents | How many AI agents are connected to your recordings. With none it says "No agents connected · connect on the web". Connecting is done in the web app; see [MCP for AI agents](/agents/mcp/). |
+| Transcription | The speech model, its language, and **Download model**. |
+| Clean-up · on your server | How recordings are cleaned up, and your vocabulary. See [Clean-up and vocabulary](/using/cleanup-vocabulary/). |
+| AI on your server | A read-only list of the model each AI task uses, with a Local or Cloud mark. It says "AI isn't set up on your server" when no model is configured. Change models on the web, in Settings › AI. See [AI models and providers](/admin/ai-models/). |
+| Upload | **Upload audio**, **Use mobile data** and **Keep audio on phone**. |
+| Recording | **Start from the lock screen**. See [Use it with the phone locked](/using/locked-phone/). |
+| While the phone is locked | **Transcribe and upload**, **Only while charging** and the lock-screen card. See [Use it with the phone locked](/using/locked-phone/). |
+| Integrations | **Webhooks**: shows a summary and how many of yours are failing. Webhooks are added and edited on the web, and tapping the row opens that page in your browser. See [Webhooks](/admin/webhooks/). |
 
 ## Live updates
 
-While the app is open and you're signed in, it keeps a live connection to the server. The phone uses it for one thing: your account. When an admin approves you, the app moves on without a restart. When a phone is signed out on the web, the server ends its connection and the app returns to the sign-in screen. Other recordings on the server don't update live on the phone. See [Live updates](/admin/live-updates/) if you run the server.
+While the app is open and you're signed in, it keeps a live connection to the server. When an admin approves you, the app moves on without a restart. When a phone is signed out on the web, the server ends its connection and the app returns to the sign-in screen. If you have a recording's clean-up open on the phone, it reloads when the server finishes changing it. Other recordings on the server don't update live on the phone. See [Live updates](/admin/live-updates/) if you run the server.
 
 ## Phones list on the web
 

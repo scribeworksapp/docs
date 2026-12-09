@@ -1,0 +1,49 @@
+---
+title: The watch remote
+description: Pause, bookmark and stop a recording from a Wear OS watch or an Apple Watch.
+---
+
+While your phone records, a watch can show that it's still going. You can pause or resume it, add a bookmark and stop it from your wrist. This works with Wear OS watches paired to an Android phone and with Apple Watch paired to an iPhone.
+
+## What the watch shows
+
+The watch shows "Recording" or "Paused", the time, and a count of bookmarks. With nothing recording it says "Not recording" and "Start on your phone" ("Start on your iPhone" on Apple Watch).
+
+It never shows a title, a person's name or transcript text.
+
+## What the buttons do
+
+There are three buttons: Pause or Resume, Bookmark and Stop.
+
+- Pause, Resume and Bookmark act at once. After a bookmark the line under the time reads "Bookmark 2 added" once the phone has confirmed it.
+- Stop in the watch apps asks "Stop and save?" first, because wrist taps are easy to make by accident. Stop always saves. If the recording ends while the question is open, the question closes.
+- Stop on the Wear OS Tile and on the Apple Watch Smart Stack card acts at once, because neither can ask.
+- On Apple Watch, "Saved" shows briefly after a stop.
+
+The watch never starts a recording. Start it on your phone. A command that reaches the phone while nothing is recording is dropped.
+
+## When the phone can't be reached
+
+If the phone is out of range the watch shows "Phone not connected" ("iPhone not connected" on Apple Watch). The time shows as dashes and the buttons are off.
+
+If a command fails to send, the watch shows "Couldn't reach your phone" ("Couldn't reach your iPhone") for 3 seconds. It doesn't try again, because a late Stop or Bookmark would land at the wrong moment. Tap the button again if you still want it.
+
+## Wear OS
+
+You need Wear OS 3 or later. The Wear app has three parts: an app screen, a Tile and an ongoing activity while recording. The ongoing activity is a status on the watch face and an entry in Recents, and a tap opens the app. On watches running Wear OS 4 or later, the first open asks to allow notifications. If you refuse, the ongoing activity doesn't show, and the app and Tile still work.
+
+Once the Wear app is installed, ScribeWorks stops the phone's recording card from also appearing on the watch, so you don't see two entries.
+
+The Wear app comes from the same Google Play listing as the phone app. When you install the phone app from Play, the Wear app installs on a paired watch by itself. You can also install it from the watch's own Play Store. If the watch doesn't get it, ask whoever runs your server whether a Wear build has been released to you.
+
+## Apple Watch
+
+You need watchOS 10 or later. The Apple Watch app installs with the iPhone app. In the Watch app on your iPhone, open Available Apps and make sure the switch for ScribeWorks is on. There is no complication.
+
+The Smart Stack on the watch also shows the recording as a Live Activity, with the state, the time and three icon buttons for Pause, Bookmark and Stop. The buttons need iOS 18 on the iPhone. On older iOS the Smart Stack shows the Live Activity without buttons. Tapping the card outside the buttons opens the system's full-screen view with **Open on iPhone**.
+
+Commands from the watch work while the iPhone is locked.
+
+## What isn't supported yet
+
+The watch can't start a recording. Neither watch app has been confirmed on every watch model, and whether the Smart Stack time ticks by itself isn't confirmed. The Apple Watch app has no complication.

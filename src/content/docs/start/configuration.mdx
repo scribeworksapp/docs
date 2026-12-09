@@ -10,7 +10,7 @@ A few rules apply to every variable on this page:
 - Use the names exactly as written, with single underscores. A double-underscore form such as `SCRIBEWORKS__PUBLIC_URL` is not read.
 - A blank value counts as unset. That is why the example compose file can pass `${VAR:-}` for settings you leave out.
 - Change a variable and restart the container.
-- Some settings can also be set in the web app, under Settings. Where an environment variable is set it wins and locks that field.
+- A few settings can also be set in the web app, under Settings. Where an environment variable is set it wins and locks that field. The AI model variables work a little differently, as the AI model section explains.
 
 `GET /health` needs no sign-in. It answers `{"status":"ok","version":"..."}`, where the version carries the commit the image was built from. Use it for health checks and monitors.
 
@@ -18,10 +18,12 @@ A few rules apply to every variable on this page:
 
 | Variable | Default | What |
 |---|---|---|
-| `SCRIBEWORKS_DB_PATH` | `/data/scribe-works.db` | The SQLite database. The cookie-signing keys live in a folder beside it (the same name with `-keys` added), and so does the file of pending events. |
-| `SCRIBEWORKS_BLOB_PATH` | `/data/blobs` | Where uploaded audio is stored, one file per recording. |
+| `SCRIBEWORKS_DB_PATH` | `/data/scribe-works.db` | The SQLite database. On SQLite, the cookie-signing keys live in a folder beside it (the same name with `-keys` added). The file of pending events is written in the same folder as this path, whichever database you use. |
+| `SCRIBEWORKS_BLOB_PATH` | `/data/blobs` | Where uploaded audio is stored, one file per recording. Not used when `SCRIBEWORKS_BLOB_S3_CONNECTION` is set. |
+| `SCRIBEWORKS_DB_CONNECTION` | unset | An Npgsql connection string, such as `Host=postgres;Port=5432;Database=scribeworks;Username=scribeworks;Password=replace-me`. Set, ScribeWorks uses Postgres 17 or later instead of SQLite, and keeps the cookie-signing keys in the database (the `DataProtectionKeys` table). Do not add `Multiplexing=true`. |
+| `SCRIBEWORKS_BLOB_S3_CONNECTION` | unset | Keeps audio in an S3-compatible bucket instead of a folder. Semicolon-separated `key=value` pairs: `bucket` (required), `serviceUrl` or `region`, `accessKey` and `secretKey` (both or neither), and optional `prefix`, `forcePathStyle` and `anonymous`. The bucket must already exist. |
 
-Put both on the same local volume, as the example compose file does with `/data`. SQLite can corrupt its file on a network share (NFS, SMB, 9p). Keep that volume in your backups.
+By default, put the database and the audio folder on the same local volume, as the example compose file does with `/data`. SQLite can corrupt its file on a network share (NFS, SMB, 9p). Keep that volume in your backups. [Database and audio storage](/admin/storage/) covers the Postgres and S3 setups in full.
 
 ## Sign-in and sign-up
 
@@ -30,8 +32,10 @@ Put both on the same local volume, as the example compose file does with `/data`
 | `SCRIBEWORKS_ADMIN_EMAIL` | unset | This email becomes an approved admin the first time it signs in, but only while the server has no approved admin. Without it, the first person to sign in waits for an approval nobody can give. |
 | `SCRIBEWORKS_SIGNUP_ENABLED` | on | Only `false` makes the server invite only. Any other value, including a typo such as `no`, leaves new people waiting for approval. |
 | `SCRIBEWORKS_ALLOWED_DOMAINS` | unset | Comma-separated email domains. People from these domains are approved as soon as they sign in. |
+| `SCRIBEWORKS_TEST_USER_EMAIL` | unset | Together with the password below, lets this one email sign in with a password, for app-store reviewers who have no Google account. |
+| `SCRIBEWORKS_TEST_USER_PASSWORD` | unset | The password for that account. Set both or neither: with only one set, the server logs a warning and leaves password sign-in off. It is also off behind an identity proxy. |
 
-[People and sign-in](/admin/people/) explains the modes, invites and roles.
+[People and sign-in](/admin/people/) explains the modes, invites and roles, and the review account.
 
 ## Google sign-in
 
@@ -66,17 +70,19 @@ Unset, all of that stays in memory, which is right for one instance. Set it befo
 
 ## AI model
 
-One OpenAI-compatible endpoint serves [summaries](/admin/summaries/) and clean-up. You can set it under Settings › Summaries instead of with variables. Any variable that is set wins over the stored value and locks that field in the web app.
+Admins normally add AI providers in Settings › AI. [AI models and providers](/admin/ai-models/) explains providers, tasks and fallbacks. The variables below are an alternative for one OpenAI-compatible endpoint that serves [summaries](/admin/summaries/) and clean-up.
+
+When `SCRIBEWORKS_LLM_BASE_URL` is a valid `http` or `https` address, Settings › AI shows a locked Custom provider called "From environment", marked Cloud. `SCRIBEWORKS_LLM_MODEL` becomes the locked Default model, with no fallback. Admins can still add other providers and choose the Summary and Clean-up models. The context and timeout variables apply to that one provider only. A provider added in Settings › AI has a fixed 120 second timeout, and its context window comes from its model list.
 
 | Variable | Default | What |
 |---|---|---|
-| `SCRIBEWORKS_LLM_BASE_URL` | unset | The endpoint's base URL, `http` or `https`. |
+| `SCRIBEWORKS_LLM_BASE_URL` | unset | The endpoint's base URL, `http` or `https`. Setting it creates the "From environment" provider. |
 | `SCRIBEWORKS_LLM_API_KEY` | unset | The key for the endpoint. A key saved through Settings is stored encrypted. |
-| `SCRIBEWORKS_LLM_MODEL` | unset | The model name sent to the endpoint. |
+| `SCRIBEWORKS_LLM_MODEL` | unset | The model name sent to the endpoint. It is the Default model. |
 | `SCRIBEWORKS_LLM_CONTEXT_TOKENS` | `8192` | The model's context window in tokens. A value that isn't a whole number of at least 1 is ignored without a warning. |
 | `SCRIBEWORKS_LLM_TIMEOUT_SECONDS` | `120` | How long one request to the model may take, in seconds. A value that isn't a whole number from 10 to 3600 is ignored. |
 
-With no base URL or no model, nothing is summarised or cleaned up.
+With no base URL set and no provider added in Settings › AI, nothing is summarised or cleaned up.
 
 ## Speakers
 
@@ -86,6 +92,16 @@ With no base URL or no model, nothing is summarised or cleaned up.
 | `SCRIBEWORKS_SPEAKERS_MAX_MINUTES` | `240` | The longest recording, in minutes, that the speaker finder decodes. A value that isn't a whole number above 0 is ignored. |
 
 Both are read from the process environment, so set them as container environment variables.
+
+A recording longer than `SCRIBEWORKS_SPEAKERS_MAX_MINUTES` gets no speakers. The finder reads one recording at a time, and memory grows with the length of the recording. Measured in the official image on a recording of two voices, the peak was about 360 MiB for 10 minutes, 530 MiB for 30 and 810 MiB for 60, roughly 9 MiB more for each extra minute. Give the container 1 GB for recordings up to an hour and 2 GB up to two hours. At the 240-minute default, expect about 2.5 GB (extrapolated, not measured). The peak includes file cache, which the kernel frees under pressure.
+
+## AI agents
+
+| Variable | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_MCP_GATEWAY_EMAIL_HEADER` | unset | The name of a request header, such as `x-user-email`, that an MCP gateway in front of ScribeWorks sets to the caller's email. On a request to exactly `/mcp`, ScribeWorks trusts that header and needs no agent bearer. Unset or blank, agents sign in with OAuth. |
+
+Only set this when the gateway removes any copy of the header sent by clients and is the only way to reach ScribeWorks. [MCP](/agents/mcp/) has the rules.
 
 ## Logging
 

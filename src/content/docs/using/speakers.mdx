@@ -56,7 +56,10 @@ Identification runs inside the ScribeWorks container using two model files and `
 
 - The official image has both: the models are in `/app/models` and `ffmpeg` is installed, so there is nothing to set up.
 - `SCRIBEWORKS_MODELS_PATH` is the folder the server reads the models from. It defaults to `/app/models`. Change it only to use your own copy. It must hold `segmentation.onnx` and `embedding.onnx`.
-- When running from source (no image), fetch the models with `src/tools/fetch-speaker-models.sh [folder]` from the product repository. It downloads both files and checks them against pinned checksums; without a folder it uses `SCRIBEWORKS_MODELS_PATH`, then `./models`. It needs `curl`, `tar` with bzip2 and `sha256sum`. Install `ffmpeg` yourself.
-- If a model file is missing, identification fails and the recording's card shows an error naming the file and the command that fetches it.
+- Other setups need the same two models and `ffmpeg`. The product repository explains how to get them.
+- If a model file is missing, identification fails and the recording's card shows an error naming the file.
+- A recording longer than `SCRIBEWORKS_SPEAKERS_MAX_MINUTES` (240 by default) gets no speakers.
 
-The models and `ffmpeg` make the image noticeably larger, so allow for the disk. How much memory identification needs isn't documented yet.
+The models and `ffmpeg` make the image noticeably larger, so allow for the disk.
+
+Memory depends on the length of the recording. Measured on a recording of two voices, the peak was about 360 MiB for 10 minutes, 530 MiB for 30 and 810 MiB for 60, which is roughly 9 MiB for each extra minute. Give the container 1 GB for recordings up to an hour and 2 GB for up to two hours. A 240-minute recording needs about 2.5 GB, an estimate that was not measured. The server identifies one recording at a time. See the [configuration reference](/start/configuration/).

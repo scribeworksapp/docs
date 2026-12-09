@@ -3,7 +3,7 @@ title: "People and sign-in"
 description: "Who can use your ScribeWorks server: Google sign-in, sign-up modes, approval, invites, roles and the first admin."
 ---
 
-ScribeWorks has no passwords. People sign in with Google, or through your company's [identity proxy](/admin/identity-proxy/). This page covers Google sign-in, which is the default.
+People sign in with Google, or through your company's [identity proxy](/admin/identity-proxy/). The one password in ScribeWorks is for the app-store review account, described [below](#the-app-store-review-account). This page covers Google sign-in, which is the default.
 
 Every person on the server is either a Member or an Admin, and is either waiting, active or disabled. Admins manage people under Settings › People. Admin-only pages sit under the "This server" heading in Settings.
 
@@ -84,6 +84,24 @@ Open invites appear in the table with the status "Invited · until" and a date. 
 - **Cancel** removes the invite.
 
 Inviting the same address again replaces the earlier invite.
+
+## The app-store review account
+
+Apple and Google review the phone app by signing in to a real server, and they have no Google account to use. To give them a way in, set both of these on the server and restart it:
+
+| Variable | What |
+|---|---|
+| `SCRIBEWORKS_TEST_USER_EMAIL` | The one email address that may sign in with a password. |
+| `SCRIBEWORKS_TEST_USER_PASSWORD` | The password for it. |
+
+The sign-in page then shows **Sign in with email** under the Google button, and the phone app signs in through that page as it does for Google.
+
+- At start the server creates that person as an approved member named "App Review", or approves them if they were waiting. They show in Settings › People like anyone else.
+- Reject the account in Settings › People to turn the password off without a restart. Approve it again to turn it back on.
+- A password never opens an admin session. If you make the account an admin, its password stops working.
+- Each address gets 10 tries a minute, right or wrong, and every refusal answers the same way.
+- ScribeWorks stores and logs neither value. To change the password, change it in the environment and restart.
+- Set both or neither. With only one set, the server logs a warning and password sign-in stays off. It is also off behind an identity proxy.
 
 ## When something goes wrong
 
