@@ -24,7 +24,11 @@ To add one, choose Add webhook, give it a name and a URL, tick the events, and c
 | `recording.uploaded` | The phone creates a recording on the server. |
 | `transcript.ready` | A transcript is on the server. It fires once per recording, straight after `recording.uploaded`. |
 | `recording.deleted` | A recording is deleted. It carries who deleted it, and no content or links. |
-| `cleanup.ready`, `summary.ready`, `speakers.named` | Not sent yet. The picker shows them greyed out. |
+| `cleanup.ready` | A clean-up run finishes, fully or with some parts failed. A failed run raises nothing. It adds `cleanup.mode` and `cleanup.state`, which is `ready` or `partial`. The cleaned text isn't sent. |
+| `summary.ready` | A summary is written or written again. A failed summary raises nothing. It adds `summary.template`, the name of the template used, or `null` if there was none. The summary text isn't sent. |
+| `speakers.named` | Someone names or renames a speaker, on the web or through an agent. It adds `named_by` and `speaker` with its `id`, `number` and new `name`. A cleared name comes back as `Speaker N`. |
+
+A receiver reads a summary or clean-up from the recording's `url`, because none of these three events carries the text.
 
 `recording.uploaded` can arrive before the audio does: its fetch link answers 404 until the audio is there. A recording sent with Upload audio off never gets audio.
 

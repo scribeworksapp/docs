@@ -122,6 +122,8 @@ In header mode, a client can send the email and name headers itself. The proxy m
 - A new person is created on their first visit, named from the proxy (or the email's local part), and approved at once. Set `SCRIBEWORKS_AUTH_PROXY_REQUIRE_APPROVAL=true` to make them wait, as they do with Google.
 - `SCRIBEWORKS_ADMIN_EMAIL` still names the first admin.
 - Sign-up mode, allowed domains and invites don't apply. People hides **Invite people**.
+- The app-store review account's password sign-in is off behind a proxy, because the proxy says who everyone is. See [People and sign-in](/admin/people/).
+- An [MCP gateway](/agents/mcp/) uses `SCRIBEWORKS_AUTH_PROXY_REQUIRE_APPROVAL` too, but only when proxy sign-in is on.
 - A person an admin has rejected or disabled gets no session, and the web shows a page saying so.
 - ScribeWorks reads the proxy's identity on every request outside the pass-through list, and issues the usual session cookie. If the proxy later sends a different person, the cookie is replaced with theirs. If the proxy sends nobody, an existing cookie keeps working.
 
