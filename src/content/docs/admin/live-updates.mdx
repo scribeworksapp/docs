@@ -1,13 +1,13 @@
 ---
 title: "Live updates and scaling"
-description: "Running ScribeWorks behind a reverse proxy, the public URL and origin check, more than one instance with Redis, and the pending-events file."
+description: "Running ScribeWorks behind a reverse proxy, the public URL and origin check, more than one instance, and the pending-events file."
 ---
 
 Open ScribeWorks screens update when something changes on the server, without a reload. The web app and the phone app hold a SignalR connection to the server, which sends each screen a small event naming what changed. The screen then reads it again through the API. Events carry IDs only, never titles, names or text.
 
 | Event | Who gets it | Sent when |
 |---|---|---|
-| `recordingChanged` | the recording's owner | a recording is uploaded, its transcript is ready, or it is renamed |
+| `recordingChanged` | the recording's owner | a recording is uploaded, its transcript is ready, it is renamed, or its summary, clean-up or speakers finish or fail |
 | `recordingDeleted` | the recording's owner | a recording is deleted |
 | `devicesChanged` | the person | a phone signs in, or a phone's session ends |
 | `accountChanged` | the person | an admin approves or rejects them |
@@ -66,7 +66,13 @@ If an identity-aware proxy (oauth2-proxy, Cloudflare Access, Pomerium) sits in f
 
 ## More than one instance
 
-Run more than one instance only with Redis. Set `SCRIBEWORKS_REDIS_URL` to a StackExchange.Redis connection string, such as `redis:6379` or `redis.example.com:6380,password=…,ssl=true`. With it set:
+Several instances need three shared pieces. With the default SQLite database and a local audio folder, instances can't share their data or their sign-in keys, so Redis alone is not enough.
+
+- A shared database. Set `SCRIBEWORKS_DB_CONNECTION` to a Postgres database. That also puts the sign-in keys in the database, so every instance reads the same cookies.
+- Shared audio. Use an S3-compatible bucket through `SCRIBEWORKS_BLOB_S3_CONNECTION`.
+- Redis, for events.
+
+[Database and audio storage](/admin/storage/) covers the first two. For Redis, set `SCRIBEWORKS_REDIS_URL` to a StackExchange.Redis connection string, such as `redis:6379` or `redis.example.com:6380,password=…,ssl=true`. With it set:
 
 - Live events use Redis as the SignalR backplane, so an event raised on one instance reaches a person connected to any instance.
 - When a phone's session ends on one instance, every instance closes that phone's connections at once.
@@ -80,7 +86,7 @@ Redis pub/sub delivers each message at most once. If a session-end message is lo
 
 ## Without Redis: the pending-events file
 
-Without Redis the event queue is in memory, which is right for one instance. A normal stop doesn't lose events: any still queued at shutdown are written to `pending-events.jsonl` beside the database and queued again at the next start. A server that's killed rather than stopped can lose what was in its queue. Webhook deliveries can be sent again with Redeliver. See [Webhooks](/admin/webhooks/).
+Without Redis the event queue is in memory, which is right for one instance. A normal stop doesn't lose events: any still queued at shutdown are written to `pending-events.jsonl` in the folder of `SCRIBEWORKS_DB_PATH` (even on Postgres) and queued again at the next start. A server that's killed rather than stopped can lose what was in its queue. Webhook deliveries can be sent again with Redeliver. See [Webhooks](/admin/webhooks/).
 
 ## Known limits
 
