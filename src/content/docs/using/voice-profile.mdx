@@ -1,0 +1,71 @@
+---
+title: "Your voice profile"
+description: "Make a profile of your own voice so ScribeWorks names you in your recordings: how to make it, test it, fix a mistake, delete it, and what the admin controls."
+---
+
+A voice profile lets ScribeWorks name you in your own recordings. You make it once, by reading three short passages. It is optional, and your admin has to turn voice profiles on first. If you don't see Voice profile in Settings, they are off on your server.
+
+The legal side, and what a server's operator has to do, is in [Voice profiles and the law](/admin/voice-profiles-law/).
+
+## Make your profile
+
+1. Open Settings › Voice profile, on the web or on the phone, and choose **Create**.
+2. Read what you are agreeing to. It says what a voice print is, that it is used only to name you in your own recordings, where it is kept (your server and your phones), and how long (until you delete it, or 12 months after you last sign in). It says it is never sold or shared, and how to delete it.
+3. Tick the box, type your full name, and choose **Sign and create my profile**. The button works only when both are done.
+4. Read three short passages aloud, about 10 seconds each and 30 seconds in all. At least 20 seconds has to count.
+
+Each passage is checked for enough speech, a good level, no clipping, little noise, and sounding like the others. If one fails, you read that one again, and the screen gives a plain reason. ScribeWorks deletes the audio as soon as it has made the print. The phone sends the audio to your server to make the print, so you need a connection.
+
+## Test it
+
+Choose **Test it** to check your profile. The result is in words: Strong, OK or Weak. If it says Weak, make the profile again somewhere quieter.
+
+## Matched and "Is this you?"
+
+On a recording's page, a speaker that matches your profile is named with your name and gets a **Matched** chip. Hover it to see "Recognised from your voice profile".
+
+When ScribeWorks isn't sure, a speaker shows **Is this you?** with **Yes, it's me** and **No**. A speaker with very little speech only ever gets this question, never a Matched.
+
+Open the ⋯ menu on a speaker and choose **Not me** if a match is wrong. It stays that way when speakers are identified again.
+
+Some rules:
+
+- A match names only a speaker that has no name. It never renames one you named yourself.
+- If you rename a Matched speaker by hand, the match goes away.
+- It works only in your own recordings. For anyone you share a recording with, nothing says who is matched.
+- Names ScribeWorks gives from a match don't send a webhook. Only a rename by hand does.
+
+## On the phone
+
+When the phone finds speakers itself, it checks them against your profile. The one that is most likely you gets a dashed **You** mark among the speakers it found. The phone sends your server only that speaker's number, a score and the model id. It never sends your voice print or your voice. Once the audio is on the server, the server checks that speaker again and the web page shows Matched or "Is this you?". The phone keeps only its own dashed mark.
+
+You can't say Not me to the dashed mark. Rename that speaker on the phone and the mark goes away. Matched, "Is this you?" and Not me are on the web.
+
+## Where your profile is
+
+Settings › Voice profile shows when you made it, where it is (the server and each phone that has it, with the time it last synced), and the date it will be deleted if you don't sign in before then.
+
+Your own phones get a copy so they can mark you. Nobody else's phone gets it, and nobody else's profile ever reaches yours.
+
+## Make it again
+
+Choose **Make it again** to replace your profile. It always asks you to sign again first, and each profile has its own signed record. A profile never changes by itself from later recordings, so make it again if your voice or your microphone has changed.
+
+If ScribeWorks says to make it again after an update or a change on your server, do the same.
+
+## Delete it
+
+Choose **Delete** in Settings › Voice profile. It deletes the print from the server now and from your phones at their next sync. Names already in transcripts stay.
+
+Removing the phone app is not the way to delete it. Use Delete.
+
+## Your consent record
+
+Choose **Download your consent record** to get a file with what you signed: when, the text version, the retention policy address and the device. The record stays after you delete the profile, as proof of what you agreed to.
+
+## When it is switched off or changes
+
+- **The admin turns voice profiles off.** Matching stops and your profile is deleted from the server at once and from your phones at their next sync. You see that your profile was deleted. To use it again you make a new one.
+- **The retention policy address or the consent text changes.** You see "What you agreed to has changed. Matching is paused until you sign again." Choose **Review and sign again**, then make your profile again.
+- **Your profile can't be read.** If the server lost its voice key folder, it asks you to make the profile again.
+- **You haven't used ScribeWorks for a long time.** The profile is deleted 12 months after you were last seen, or the number of months your admin set, up to 24.

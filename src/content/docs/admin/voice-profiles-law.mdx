@@ -1,0 +1,99 @@
+---
+title: "Voice profiles and the law"
+description: "What a voice profile is, who is responsible for it, what people can choose, how long it is kept, and what laws on voice prints mean for the person running the server."
+---
+
+A voice profile lets ScribeWorks put your name next to the things you said in your own transcripts. This page is for the people who run a server and the people asked to make a profile. How to make one is in [Your voice profile](/using/voice-profile/).
+
+## What a voice profile is
+
+When you make one, ScribeWorks listens to about 30 seconds of you reading three short passages and turns them into a list of numbers that describes how you sound. That list is a voice print. ScribeWorks keeps the print and deletes the audio you read.
+
+The print stays on your server and on your own phones. It is used to name you in your own recordings, and for nothing else.
+
+Voice profiles are off by default. They stay off until an admin gives the address of a published retention policy and ticks the operator checklist below. Turning them on is logged.
+
+## Who is responsible
+
+ScribeWorks is free software. The project doesn't run your server, never receives your recordings or voice prints, and can't see them. Whoever runs your server is responsible for how voice profiles are used there. That might be your employer, a family member or you. The law calls them the operator, and in Europe the controller.
+
+## Why a voice print is sensitive
+
+Many laws treat a voice print as biometric data, like a fingerprint. A leaked print could help someone recognise you somewhere else, or imitate your voice to a system that logs people in by voice.
+
+So ScribeWorks encrypts prints, never puts one in an export, a log, a webhook, an MCP tool or an AI prompt, and deletes them when they aren't needed. It never infers anything else from a voice, such as emotion, age or gender.
+
+## Your choices
+
+- **It's optional.** Nothing in ScribeWorks needs a voice profile. You can always name yourself by hand, and an admin can't make anyone create one.
+- **Only you can make yours.** Nobody else, an admin included, can make a profile for you.
+- **You sign for it.** You tick a box and type your full name before the profile is made. ScribeWorks keeps that record of your consent after the print is gone, and you can download it.
+- **You can delete it any time.** In Settings › Voice profile, choose Delete. The print goes from the server at once and from your phones at their next sync. Names already in your transcripts stay.
+- **Admins can't see who made one.** They see how many people have a profile, never who.
+
+## Other people's voices
+
+To tell speakers apart, ScribeWorks analyses every voice in a recording and groups them as Speaker 1, Speaker 2 and so on. That happens in memory for that one recording, and nothing about those voices is kept. ScribeWorks never builds a profile of someone who didn't make one, and never tries to recognise them in another recording.
+
+A profile is matched only against its owner's own recordings, never against anyone else's. For a person a recording is shared with, no match is shown.
+
+## The law in brief
+
+This table is a summary for operators, with a link to the law itself in each row. It is not complete, and it is written as of December 2026.
+
+| Law | What it asks for | What it means for you | Source |
+|---|---|---|---|
+| Illinois, Biometric Information Privacy Act | A public written retention policy. Written notice of the purpose and how long, and a signed release (an electronic signature counts since August 2024) before collecting. No selling. Destruction when the purpose is met or within 3 years of the person's last interaction, whichever is first. Reasonable security. | There is no household exemption, and people can sue for $1,000 to $5,000 per violation. Publish a policy and keep the consent record. | [740 ILCS 14/15](https://codes.findlaw.com/il/chapter-740-civil-liabilities/il-st-sect-740-14-15/), [Public Act 103-0769](https://ilga.gov/legislation/publicacts/103/103-0769.htm) |
+| Texas, Capture or Use of Biometric Identifier Act | Notice and consent before capturing a voiceprint for a commercial purpose. No selling. Destruction within a year after the purpose ends. | Only the Attorney General enforces it, with penalties up to $25,000 per violation. A company labelling staff is likely a commercial purpose. | [Bus. & Com. Code ch. 503](https://tcss.legis.texas.gov/resources/BC/htm/BC.503.htm) |
+| Colorado, biometric amendment to the Privacy Act (since July 2025) | A written policy with a retention schedule, public except where it covers only employees. Notice and consent. Deletion at the earliest of the purpose being met or 24 months after the last interaction. | It applies at any size. An employer can't require employees to enrol for something like this, so keep it optional. | [HB24-1130](https://leg.colorado.gov/bills/hb24-1130) |
+| Washington | The 2017 biometric law limits what is kept to what the service needs. The My Health My Data Act counts voice recordings that an identifier template can be taken from as health data and needs opt-in consent. | Mostly relevant if you enrol customers, not staff. How the 2017 law's carve-out for audio applies to a print made from audio is unsettled. | [RCW 19.375.010](https://app.leg.wa.gov/RCW/default.aspx?cite=19.375.010), [RCW 19.373.010](https://app.leg.wa.gov/RCW/default.aspx?cite=19.373.010) |
+| California, CCPA | Biometric information used to identify someone is sensitive personal information. A risk assessment is needed before processing it. | It applies only to businesses above the law's size thresholds. | [Civ. Code 1798.140](https://codes.findlaw.com/ca/civil-code/civ-sect-1798-140/), [CPPA regulations announcement](https://www.cppa.ca.gov/announcements/2025/20250923.html) |
+| EU, GDPR | Biometric data used to identify a person is special category data, so you need explicit consent. A data protection impact assessment is expected before you switch it on. | The household exemption covers purely personal use only. A company never gets it. Employee consent is hard to show as free, so offer a real alternative, which ScribeWorks does by letting you name speakers by hand. | [Article 9](https://gdpr-info.eu/art-9-gdpr/), [Article 35](https://gdpr-info.eu/art-35-gdpr/), [EDPB guidelines on voice assistants](https://www.edpb.europa.eu/system/files/2021-07/edpb_guidelines_202102_on_vva_v2.0_adopted_en.pdf) |
+| UK, UK GDPR | The same structure as the EU. The regulator says explicit consent is likely the only valid basis. | Same as the EU row. | [ICO biometric guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/how-do-we-process-biometric-data-lawfully/) |
+| EU, AI Act | Inferring emotion at work, or inferring sensitive traits from biometrics, is banned. Remote biometric identification systems are high-risk. | ScribeWorks matches only your own print in your own recordings, and infers nothing else. Whether that stays outside the high-risk list is not settled, so watch the Commission's guidance. | [Article 5](https://artificialintelligenceact.eu/article/5/), [Annex III](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3) |
+
+Other places have similar rules, including Thailand, Brazil, Australia, Japan and India. This page doesn't cover them. The laws that apply depend on where the people in the recordings are, not where the server is.
+
+## Operator checklist
+
+Before you turn voice profiles on:
+
+1. Decide which laws apply to you, from where your people are.
+2. Publish a biometric retention and destruction policy at a public address, and enter that address when you turn the switch on. The templates are in [docs/voice-profiles.md](https://github.com/scribeworksapp/scribeworks/blob/main/docs/voice-profiles.md) in the product repository, along with a participant notice, an impact assessment outline and the consent text.
+3. Keep the retention at 12 months unused unless you have a reason. The setting runs from 1 to 24 months.
+4. If you are in the EU or UK, do a data protection impact assessment. If you are a California business over the thresholds, do a risk assessment.
+5. Name your lawful basis. In the EU and UK that is explicit consent, not legitimate interest.
+6. Keep it optional, especially for employees. Don't ask who opted in.
+7. Tell people in your meetings that recordings are analysed to tell speakers apart, and that some may be named from their own voice profile. Laws on recording calls are separate, and still apply.
+8. Plan for rights requests. For an access request, give the facts about the profile, not the print.
+9. Put voice prints in your breach plan. They are biometric data.
+10. Don't change ScribeWorks to send prints anywhere, including to a hosted model or an analytics tool.
+
+Turning voice profiles on asks you to tick three things: you have published the policy, people here can't be made to create a profile, and you have read this page.
+
+If you change the policy address while voice profiles are on, everyone has to sign again and make their profile again. Until they do, matching stops and their phones stop using their copy. ScribeWorks asks you to confirm and to tick the checklist again before it saves a new address.
+
+## Retention and deletion
+
+- **A profile is deleted 12 months after you were last seen.** The admin can set 1 to 24 months. Being seen means signing in, a phone refreshing its session, a tool calling for you through MCP, or staying signed in on the web. It is counted at most once a day.
+- **It is deleted at once** when you delete it, when your account is removed, rejected or deactivated, and when the admin turns voice profiles off. Turning them off asks the admin to type a confirmation, and deletes every print on the server. It isn't a pause.
+- **Phones** drop their copy when you sign out, when the device is removed, or after 30 days without a sync. A print on a phone is also removed if you reinstall the app. Removing the app is not a promise by itself: an iPhone can keep items in its Keychain after an uninstall, which is why the app checks and deletes a stale one the next time it opens.
+- **Names already in transcripts stay.** They are text you or a match put there, not the print.
+- **The page shows the date.** There is no warning before a profile is deleted for being unused.
+- **Backups:** the print is also in your backups. Purge or destroy backups within 35 days of a deletion, so a deleted print doesn't linger.
+
+## Security
+
+- Each print is encrypted with its own key ring, kept apart from the database, using ASP.NET Core Data Protection.
+- On SQLite the keys are in the `-keys` folder beside the database file, under `voice-prints`. On Postgres they are in the folder named by `SCRIBEWORKS_VOICE_KEYS_DIR`, and voice profiles can't be turned on until it is set. See [Configuration](/start/configuration/) and [Database and audio storage](/admin/storage/).
+- Mount the same keys folder on every instance. If a server can't read a stored print, because the folder was lost or isn't shared, it treats that profile as one to make again, and the admin page shows how many prints can't be read, not whose.
+- A print appears in only one place outside the server: the owner's own phone, over a request only that person's signed-in device can make. It is kept in the phone's secure storage and left out of cloud backups. No export, log, webhook, MCP tool or AI prompt carries one.
+- The phone sends back only a speaker number, a score and the model id.
+
+## Limits of this page
+
+This page explains how ScribeWorks is designed and summarises laws as of December 2026. It isn't legal advice. Laws differ by place and change often, and some questions have no settled answer yet. If you run ScribeWorks for an organisation, check with your own lawyer.
+
+## Changelog
+
+- December 2026: first version, with the voice profile feature.
