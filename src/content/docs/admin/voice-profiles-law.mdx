@@ -21,14 +21,14 @@ ScribeWorks is free software. The project doesn't run your server, never receive
 
 Many laws treat a voice print as biometric data, like a fingerprint. A leaked print could help someone recognise you somewhere else, or imitate your voice to a system that logs people in by voice.
 
-So ScribeWorks encrypts prints, never puts one in an export, a log, a webhook, an MCP tool or an AI prompt, and deletes them when they aren't needed. It never infers anything else from a voice, such as emotion, age or gender.
+So ScribeWorks encrypts prints and deletes them when they aren't needed. A print never goes into an export, a log, a webhook, an MCP tool or an AI prompt. ScribeWorks also never infers anything else from a voice, such as emotion, age or gender.
 
 ## Your choices
 
 - **It's optional.** Nothing in ScribeWorks needs a voice profile. You can always name yourself by hand, and an admin can't make anyone create one.
 - **Only you can make yours.** Nobody else, an admin included, can make a profile for you.
 - **You sign for it.** You tick a box and type your full name before the profile is made. ScribeWorks keeps that record of your consent after the print is gone, and you can download it.
-- **You can delete it any time.** In Settings › Voice profile, choose Delete. The print goes from the server at once and from your phones at their next sync. Names already in your transcripts stay.
+- **You can delete it any time.** In Settings › Voice profile, choose **Delete my voice profile**. The print goes from the server at once and from your phones at their next sync. Names already in your transcripts stay.
 - **Admins can't see who made one.** They see how many people have a profile, never who.
 
 ## Other people's voices
@@ -69,7 +69,7 @@ Before you turn voice profiles on:
 9. Put voice prints in your breach plan. They are biometric data.
 10. Don't change ScribeWorks to send prints anywhere, including to a hosted model or an analytics tool.
 
-Turning voice profiles on asks you to tick three things: you have published the policy, people here can't be made to create a profile, and you have read this page.
+The admin page asks you to tick three things before it turns voice profiles on: you have published the policy, people here can't be made to create a profile, and you have read this page.
 
 If you change the policy address while voice profiles are on, everyone has to sign again and make their profile again. Until they do, matching stops and their phones stop using their copy. ScribeWorks asks you to confirm and to tick the checklist again before it saves a new address.
 
@@ -77,9 +77,9 @@ If you change the policy address while voice profiles are on, everyone has to si
 
 - **A profile is deleted 12 months after you were last seen.** The admin can set 1 to 24 months. Being seen means signing in, a phone refreshing its session, a tool calling for you through MCP, or staying signed in on the web. It is counted at most once a day.
 - **It is deleted at once** when you delete it, when your account is removed, rejected or deactivated, and when the admin turns voice profiles off. Turning them off asks the admin to type a confirmation, and deletes every print on the server. It isn't a pause.
-- **Phones** drop their copy when you sign out, when the device is removed, or after 30 days without a sync. A print on a phone is also removed if you reinstall the app. Removing the app is not a promise by itself: an iPhone can keep items in its Keychain after an uninstall, which is why the app checks and deletes a stale one the next time it opens.
+- **Phones** drop their copy when you sign out, when the device is removed, or after 30 days without a sync. A print on a phone is also removed if you reinstall the app. Removing the app does not guarantee this: an iPhone can keep items in its Keychain after an uninstall, so the app checks for a stale print and deletes it the next time it opens.
 - **Names already in transcripts stay.** They are text you or a match put there, not the print.
-- **The page shows the date.** There is no warning before a profile is deleted for being unused.
+- **The page shows the date.** Nobody is warned before an unused profile is deleted.
 - **Backups:** the print is also in your backups. Purge or destroy backups within 35 days of a deletion, so a deleted print doesn't linger.
 
 ## Security
