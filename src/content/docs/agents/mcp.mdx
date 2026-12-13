@@ -50,12 +50,14 @@ The agent gets these eight tools. All but the last two only read.
 |---|---|
 | `list_recordings` | Lists your recordings, newest first, optionally limited by date range or source. Paged, 20 by default and at most 50. |
 | `search_recordings` | Searches your recordings by title and by what was said. Each hit names the recording, and for a transcript match gives the line, its time and speaker. |
-| `get_recording` | One recording: when it was made, its length, where it came from, its language, and who speaks in it. |
+| `get_recording` | One recording: when it was made, its length, where it came from, its main language, and who speaks in it. |
 | `get_transcript` | The transcript of one recording, at most 15 minutes at a time, from a point you choose, with each line's time and speaker. It pages through longer recordings. It returns the raw transcript. |
 | `get_summary` | The recording's current summary: overview and sections with their times. It never starts a summary. If there is none, it says so. |
 | `list_action_items` | The action items from summaries, for one recording or for recordings in a date range. |
 | `rename_recording` | Changes a recording's title. |
 | `rename_speaker` | Names a speaker in a recording, or goes back to "Speaker N". |
+
+The language of a recording is its main language, the one with the most words. The language of each line isn't included.
 
 Every result carries a link that opens the recording in ScribeWorks, and where it makes sense, at the exact moment. The two rename tools need the rename permission you gave on the consent page. Without it they are refused.
 
