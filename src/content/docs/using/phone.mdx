@@ -3,6 +3,9 @@ title: "The phone app"
 description: "Record or import audio, transcribe it on your phone, and send it to your ScribeWorks server."
 ---
 
+import Shot from '../../../components/Shot.astro';
+import ShotRow from '../../../components/ShotRow.astro';
+
 The phone app is where recordings start. It brings audio in, turns it into text on the phone, and uploads the result to your server. You read and manage the recordings in the [web app](/using/web/).
 
 The app is built for Android and iOS. Builds go to testers through TestFlight and Google Play internal testing; there is no public store listing yet, so ask whoever runs your server how to get the app.
@@ -12,6 +15,8 @@ The app is built for Android and iOS. Builds go to testers through TestFlight an
 1. Open the app and type your server's address, such as `scribe.example.com`. It must be `https`; plain `http` is accepted only for servers on your own computer or network.
 2. Tap **Sign in**. The app checks that the address is a ScribeWorks server, then opens your browser.
 3. Sign in there if you aren't already, check the page says you are signing in on your phone, and tap **Continue**. The browser hands you back to the app. If it doesn't, tap **Open the app**.
+
+<Shot phone name="phone-sign-in" alt="The sign-in screen, with the server address typed in and the Sign in button." />
 
 The phone gets its own key for this server, not your Google password. With an identity proxy it never sees your sign-in at all. The sign-in link lasts a few minutes. If it expires, start again; nothing was saved on the phone.
 
@@ -32,6 +37,11 @@ Open the **Sources** tab. v1 has three sources:
 | Bluetooth voice recorder | Recordings are copied from a supported recorder straight to your phone over Bluetooth. |
 
 The Sources tab lists Other recorders, Watched folder and Cloud accounts as Later. They don't work yet.
+
+<ShotRow>
+  <Shot phone name="phone-recordings" alt="The Recordings tab, listing recordings from the phone microphone, a Bluetooth voice recorder and files, with the record and Import buttons." />
+  <Shot phone name="phone-sources" alt="The Sources tab, with the connected sources above the ones you can add." />
+</ShotRow>
 
 Importing the same file twice opens the recording you already have instead of adding a copy.
 
@@ -58,6 +68,8 @@ On the Record screen, tap the record button to start and **Stop** to finish. Whi
 - **Bookmark** marks the moment. The screen shows how many bookmarks you have added. The bookmarks are saved with the recording, but the transcript doesn't show them yet.
 - **⋯** then **Name this recording** lets you give it a title straight away.
 
+<Shot phone name="phone-new-recording" alt="The Record screen during a recording, with the timer, Pause, Stop and Bookmark, and language chips with two switched on." />
+
 If notifications (Android) or Live Activities (iPhone) are off, a banner says "Notifications are off" or "Live Activities are off", because the lock screen then can't show the recording or its Stop button. Tap **Turn on** to fix it in the phone's settings.
 
 You can also start a recording without unlocking the phone, and keep transcribing and uploading while it stays locked. See [Use it with the phone locked](/using/locked-phone/). A recording started that way carries a "Lock screen" tag in the web app. Controlling a recording from your wrist is covered in [The watch remote](/using/watch/).
@@ -70,6 +82,8 @@ The phone keeps an ordered list of the languages you record in, chosen from 33. 
 - The first language that is on is the one used when the app is unsure.
 - With none on, the app works out the language of each phrase by itself.
 - A language the selected speech model doesn't know is greyed in the list. Your list isn't changed.
+
+<Shot phone name="phone-languages" alt="Languages & transcription in Settings, with three languages, two on and one off, and the speech model below." />
 
 While you record, the Record screen shows the list as chips. Tap a chip to turn that language on or off from that moment. A message says what changed and has an **Undo** button. Changes less than 10 seconds apart count as one. The recording keeps which languages were on and when.
 
@@ -86,6 +100,8 @@ Audio is transcribed on the phone, not on the server. Under Settings › Languag
 | GigaSpeech 2 Thai | 157 MB | Thai | Uses your vocabulary while transcribing. English words inside Thai speech may come out wrong |
 | SenseVoice Small | 240 MB | Chinese, Cantonese, English, Japanese, Korean | Says which language it heard on each line |
 
+<Shot phone name="phone-speech-models" alt="The speech model sheet over Settings, listing four models with their sizes and which languages each knows." />
+
 A model has to be downloaded before it can run. Tap **Download model**; the speaker models come down with it. Until the model is on the phone, recordings wait with a "Waiting for model" label.
 
 [First-run setup](/using/setup/) picks the model that fits your languages best the first time. After that the model changes only when you choose another. If the model doesn't know your default language, the app says so and offers the first model that does. Who made each model and under which licence is under Settings › About & help › **Speech model credits**.
@@ -98,6 +114,8 @@ Use **Transcribe again** in a recording's menu, for example after changing model
 
 - **As recorded** keeps the languages the recording was made with.
 - **The same for the whole recording** replaces them with one set you pick.
+
+<Shot phone name="phone-transcribe-again" alt="The Transcribe again sheet over a recording, with As recorded and The same for the whole recording." />
 
 If the recording is already on the server, the new transcript replaces the old one there. The summary and clean-up are made again, and speaker names stay. No webhook fires. If the server is still working on that recording, the phone tries again later.
 
@@ -120,6 +138,12 @@ Tap a recording on the Recordings tab to open it.
 | Details | Opens the details sheet |
 | Send to webhooks | A switch for this recording |
 | Delete recording | Deletes the recording |
+
+<ShotRow>
+  <Shot phone name="phone-recording" alt="A finished recording on the Summary tab, with an overview, key points, decisions and action items with owners, and the player at the bottom." />
+  <Shot phone name="phone-transcript" alt="The Transcript tab of the same recording, with a strip saying it is not cleaned up, a row of speakers and a timestamp beside each line." />
+  <Shot phone name="phone-menu" alt="The recording's menu, from Copy summary down to Delete recording." />
+</ShotRow>
 
 The **Details** sheet lists when and with which model the recording was transcribed, and the AI model each server task used. For a recording in more than one language it also has a **Languages** row: a bar of when each language was on, and the share of words in each. When the languages are mixed, the summary row says "Written in" the main language, the one with the most words.
 
@@ -167,6 +191,8 @@ Settings starts with **Search settings** and an account card, then these groups,
 | Processing & upload | **When to transcribe**, **While the phone is locked**, **Only while charging**, **Upload audio**, **Use mobile data**, **Keep audio on phone** and **What leaves this phone**. See [Use it with the phone locked](/using/locked-phone/). |
 | Connections | **Connected agents** and **Webhooks**. Agents and webhooks are added and edited on the web. See [MCP for AI agents](/agents/mcp/) and [Webhooks](/admin/webhooks/). |
 | About & help | **Run setup again** and **Finish setting up** (see [First-run setup](/using/setup/)), **Guides**, **Send feedback**, the version, open-source licences and **Speech model credits**. |
+
+<Shot phone name="phone-settings" alt="The Settings tab, with a search field, the account card and the groups below it." />
 
 The account card opens Account & server: the server, **This phone**, **Sign this phone out**, your **Role**, **Shared with you** and, for admins, **Who can join**.
 
