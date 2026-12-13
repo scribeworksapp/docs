@@ -17,6 +17,7 @@ export const sidebar = [
     label: 'Using ScribeWorks',
     items: [
       { label: 'The phone app', link: '/using/phone/' },
+      { label: 'First-run setup', link: '/using/setup/' },
       { label: 'Use it with the phone locked', link: '/using/locked-phone/' },
       { label: 'The watch remote', link: '/using/watch/' },
       { label: 'The web app', link: '/using/web/' },

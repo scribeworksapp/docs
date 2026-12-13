@@ -17,7 +17,9 @@ The phone gets its own key for this server, not your Google password. With an id
 
 A new account waits until an admin approves it. Until then the app says so and nothing uploads. Once the admin approves you, the app notices by itself.
 
-To sign out, open **Settings** and tap **Sign out** in the Account section. You can also sign a phone out from the web, under Settings › Phones, which stops its uploads (see below).
+The first time you sign in on a phone, a short setup opens. It is covered in [First-run setup](/using/setup/).
+
+To sign out, open **Settings**, tap the account card at the top, and tap **Sign this phone out**. You can also sign a phone out from the web, under Settings › Phones, which stops its uploads (see below).
 
 ## Bring audio in
 
@@ -60,20 +62,70 @@ If notifications (Android) or Live Activities (iPhone) are off, a banner says "N
 
 You can also start a recording without unlocking the phone, and keep transcribing and uploading while it stays locked. See [Use it with the phone locked](/using/locked-phone/). A recording started that way carries a "Lock screen" tag in the web app. Controlling a recording from your wrist is covered in [The watch remote](/using/watch/).
 
-## Transcription on the phone
+## Languages you record in
 
-Audio is transcribed on the phone, not on the server. Under Settings › Transcription you choose the speech model:
+The phone keeps an ordered list of the languages you record in, chosen from 33. Open it under Settings › Languages & transcription › **Languages you record in**, and tap **Add a language** to add one.
 
-- **Whisper small** handles many languages. With it you also pick the language, or leave it on Detect.
-- **Parakeet TDT 0.6B** is English only and faster.
+- Each language is on or off at the start of a recording. Drag a row to change the order.
+- The first language that is on is the one used when the app is unsure.
+- With none on, the app works out the language of each phrase by itself.
+- A language the selected speech model doesn't know is greyed in the list. Your list isn't changed.
 
-A model has to be downloaded before it can run; tap **Download model** and its size is shown next to it. Until it is on the phone, recordings wait with a "Waiting for model" label.
+While you record, the Record screen shows the list as chips. Tap a chip to turn that language on or off from that moment. A message says what changed and has an **Undo** button. Changes less than 10 seconds apart count as one. The recording keeps which languages were on and when.
 
-Transcription pauses when the battery drops below 20% and the phone isn't charging, and carries on when you plug in. To transcribe a recording again, for example after changing model, use **Transcribe again** in its menu (it needs the audio to still be on the phone).
+A recording started from the lock screen, and a file you import, use the list as it stands, with each language on or off as in Settings.
+
+## Speech models
+
+Audio is transcribed on the phone, not on the server. Under Settings › Languages & transcription, the **Speech model** row shows the model in use. Tap it to see the list. There are four:
+
+| Model | Download | Languages | Note |
+|---|---|---|---|
+| Whisper small | 375 MB | All 33 | Cantonese is written as Chinese |
+| Parakeet TDT 0.6B | 671 MB | 25 European languages | Doesn't say which language it heard, so with several languages on, lines get no language tag |
+| GigaSpeech 2 Thai | 157 MB | Thai | Uses your vocabulary while transcribing. English words inside Thai speech may come out wrong |
+| SenseVoice Small | 240 MB | Chinese, Cantonese, English, Japanese, Korean | Says which language it heard on each line |
+
+A model has to be downloaded before it can run. Tap **Download model**; the speaker models come down with it. Until the model is on the phone, recordings wait with a "Waiting for model" label.
+
+[First-run setup](/using/setup/) picks the model that fits your languages best the first time. After that the model changes only when you choose another. If the model doesn't know your default language, the app says so and offers the first model that does. Who made each model and under which licence is under Settings › About & help › **Speech model credits**.
+
+Transcription pauses when the battery drops below 20% and the phone isn't charging, and carries on when you plug in.
+
+### Transcribe again
+
+Use **Transcribe again** in a recording's menu, for example after changing model. It needs the audio to still be on the phone. A sheet asks which languages to use:
+
+- **As recorded** keeps the languages the recording was made with.
+- **The same for the whole recording** replaces them with one set you pick.
+
+If the recording is already on the server, the new transcript replaces the old one there. The summary and clean-up are made again, and speaker names stay. No webhook fires. If the server is still working on that recording, the phone tries again later.
+
+## A finished recording
+
+Tap a recording on the Recordings tab to open it.
+
+- **Summary** and **Transcript** are two tabs under the title. On the Transcript tab, a **Clean** and **Raw** switch chooses between the cleaned-up text and the words as spoken. See [Clean-up and vocabulary](/using/cleanup-vocabulary/).
+- The player is docked at the bottom, with play or pause and a scrubber. It says "Audio is on your server" when the audio isn't on the phone.
+- Lines that aren't in the main language carry a tag such as TH, only when the recording has more than one language.
+- The **⋯** button at the top right opens the menu:
+
+| Item | What it does |
+|---|---|
+| Copy summary | Copies the summary text |
+| Share summary | Sends it as text to any app |
+| Share transcript | Sends the transcript to any app |
+| Rename | Changes the title |
+| Transcribe again | See above |
+| Details | Opens the details sheet |
+| Send to webhooks | A switch for this recording |
+| Delete recording | Deletes the recording |
+
+The **Details** sheet lists when and with which model the recording was transcribed, and the AI model each server task used. For a recording in more than one language it also has a **Languages** row: a bar of when each language was on, and the share of words in each. When the languages are mixed, the summary row says "Written in" the main language, the one with the most words.
 
 ## Upload
 
-Once a recording is transcribed, the phone sends it to your server. Under Settings › Upload:
+Once a recording is transcribed, the phone sends it to your server. Under Settings › Processing & upload:
 
 - **Upload audio** is on by default. Turn it off to send only the text and keep the audio on the phone. The phone finds speakers on its own; when it can't, your server needs the audio (see [Speakers found on the phone](/using/speakers-on-phone/)). On a single recording, **Upload audio for this one** sends just that file.
 - **Use mobile data** is off by default, so uploads wait for Wi-Fi.
@@ -104,19 +156,19 @@ Nothing is lost. Recording, importing, copying from a recorder and transcribing 
 
 ## Settings on the phone
 
-The Settings screen has these groups, from top to bottom.
+Settings starts with **Search settings** and an account card, then these groups, from top to bottom.
 
 | Group | What is in it |
 |---|---|
-| Server | Your account and **Sign out**. |
-| Agents | How many AI agents are connected to your recordings. With none it says "No agents connected · connect on the web". Connecting is done in the web app; see [MCP for AI agents](/agents/mcp/). |
-| Transcription | The speech model, its language, and **Download model**. |
-| Clean-up · on your server | How recordings are cleaned up, and your vocabulary. See [Clean-up and vocabulary](/using/cleanup-vocabulary/). |
-| AI on your server | A read-only list of the model each AI task uses, with a Local or Cloud mark. It says "AI isn't set up on your server" when no model is configured. Change models on the web, in Settings › AI. See [AI models and providers](/admin/ai-models/). |
-| Upload | **Upload audio**, **Use mobile data** and **Keep audio on phone**. |
-| Recording | **Start from the lock screen**. See [Use it with the phone locked](/using/locked-phone/). |
-| While the phone is locked | **Transcribe and upload**, **Only while charging** and the lock-screen card. See [Use it with the phone locked](/using/locked-phone/). |
-| Integrations | **Webhooks**: shows a summary and how many of yours are failing. Webhooks are added and edited on the web, and tapping the row opens that page in your browser. See [Webhooks](/admin/webhooks/). |
+| Languages & transcription | **Languages you record in**, **Speech model** and **Vocabulary**. See [Clean-up and vocabulary](/using/cleanup-vocabulary/). |
+| Speakers & voice | **Find speakers on this phone**, **Voice profile** and **Speaker models**. See [Speakers found on the phone](/using/speakers-on-phone/) and [Your voice profile](/using/voice-profile/). |
+| Clean-up & summaries | **Clean up new recordings**, **Default mode**, **Show first** and **AI on your server**. The last lists the model each AI task uses with a Local or Cloud mark, and says "AI isn't set up on your server" when none is set. See [AI models and providers](/admin/ai-models/). |
+| Recording | **Permissions** (Microphone, Notifications, Run in the background), **Start from the lock screen**, **Buttons and shortcuts**, **Lock-screen card** and **Haptics**, a light tap when you start, stop or pick something. See [Use it with the phone locked](/using/locked-phone/). |
+| Processing & upload | **When to transcribe**, **While the phone is locked**, **Only while charging**, **Upload audio**, **Use mobile data**, **Keep audio on phone** and **What leaves this phone**. See [Use it with the phone locked](/using/locked-phone/). |
+| Connections | **Connected agents** and **Webhooks**. Agents and webhooks are added and edited on the web. See [MCP for AI agents](/agents/mcp/) and [Webhooks](/admin/webhooks/). |
+| About & help | **Run setup again** and **Finish setting up** (see [First-run setup](/using/setup/)), **Guides**, **Send feedback**, the version, open-source licences and **Speech model credits**. |
+
+The account card opens Account & server: the server, **This phone**, **Sign this phone out**, your **Role**, **Shared with you** and, for admins, **Who can join**.
 
 ## Live updates
 
