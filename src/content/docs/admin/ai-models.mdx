@@ -3,6 +3,8 @@ title: AI models and providers
 description: Add AI providers, choose a model and a fallback for each task, and see what the AI costs.
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 ScribeWorks sends transcript text to an AI model to write [summaries](/using/summaries/) and to [clean up transcripts](/using/cleanup-vocabulary/). This page is for whoever runs the server. It covers adding providers, giving each task a model and a fallback, what happens when a provider is down, and where tokens and cost show up. Audio never goes to a model, only transcript text.
 
 ## Who can change it
@@ -20,6 +22,8 @@ A provider is a place that serves models. An admin adds one under Settings › A
 | Custom endpoint | Any other endpoint that speaks the OpenAI chat API | Enter the base URL, an optional key and the model names. |
 
 Adding a provider fails when the address isn't a valid web address, when the key is refused, or when no model is ticked.
+
+<Shot name="ai-models-providers" alt="Settings, AI with the privacy note and a table of two providers, OpenRouter in the cloud and a local server, both working." />
 
 Model lists refresh by themselves. A local server's list updates every 10 minutes, and OpenRouter's models and prices once a day. When you add a local server, **Find models** reads its list straight away. If a model disappears from its provider, each task that used it shows "Pick a model" and runs its fallback until an admin chooses another.
 
@@ -58,6 +62,8 @@ Settings › AI has a row for each task.
 
 Each task has a model and an optional fallback. A task with no model uses the Default, shown as "Uses the default". Any enabled model of any provider will do.
 
+<Shot name="ai-models-tasks" alt="The Models for each task table: Default and Clean-up have their own model and fallback, and Summary uses the default." />
+
 ## Fallbacks and waiting
 
 A task switches to its fallback when its model fails at the provider level. That means the provider can't be reached, the key is refused, the account is out of credit (HTTP 402), or the model is gone. It then stays on the fallback for the rest of that run.
@@ -93,6 +99,8 @@ Every call records its tokens in and out, the model, and whether a fallback made
 - Everyone sees tokens and cost for their own recordings on the recording's AI card.
 - Settings › Usage shows each person their own use by month. Admins see the whole server by month, task and person, and **Export CSV** gives every call.
 - Nobody sees another person's cost unless they are an admin.
+
+<Shot name="ai-models-usage" alt="Settings, Usage for the whole server: months, four totals, and tables by task and by person." />
 
 ScribeWorks has no budget or spend cap. Settings › AI shows an OpenRouter key's credit and limit, so set the limit on OpenRouter itself.
 

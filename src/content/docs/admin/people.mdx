@@ -3,6 +3,8 @@ title: "People and sign-in"
 description: "Who can use your ScribeWorks server: Google sign-in, sign-up modes, approval, invites, roles and the first admin."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 People sign in with Google, or through your company's [identity proxy](/admin/identity-proxy/). The one password in ScribeWorks is for the app-store review account, described [below](#the-app-store-review-account). This page covers Google sign-in, which is the default.
 
 Every person on the server is either a Member or an Admin, and is either waiting, active or disabled. Admins manage people under Settings › People. Admin-only pages sit under the "This server" heading in Settings.
@@ -42,6 +44,8 @@ What happens when someone new signs in is set by two choices: who can join, and 
 - On the web, open Settings › People. **Who can join** offers "People you approve" and "Only people you invite", with a list of **Allowed domains** under it.
 - On the phone, an admin gets the same choices as the Who can join step of setup, and later under Settings › Account & server › Who can join.
 - Changes save at once. No restart is needed.
+
+<Shot name="people-who-can-join" alt="Settings, People: the Who can join choice, the allowed domains, and the table of people with a waiting person, an active admin and an open invite." />
 
 A variable that is set wins over anything an admin saved. It locks its part of the page, which then reads "Set by the server's environment" with the variable's name. To change a locked part, edit the environment and restart. Unset variables leave the choice to the admins. Until one of them saves a choice, the server is in approval mode with no allowed domains. Settings › Sign-in shows the sign-up rule in force, Approval or Invite only, under the Google entry.
 
@@ -90,6 +94,8 @@ Open invites appear in the table with the status "Invited · until" and a date. 
 - **Cancel** removes the invite.
 
 Inviting the same address again replaces the earlier invite.
+
+<Shot name="people-invite" alt="The Invite people dialog with one email entered and the role set to Member." />
 
 ## The app-store review account
 

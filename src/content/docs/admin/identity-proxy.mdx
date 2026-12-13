@@ -3,6 +3,8 @@ title: "Sign in through an identity proxy"
 description: "Let your company's identity proxy (oauth2-proxy, Cloudflare Access, Pomerium) sign people in to ScribeWorks instead of Google."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 Some companies put internal apps behind an identity proxy and won't enable Google sign-in. ScribeWorks can trust that proxy instead: the proxy signs people in and ScribeWorks reads who they are. Nobody sees a ScribeWorks sign-in page, and the phone app keeps working.
 
 Proxy sign-in and Google sign-in never run together. If a proxy setting is on while `SCRIBEWORKS_GOOGLE_CLIENT_ID` or `SCRIBEWORKS_GOOGLE_CLIENT_SECRET` is set, the server refuses to start. Every startup error names the setting at fault and never prints its value. For Google, see [People and sign-in](/admin/people/).
@@ -192,6 +194,14 @@ Admins open Settings › Sign-in to see how the server is set up: the mode in us
 **Check headers** shows what this request carried. It lists the address the request came from and whether it counts as a trusted proxy, then each check in order: peer (header mode only), header, signature, issuer and audience, expiry, email and name. The first failed check comes with a plain sentence about what to fix, such as "Token expired 3 min ago". It also says whether the page loaded because of your proxy sign-in or only because of an existing session cookie. It never shows a token, a signature or a header other than the email and name.
 
 Open it through the proxy as the person you want to check. If every check passes but it says "Your existing session (cookie)", the headers aren't arriving.
+
+A failing check looks like this. The first failed check is named in a red box with advice, and the checks after it read Not checked.
+
+<Shot name="identity-proxy-failing" alt="Settings, Sign-in with a red box saying the token expired 3 minutes ago, the Expiry check failed and the Email and Name checks not run." />
+
+When every check passes, the box is gone and Signed in by reads Your proxy sign-in.
+
+<Shot name="identity-proxy-passing" alt="Settings, Sign-in with every check passed and Signed in by reading Your proxy sign-in." />
 
 A full check:
 
