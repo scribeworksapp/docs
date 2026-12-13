@@ -27,6 +27,19 @@ Keys are encrypted on the server and the page shows only the last four character
 
 A removed provider is soft-deleted, so the calls it made stay in Usage. A provider can't be removed while a task still uses one of its models.
 
+## Connecting the first provider from the phone
+
+An admin can add the server's first provider from the phone, without opening the web app. The phone offers this only while the server has no provider: in setup, and later under Settings › Clean-up & summaries › AI on your server. You pick one of two kinds, and can choose "Set up later on the web" instead.
+
+| Choice | What you give |
+|---|---|
+| OpenRouter | The OpenRouter key. |
+| A model server you run | The server's address, such as an Ollama server. |
+
+For OpenRouter there is also the switch "Only hosts that don't keep the text". It is the same privacy switch the web has, described [below](#the-openrouter-privacy-switch).
+
+You don't choose models on the phone. The server picks them. For OpenRouter it takes recommended models for clean-up and summaries from its own short lists, the first one OpenRouter offers that the privacy switch allows. For a model server you run, it takes the first chat model that server lists. Default and Clean-up get the clean-up pick, and Summary gets the summary pick. If the key is refused, the address can't be reached or no model is usable, nothing is kept, and the phone says why. Once a provider exists, the phone no longer offers this. Changes and extra providers go through the web, under Settings › AI.
+
 ## Local and Cloud
 
 Every provider is marked Local or Cloud. The admin sets this when adding the provider. ScribeWorks never guesses from the address, because it can't tell where a URL runs. Local means the text stays on your network. Cloud means it goes to another company's server.
@@ -83,7 +96,7 @@ Every call records its tokens in and out, the model, and whether a fallback made
 
 ScribeWorks has no budget or spend cap. Settings › AI shows an OpenRouter key's credit and limit, so set the limit on OpenRouter itself.
 
-The [phone app](/using/phone/) shows the server's models read-only, as Local or Cloud.
+The [phone app](/using/phone/) shows the server's models read-only, as Local or Cloud. The one thing it can write is the first provider, as above.
 
 ## What is sent
 
