@@ -46,7 +46,7 @@ import ShotRow from '../../../components/ShotRow.astro';
 ```
 
 - A name is `<page>-<what it shows>`, in lower case with dashes. Every picture has a light and a dark file, and the build fails when one is missing.
-- A web picture is a whole page with the top bar, 1280 wide, drawn at 2x. A phone picture is the whole screen, 412 by 892, drawn at 2x.
+- A web picture is the app's window with the top bar, 1280 wide and as tall as its subject needs, drawn at 2x. On the page it links to itself at full size. A phone picture is the whole screen, 412 by 892, drawn at 2x.
 - Alt text says in one sentence what the reader should see in it. A caption is only for something the text doesn't say.
 - No real names, email addresses, company names, recorder brands or test server names. The people are Alex Morgan, Priya Nair, Sam Lee and Lena Fischer, at `example.com`.
 - The lock-screen cards, the Quick Settings tile, iPhone widgets and the watch can only be photographed on a device. Use one with no personal notifications showing.

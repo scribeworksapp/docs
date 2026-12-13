@@ -27,8 +27,24 @@ const sizes = phone ? '300px' : '(min-width: 50rem) 45rem, 100vw';
 ---
 
 <figure class:list={['shot', { phone }]}>
-  <Image class="light:sl-hidden" src={picture('dark')} {alt} {widths} {sizes} />
-  <Image class="dark:sl-hidden" src={picture('light')} {alt} {widths} {sizes} />
+  {
+    phone ? (
+      <>
+        <Image class="light:sl-hidden" src={picture('dark')} {alt} {widths} {sizes} />
+        <Image class="dark:sl-hidden" src={picture('light')} {alt} {widths} {sizes} />
+      </>
+    ) : (
+      // A web page drawn this small is hard to read, so it opens at full size.
+      <>
+        <a class="light:sl-hidden" href={picture('dark').src} title="Open the picture at full size">
+          <Image src={picture('dark')} {alt} {widths} {sizes} />
+        </a>
+        <a class="dark:sl-hidden" href={picture('light').src} title="Open the picture at full size">
+          <Image src={picture('light')} {alt} {widths} {sizes} />
+        </a>
+      </>
+    )
+  }
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
@@ -41,6 +57,10 @@ const sizes = phone ? '300px' : '(min-width: 50rem) 45rem, 100vw';
     height: auto;
     border: 1px solid var(--sl-color-hairline);
     border-radius: 0.5rem;
+  }
+  .shot a {
+    display: block;
+    cursor: zoom-in;
   }
   .shot.phone {
     max-width: 18.75rem;
