@@ -58,8 +58,8 @@ const sizes = phone ? '300px' : '(min-width: 50rem) 45rem, 100vw';
     border: 1px solid var(--sl-color-hairline);
     border-radius: 0.5rem;
   }
+  /* No display here: it would win over the sl-hidden class that picks the theme. */
   .shot a {
-    display: block;
     cursor: zoom-in;
   }
   .shot.phone {
