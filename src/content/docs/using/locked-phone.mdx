@@ -3,6 +3,9 @@ title: Use it with the phone locked
 description: Control and start recordings from the lock screen, and let the phone transcribe and upload while locked.
 ---
 
+import Shot from '../../../components/Shot.astro';
+import ShotRow from '../../../components/ShotRow.astro';
+
 You can record with the phone in your pocket. While a recording runs, a card on the lock screen holds the buttons you need. You can also start a recording without unlocking, and let the phone transcribe and upload it afterwards. This page covers each of those. The basics of recording are on [the phone app](/using/phone/) page.
 
 ## The card while you record
@@ -39,6 +42,8 @@ Anyone holding your phone can start a recording while this is on. The microphone
 
 Open Settings › Recording › Start from the lock screen and switch it on. The setup page shows a readiness list. A row that isn't ready says why and has a button to fix it.
 
+<Shot phone name="locked-phone-start" alt="The Lock screen start page on Android with the switch on, Microphone and Notifications allowed, and an Add tile button on the Record tile row." />
+
 On Android the list has Microphone, Notifications and Record tile:
 
 1. On Android 13 and later, tap **Add tile**. Android asks "Add tile to Quick Settings?". Tap **Add tile** again.
@@ -71,6 +76,11 @@ A recording started this way gets a small **Lock screen** tag on the phone and o
 ## Buttons and shortcuts
 
 A hardware button can start the same recording as the tile.
+
+<ShotRow>
+  <Shot phone name="locked-phone-buttons-android" alt="The Buttons and shortcuts page on a Samsung phone, with Show Record in the app list on and the side key steps." />
+  <Shot phone name="locked-phone-buttons-iphone" alt="The Buttons and shortcuts page on an iPhone, with the Action button steps above the Back Tap steps." />
+</ShotRow>
 
 ### Android
 

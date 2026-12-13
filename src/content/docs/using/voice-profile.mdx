@@ -3,6 +3,9 @@ title: "Your voice profile"
 description: "Make a profile of your own voice so ScribeWorks names you in your recordings: how to make it, test it, fix a mistake, delete it, and what the admin controls."
 ---
 
+import Shot from '../../../components/Shot.astro';
+import ShotRow from '../../../components/ShotRow.astro';
+
 A voice profile lets ScribeWorks name you in your own recordings. You make it once, by reading three short passages. It is optional, and your admin has to turn voice profiles on first. If Voice profile says they are off on this server, your admin hasn't turned them on yet.
 
 The legal side, and what a server's operator has to do, is in [Voice profiles and the law](/admin/voice-profiles-law/).
@@ -15,6 +18,12 @@ The legal side, and what a server's operator has to do, is in [Voice profiles an
 4. Read three short passages aloud, about 10 seconds each and 30 seconds in all. At least 20 seconds has to count.
 
 Each passage is checked for enough speech, a good level, no clipping, little noise, only one voice, and sounding like the others. If one fails, you read that one again, and the screen gives a plain reason. ScribeWorks deletes the audio as soon as it has made the print. The phone sends the audio to your server to make the print, so you need a connection.
+
+<ShotRow>
+  <Shot phone name="voice-profile-consent" alt="The consent sheet for a voice profile, with a tick box, a name field and the Sign and create my profile button." />
+  <Shot phone name="voice-profile-reading" alt="Part 2 of 3 of the reading, with the passage on screen and a Stop button." />
+  <Shot phone name="voice-profile-done" alt="The Voice profile ready screen with the Test it result Strong." />
+</ShotRow>
 
 ## Test it
 
@@ -38,6 +47,8 @@ Some rules:
 ## On the phone
 
 When the phone finds speakers itself, it checks them against your profile. The one that is most likely you gets a dashed **You** mark among the speakers it found. The phone sends your server only that speaker's number, a score and the model id. It never sends your voice print or your voice. Once the audio is on the server, the server checks that speaker again and the web page shows Matched or "Is this you?". The phone keeps only its own dashed mark.
+
+<Shot phone name="voice-profile-you" alt="A recording where the phone has marked one unnamed speaker with a dashed You chip." />
 
 The dashed mark is only a suggestion, and the phone has no Not me. Matched, "Is this you?" and Not me are on the web.
 

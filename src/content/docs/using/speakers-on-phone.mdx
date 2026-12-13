@@ -3,6 +3,9 @@ title: "Speakers found on the phone"
 description: "How the phone finds who spoke when before it uploads, what leaves the phone, how to change the number of people, and when your server does it instead."
 ---
 
+import Shot from '../../../components/Shot.astro';
+import ShotRow from '../../../components/ShotRow.astro';
+
 The phone finds who spoke when, then transcribes, and gives each line a speaker before anything uploads. A recording has speakers even when you're offline and even when Upload audio is off.
 
 ## What happens after you record
@@ -13,6 +16,8 @@ The phone runs three steps and shows one progress bar over all of them: **Findin
 - It then joins the speakers across the pieces, so one person is one speaker for the whole recording. A speaker with very little speech (under 2% of the recording or under 10 seconds) is folded into the voice closest to it.
 - Transcription cuts each line where the speaker changes, so every line has one speaker.
 - A hot phone, or a battery under 20% that isn't charging, pauses Finding speakers the same way it pauses transcription.
+
+<Shot phone name="speakers-on-phone-recording" alt="A recording page with the people the phone found as chips above the lines, and the line Found on this phone with a Change link." />
 
 The first time, the phone downloads the speaker models (about 34 MB) along with the transcription model, on Wi-Fi unless **Use mobile data** is on. A phone that already has its transcription model gets them once when the app starts. Until they are there, your server finds the speakers.
 
@@ -25,6 +30,8 @@ What the upload carries depends on **Upload audio**. With it on, the audio goes 
 ## Change the number of people
 
 Every run starts on Auto. You set the number afterwards, on the recording: next to `Found on this phone` tap **Change**, pick Auto, 1 to 7 or 8+, and confirm. The sheet says where it runs and what stays.
+
+<Shot phone name="speakers-on-phone-people" alt="The sheet for changing the number of people, with Auto selected and a note that it runs on this phone." />
 
 - While the audio is still on the phone, it runs on the phone, in seconds. It doesn't transcribe again, and the text stays as it is.
 - Names follow the voice they were given to. If two old names land on the same new speaker, the one with more overlap keeps it.
@@ -41,6 +48,8 @@ Your server finds the speakers when the setting is off, the speaker models aren'
 ## The setting
 
 Settings › Speakers & voice › **Find speakers on this phone** is on by default and belongs to this phone. The **Speaker models** row under it shows the download.
+
+<Shot phone name="speakers-on-phone-models" alt="The Speakers and voice settings with the Speaker models row part way through its download." />
 
 ## For admins
 
