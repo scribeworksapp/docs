@@ -3,11 +3,15 @@ title: "Clean-up and vocabulary"
 description: "Turn raw transcripts into readable text, and teach ScribeWorks how to spell your words."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 Clean-up turns a raw transcript into text you can read: punctuation, casing, paragraphs and, depending on the mode, fewer fillers. It also writes your own words the way you want them, so "cube control" comes out as "kubectl".
 
 The raw transcript is never changed. Every recording keeps both versions, and a switch above the transcript moves between **Clean**, **Changes** and **Raw**. Changes marks what clean-up altered. When a recording has speakers, Clean shows them too, on the web and on the phone. On the web each speaker's clean paragraphs sit under their name, and you can name a speaker from Clean. Moving and splitting lines is done in Raw. On the phone the switch changes the text of each line and keeps the names and times.
 
 Clean-up needs an AI model set up on the server. Without one, nothing is cleaned up and Settings › Clean-up says so. In that case, ask your admin to set one up; the "For admins" section below says where.
+
+<Shot name="cleanup-clean-view" alt="The Clean view of a recording: each speaker's paragraphs under their name, with the Clean, Changes and Raw switch above." />
 
 ## Modes
 
@@ -33,6 +37,8 @@ Under Settings › Clean-up (on the web, or Clean-up & summaries in the phone's 
 
 On a single recording, the mode menu above the transcript cleans that recording up again in another mode. The Clean-up card in the side panel shows when it was cleaned, with which model, how many changes were made and how many lines were kept raw, and has **Clean up again**.
 
+<Shot name="cleanup-changes" alt="The Changes view: removed words struck through, reworded words marked and a vocabulary fix tagged VOCAB, with the Clean-up card beside it." />
+
 A recording uploaded before clean-up existed isn't cleaned in bulk. It shows "Not cleaned up" with a button to do it.
 
 ## Vocabulary
@@ -50,6 +56,8 @@ Add words in any of these ways:
 - On the phone, Settings › Languages & transcription › Vocabulary, or long-press a transcript line and use the Write as sheet.
 
 There are two lists. **Mine** applies to your recordings. **Server** applies to everyone's recordings and only admins edit it. When both list the same word, yours wins.
+
+<Shot name="cleanup-vocabulary" alt="Settings, Vocabulary: a list of words with what to write, what clean-up often hears instead, and where each was used." />
 
 After you add a word with a heard-as form, ScribeWorks offers to clean up again the recordings whose raw text contains it.
 

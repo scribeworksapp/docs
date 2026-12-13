@@ -3,6 +3,8 @@ title: "Speaker identification"
 description: "How ScribeWorks finds who spoke when, how to name speakers, fix mistakes, and what the server needs to do it."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 ScribeWorks can work out who spoke when in a recording and show the transcript as turns, one speaker after another. It labels speakers "Speaker 1", "Speaker 2" and so on. You give them real names.
 
 ## What you need
@@ -20,6 +22,8 @@ On the web, click **Name…** next to a speaker in the Speakers card, or the spe
 3. Press **Name**.
 
 Rename a speaker the same way, from the ⋯ menu on its row. Naming only affects this recording. ScribeWorks doesn't recognise other people in later recordings, and the name suggestions are just names you typed before. Your own voice profile, if your server has them turned on, is the one exception, and only for you.
+
+<Shot name="speakers-card" alt="The Speakers card with four named speakers, their talk time, and the menu of one speaker open." />
 
 Names appear in the transcript, in the speakers list, and in `.txt`, `.md`, `.srt` and `.vtt` downloads.
 
@@ -39,6 +43,8 @@ The speaker finder sometimes gets it wrong. On the web you can:
 
 A speaker with under 20 seconds of speech is flagged ("Is one of them someone else?"), because a very short speaker is often a mistake.
 
+<Shot name="speakers-move" alt="Two transcript lines ticked in Raw, with the Move to menu listing each speaker and New speaker." />
+
 ## Identify again
 
 If it found one speaker and you know there were more, or the grouping is wrong, use **Identify again** on the Speakers card. You choose:
@@ -47,6 +53,8 @@ If it found one speaker and you know there were more, or the grouping is wrong, 
 - **Expected speakers**: leave it on Detect, or give a number from 2 to 10.
 
 Kept names and fixes follow the new result by overlap in time, not by voice, so they can end up on the wrong speaker if the new grouping is quite different.
+
+<Shot name="speakers-identify-again" alt="The Identify speakers again panel in the Speakers card: keep my names and fixes or start over, and a choice of expected speakers." />
 
 If identification fails, the card says "Couldn't identify speakers" with a **Retry** button.
 
