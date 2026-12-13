@@ -3,6 +3,8 @@ title: Database and audio storage
 description: Run ScribeWorks on SQLite and a local folder, or on Postgres with audio in S3, and see what deleting a recording keeps.
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 By default ScribeWorks needs no database server and no object store. The data is a SQLite database and a folder of audio on one local volume. That suits a single container. Move to Postgres and S3 when you want several instances, or when you want audio and data off the container's disk.
 
 | | Default | Larger installs |
@@ -84,6 +86,8 @@ With S3 set, `SCRIBEWORKS_BLOB_PATH` is not used for audio. The server still nee
 ## Check disk use
 
 Admins see **Settings › Storage** in the web app. It shows the total size of audio, the number of recordings and the free space on the disk that holds the audio. With S3 there is no fixed limit, and the disk line reads "No fixed limit". Audio is kept until its recording is deleted. ScribeWorks never expires it.
+
+<Shot name="storage-settings" alt="Settings, Storage: the total size of audio, the number of recordings and the free disk space." />
 
 ## What deleting a recording does
 

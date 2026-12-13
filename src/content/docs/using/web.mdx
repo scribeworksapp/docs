@@ -3,7 +3,11 @@ title: "The web app"
 description: "Find, read, play, copy and download your recordings in the browser, and where each setting lives."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 The web app is where you read what the phone uploaded. Open your server's address and sign in. An admin may have to approve a new account first; until then you see a waiting page that moves on by itself once you're approved.
+
+<Shot name="web-sign-in" alt="The sign-in page with a Continue with Google button." />
 
 ## Recordings
 
@@ -18,20 +22,27 @@ Above the table:
 
 Each row shows the title, source, when it was recorded, length, word count, summary state and which phone it came from. A title in italics is still the automatic one, like "Recorder · 5 Dec 07:15". A recording that was started from the phone's lock screen has a **Lock screen** tag next to its title. A recording with no summary has a **Summarise** link in its row.
 
+<Shot name="web-recordings" alt="The Recordings page: a search box, filters and a table of five recordings with source, date, length, words and summary." />
+
 An empty list means no phone has uploaded anything yet. Recordings arrive only from the [phone app](/using/phone/).
 
 ## A recording
 
 Click a title to open it.
 
+<Shot name="web-recording" alt="A recording page: the player and speaker timeline, the summary, the Speakers and Clean-up cards, and the start of the clean transcript." />
+
 - The pencil next to the title renames the recording.
 - The player plays, pauses and seeks when you drag. Its clock shows HH:MM:SS.
 - Every transcript line starts with its time as HH:MM:SS. Click a line to play from there. While audio plays, the current line is highlighted. If the recording has speakers, lines are grouped into turns under the speaker's name; see [Speaker identification](/using/speakers/).
 - **Find in transcript** searches the text you are looking at. **Enter** goes to the next match and **Shift+Enter** to the previous one, or use the arrows.
 - **Clean, Changes and Raw** switch between the readable version, what clean-up changed, and the original. See [Clean-up and vocabulary](/using/cleanup-vocabulary/).
+- When a recording has more than one language, a line that isn't in the main language carries a small tag such as TH. The languages under the title open a pop-up with a bar of when each language was on, the share of words in each, and the line "The summary is in" the main language. The main language is the one with the most words.
 - **Details** on the side shows source, when it was recorded, and, for your own recordings, when it was **Copied** (from a recorder to the phone), **Transcribed** and **Uploaded**, which phone it came from, the speech model, and whether the audio is on the server or kept on the phone.
 
 If the server has an AI model set up, an **AI** card on the side shows what ran on your recording: the model and provider for each task, the tokens used and the cost, and a total. A mark shows when a fallback model did the work. While a provider is down, a task reads "Waiting for" and the provider's name, and the server retries. When a summary is ready and the title is still the automatic one, ScribeWorks may suggest a title with **Use this title** and **Not now**. The AI card and the suggested title are for the recording's owner. See [Summaries](/using/summaries/) and [AI models and providers](/admin/ai-models/).
+
+<Shot name="web-languages" alt="The Languages pop-up of a recording in English and Thai: a bar of when each language was on, the share of words in each, and the language of the summary." />
 
 ### Copy, download and delete
 
@@ -58,8 +69,9 @@ Settings has a column of sections. Everyone sees the ones under "You":
 | Webhooks | Sending events to other tools. |
 | AI | Which models write summaries and clean-up. Everyone can read it; only admins can change it. See [AI models and providers](/admin/ai-models/). |
 | Usage | Your own AI use by month, with tokens and cost. Admins see the whole server and can **Export CSV**. |
+| Voice profile | Make, test or delete your voice profile. See [Your voice profile](/using/voice-profile/). |
 
-Admins also see a "This server" group: People, Sign-in, Storage and Server webhooks. See [People and sign-in](/admin/people/) and [Webhooks](/admin/webhooks/).
+Admins also see a "This server" group: People, Sign-in, Storage, Server webhooks and Voice profiles. See [People and sign-in](/admin/people/), [Webhooks](/admin/webhooks/) and [Voice profiles and the law](/admin/voice-profiles-law/).
 
 ## Live updates
 

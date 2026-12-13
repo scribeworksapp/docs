@@ -3,6 +3,8 @@ title: "Quick start: Docker"
 description: "Run ScribeWorks on one machine with Docker Compose, sign in as the first admin and pair a phone."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 import { image } from '@/config/site';
 
 ScribeWorks is one container image, <code>{image}</code>, with the web app and the API inside. By default, data is a SQLite database and a folder of audio on one volume. Larger installs can use Postgres and S3 instead, see [Database and audio storage](/admin/storage/). You need Docker with Compose, a public address for the server, and a Google OAuth client for sign-in. Nothing is cloned or built.
@@ -45,7 +47,8 @@ SCRIBEWORKS_GOOGLE_CLIENT_ID=...
 SCRIBEWORKS_GOOGLE_CLIENT_SECRET=...
 ```
 
-- `SCRIBEWORKS_PUBLIC_URL` is the address people and phones type, with no path. Set it to exactly that: if the web app is opened at any other address, the pages load but live updates are refused with a 403, so screens stop refreshing. The repository's own example compose file defaults this to `http://localhost:8080`, which is why the file above refuses to start without it.
+- `SCRIBEWORKS_PUBLIC_URL` is the address people and phones type, with no path. Set it to exactly that: if the web app is opened at any address that isn't this one, or listed in `SCRIBEWORKS_EXTRA_PUBLIC_URLS`, the pages load but live updates are refused with a 403, so screens stop refreshing. The repository's own example compose file defaults this to `http://localhost:8080`, which is why the file above refuses to start without it.
+- If the server is also reached at another address, such as a second host name, list it in `SCRIBEWORKS_EXTRA_PUBLIC_URLS`, separated by commas. Most installs have one address and can leave this out.
 - `SCRIBEWORKS_ADMIN_EMAIL` is your Google account's email. That person becomes the first admin on their first sign-in. Without it, nobody can approve the first person who signs in.
 
 ## 3. Start it
@@ -66,12 +69,14 @@ Phones need `https` to reach your server, and plain `http` is accepted only on y
 ## 5. First things to do
 
 1. Open your public URL and sign in with the admin email. You are now an approved admin.
-2. Decide who else may sign in. By default, new people wait in Settings › People until an admin approves them. You can switch the server to invite only, or approve a whole email domain at once. See [People and sign-in](/admin/people/).
-3. Pair a phone. Install the app, type your server's address and tap **Sign in**. See [the phone app](/using/phone/). The phone then appears under Settings › Phones.
+2. Decide who else may sign in. By default, new people wait in Settings › People until an admin approves them. In Settings › People, under **Who can join**, you can switch to "Only people you invite", or list **Allowed domains** to approve a whole email domain at once. See [People and sign-in](/admin/people/).
+3. Pair a phone. Install the app, type your server's address and tap **Sign in**. See [the phone app](/using/phone/). Setup opens after the first sign-in: it asks for the recording languages, a speech model and permissions, and as an admin you can also choose who can join and connect an AI provider there. [First-run setup](/using/setup/) walks through it. The phone then appears under Settings › Phones.
+
+<Shot name="web-recording" alt="A finished recording in the web app." />
 
 ## Optional: summaries
 
-Summaries and clean-up need an AI model, such as OpenRouter, OpenAI, Ollama or llama.cpp. Without one, nothing is summarised. Sign in as an admin and add a provider in Settings › AI, then choose its model for each task. See [AI models and providers](/admin/ai-models/). You can also point the server at one OpenAI-compatible endpoint with `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_MODEL` and, if the endpoint needs it, `SCRIBEWORKS_LLM_API_KEY` in the environment. For a local model, see [Summaries settings and a local model](/admin/summaries/).
+Summaries and clean-up need an AI model, such as OpenRouter, OpenAI, Ollama or llama.cpp. Without one, nothing is summarised. Sign in as an admin and add a provider in Settings › AI, then choose its model for each task. On a server with no provider yet, you can also connect OpenRouter or your own model server from the phone's setup. See [AI models and providers](/admin/ai-models/). You can also point the server at one OpenAI-compatible endpoint with `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_MODEL` and, if the endpoint needs it, `SCRIBEWORKS_LLM_API_KEY` in the environment. For a local model, see [Summaries settings and a local model](/admin/summaries/).
 
 ## Next
 

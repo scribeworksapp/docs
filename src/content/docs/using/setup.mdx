@@ -1,0 +1,71 @@
+---
+title: "First-run setup"
+description: "The steps the phone app walks you through after your first sign-in, what each one sets, and how to finish or repeat them later."
+---
+
+import Shot from '../../../components/Shot.astro';
+import ShotRow from '../../../components/ShotRow.astro';
+
+The first time you sign in on a phone, the app opens a short setup. It picks a good answer for every choice, so you can tap through it. Every choice can be changed later in Settings. See [the phone app](/using/phone/) for signing in.
+
+Setup runs once per phone. A new phone gets it again, even for an account that has used ScribeWorks before. A phone that was already signed in before setup existed gets no wizard. It sees the Finish setting up card only when a core step, such as the languages or the speech model, is not set.
+
+A new account that an admin hasn't approved yet gets setup after the approval.
+
+## The steps, in order
+
+The top of the screen shows dots and a count such as "1 of 6". Each step has a button to go on and a **Skip** button. The **×** at the top left closes setup.
+
+1. Welcome. Says what ScribeWorks does and which server you are using. Tap **Set up** to start, or **Not now** to leave setup. **Not now** ends setup here, and the Finish setting up card lists the core steps for later.
+2. Languages. The heading is "Which languages do you speak in recordings?". If the list is empty, the app adds your phone's language and turns it on. You can add more, switch each one on or off, and drag them into order. See [Languages you record in](/using/phone/#languages-you-record-in).
+3. Speech model. "Which speech model should this phone use?" The first time this step opens, the app picks the model that fits your languages best. You can choose another from the list. Under it, **Download now** is on by default. **Next** then starts the download, on Wi-Fi only unless Use mobile data is on. The download goes on in the background. If you turn **Download now** off, or there is no suitable network, the Finish setting up card offers the download later. See [Speech models](/using/phone/#speech-models).
+4. Permissions. "Let ScribeWorks record and finish the work". Each permission is explained first, and the phone's own prompt comes after. The rows are Microphone, Notifications and Run in the background. **Next** works whatever you allow.
+5. Upload and privacy. "What leaves this phone" explains what is sent to your server. Below it are **Upload audio**, **Use mobile data** and **Keep audio on phone**. See [Upload](/using/phone/#upload).
+6. You're set up. A summary of what you chose. **Record a test** starts a 30-second recording so you can watch it go from audio to a transcript. It is saved like any recording and you can delete it. **Later** finishes setup.
+
+The pictures on this page were taken on an admin's phone, so they count eight steps.
+
+<ShotRow>
+  <Shot phone name="setup-welcome" alt="The Welcome step, with Set up and Not now buttons." />
+  <Shot phone name="setup-languages" alt="The Languages step, with English and Thai switched on." />
+  <Shot phone name="setup-speech-model" alt="The Speech model step, listing four models with one marked Best fit and the Download now switch below." />
+</ShotRow>
+
+### Extra steps for admins
+
+An admin can get two more steps between Upload and privacy and the last step, so eight steps in all. They come up only while the server has no AI provider. Each one is left out when the server's environment already sets that part. The settings are marked "Set by the server's environment".
+
+- AI provider. "Where should clean-up and summaries run?" Choose **OpenRouter**, **A model server you run**, or **Set up later on the web**. For OpenRouter you paste a key and tap **Check key**. For your own model server you type its address and tap **Check address**. With OpenRouter there is also the switch **Only hosts that don't keep the text**. The server then picks the models for clean-up and summaries itself. If the key is refused or the server can't be reached, nothing is saved. See [AI models and providers](/admin/ai-models/).
+- Who can join. "Who can join" followed by your server's address. Choose **People you approve** or **Only people you invite**, and add the domains whose people may join straight away. This step shows only when people sign in with Google. See [People and sign-in](/admin/people/).
+
+<ShotRow>
+  <Shot phone name="setup-ai-provider" alt="The AI provider step, offering OpenRouter, a model server you run, or setting up later on the web, with a field for the key." />
+  <Shot phone name="setup-who-can-join" alt="The Who can join step, with the two sign-up choices and the allowed domains." />
+</ShotRow>
+
+Both are changed later under Settings, in Clean-up & summaries and in Account & server. Once a server has an AI provider, further changes are made on the web.
+
+## Closing setup early
+
+Tap **×**, or use the phone's back gesture, in the middle of setup. The app asks "Stop setting up?" and says what you picked so far is saved. Tap **Keep going** to return, or **Stop for now** to leave. The steps you didn't reach wait on the Finish setting up card.
+
+<Shot phone name="setup-stop" alt="The question that asks whether to stop setting up, over the Languages step, with Keep going and Stop for now." />
+
+## The Finish setting up card
+
+The card sits at the top of the Recordings list. It says "Optional · about 2 minutes each" and lists what is left:
+
+- Any core step you skipped, or didn't reach. These are marked **Recommended**.
+- If a model download failed, a **Speech model** row with **Retry**. If the model was never downloaded, the row says so and offers **Download**.
+- **Clean-up**, **Speakers and your voice**, **Vocabulary** and **Quick start**, which the wizard never asks about.
+
+Tap a row to open that step on its own. When you finish it, the app takes you back, and the row leaves the card. Tap **Dismiss** to hide the card.
+
+<Shot phone name="setup-card" alt="The Recordings list with the Finish setting up card at the top, listing four optional steps." />
+
+## Run setup again
+
+Open Settings › About & help.
+
+- **Run setup again** walks through the steps again with your current choices shown. Leaving it or skipping a step changes nothing. The steps are the same as the first time.
+- **Finish setting up** brings the card back after you dismissed it, and says how many steps are left. It shows only while the card is dismissed and something is left.
