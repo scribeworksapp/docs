@@ -3,9 +3,13 @@ title: "Summaries"
 description: "Each recording gets an overview, key points, decisions and action items. How they are made, the templates, regenerating, and what is sent to the model."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 A summary sits above the transcript on a recording's page. It has a short overview, then sections such as key points, decisions and action items. Each point carries a time, and selecting it plays the recording from that moment. The summary is written in the recording's main language, the one with the most words, so a Thai recording gets a Thai summary. When a recording mixes languages, the languages under its title say which one the summary is in.
 
 Summaries need an AI model that your admin has set up. If they haven't, the card says "Summaries aren't set up on this server" and, for an admin, offers **Set up summaries**. If you run the server, see [AI models and providers](/admin/ai-models/) and [Summaries settings and a local model](/admin/summaries/).
+
+<Shot name="summaries-card" alt="A summary card with its overview, key points, decisions and action items with owners and times, and the Summary details on the side." />
 
 ## When a summary appears
 
@@ -34,6 +38,8 @@ A template decides what the summary looks like: its sections and the instruction
 | General | Anything else. It is the fallback and is never picked by Detect |
 
 Admins can change the built-in templates and add server templates for everyone. You can add your own, which only you see. Manage them under Settings › Summary templates. A template has a name, a note saying when to use it, its sections, and free instructions. ScribeWorks adds the output format, the times and the language itself. **Try on this recording** runs a template on one of your recordings before you save it.
+
+<Shot name="summaries-template" alt="Settings, Summary templates: the six built-in templates with when to use each and its sections." />
 
 ### Which template a recording gets
 

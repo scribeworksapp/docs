@@ -14,6 +14,8 @@ hero:
       variant: minimal
 ---
 
+import Shot from '../../components/Shot.astro';
+
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 <CardGrid>
@@ -24,3 +26,5 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="AI agents" description="Let an assistant read your recordings through MCP." href="/agents/mcp/" />
   <LinkCard title="Configuration" description="Every setting the server reads." href="/start/configuration/" />
 </CardGrid>
+
+<Shot name="web-recording" alt="A finished recording in the web app, with its summary above the transcript." />

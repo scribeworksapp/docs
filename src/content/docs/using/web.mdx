@@ -3,7 +3,11 @@ title: "The web app"
 description: "Find, read, play, copy and download your recordings in the browser, and where each setting lives."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 The web app is where you read what the phone uploaded. Open your server's address and sign in. An admin may have to approve a new account first; until then you see a waiting page that moves on by itself once you're approved.
+
+<Shot name="web-sign-in" alt="The sign-in page with a Continue with Google button." />
 
 ## Recordings
 
@@ -18,11 +22,15 @@ Above the table:
 
 Each row shows the title, source, when it was recorded, length, word count, summary state and which phone it came from. A title in italics is still the automatic one, like "Recorder · 5 Dec 07:15". A recording that was started from the phone's lock screen has a **Lock screen** tag next to its title. A recording with no summary has a **Summarise** link in its row.
 
+<Shot name="web-recordings" alt="The Recordings page: a search box, filters and a table of five recordings with source, date, length, words and summary." />
+
 An empty list means no phone has uploaded anything yet. Recordings arrive only from the [phone app](/using/phone/).
 
 ## A recording
 
 Click a title to open it.
+
+<Shot name="web-recording" alt="A recording page: the player and speaker timeline, the summary, the Speakers and Clean-up cards, and the start of the clean transcript." />
 
 - The pencil next to the title renames the recording.
 - The player plays, pauses and seeks when you drag. Its clock shows HH:MM:SS.

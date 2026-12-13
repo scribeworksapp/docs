@@ -3,6 +3,8 @@ title: "Quick start: Docker"
 description: "Run ScribeWorks on one machine with Docker Compose, sign in as the first admin and pair a phone."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 import { image } from '@/config/site';
 
 ScribeWorks is one container image, <code>{image}</code>, with the web app and the API inside. By default, data is a SQLite database and a folder of audio on one volume. Larger installs can use Postgres and S3 instead, see [Database and audio storage](/admin/storage/). You need Docker with Compose, a public address for the server, and a Google OAuth client for sign-in. Nothing is cloned or built.
@@ -69,6 +71,8 @@ Phones need `https` to reach your server, and plain `http` is accepted only on y
 1. Open your public URL and sign in with the admin email. You are now an approved admin.
 2. Decide who else may sign in. By default, new people wait in Settings › People until an admin approves them. In Settings › People, under **Who can join**, you can switch to "Only people you invite", or list **Allowed domains** to approve a whole email domain at once. See [People and sign-in](/admin/people/).
 3. Pair a phone. Install the app, type your server's address and tap **Sign in**. See [the phone app](/using/phone/). Setup opens after the first sign-in: it asks for the recording languages, a speech model and permissions, and as an admin you can also choose who can join and connect an AI provider there. [First-run setup](/using/setup/) walks through it. The phone then appears under Settings › Phones.
+
+<Shot name="web-recording" alt="A finished recording in the web app." />
 
 ## Optional: summaries
 
