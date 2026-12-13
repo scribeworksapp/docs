@@ -60,12 +60,13 @@ A recording started this way gets a small **Lock screen** tag on the phone and o
 
 | You see | What it means |
 |---|---|
-| "Unlock to record" | The setting is off, or Android notifications are off. The phone asks you to unlock (Face ID on iPhone), then starts. With the setting off, the tile adds "Turn on 'Start from the lock screen' in ScribeWorks to skip this." |
-| "Unlock once to record", and "Needed after the phone restarts." | The phone hasn't been unlocked since it restarted. Nothing records until you unlock it once. |
-| "Couldn't start recording. The microphone is in use by a call." | A call or another app has the microphone. ScribeWorks doesn't retry. |
-| "Microphone not allowed. Open ScribeWorks to allow it." | Microphone permission was taken away. |
+| "Unlock to record" | The setting is off, or Android notifications are off. The phone asks you to unlock (Face ID on iPhone), then starts. On iPhone, a start that fails before the unlock also shows this. |
+| "Unlock once to record" | The phone hasn't been unlocked since it restarted. Nothing records until you unlock it once. |
+| "Couldn't start recording. Another app or a call is using the microphone." | Android posts this as a notification. On iPhone it comes after the unlock, if the start still fails. ScribeWorks doesn't retry. |
+| "ScribeWorks can't use the microphone. Open the app to allow it." | Microphone permission was taken away. On Android the notification opens ScribeWorks when you tap it. |
+| "Turn on Live Activities for ScribeWorks to record from the lock screen." | iPhone only. Live Activities are off. On Android the same problem shows as "Unlock to record". |
 | "Already recording" | Siri says this if a recording is already running. A tap on the tile or control stops it instead. |
-| "Not enough space to record" | A start from the lock screen is refused under 200 MB free. The Record button in the app has no such check. |
+| "Not enough space to record." | A start from the lock screen is refused under 200 MB free. The Record button in the app has no such check. |
 
 ## Buttons and shortcuts
 
@@ -75,14 +76,14 @@ A hardware button can start the same recording as the tile.
 
 Phones from most makers can only map a button to an app, so ScribeWorks adds a second app-list entry called Record.
 
-1. Open Settings › Recording › Start from the lock screen › Side key and Quick Tap.
+1. Open Settings › Recording › Buttons and shortcuts. You can also get there from Start from the lock screen › Side key and Quick Tap.
 2. Turn on **Show Record in the app list**. It's off by default. Record appears in your app list with the ScribeWorks icon and a red dot.
 3. Map your phone's shortcut to Record using the steps below. The app shows your maker's steps first and folds the rest under "Other phones".
 4. Lock the phone and try it.
 
 If the microphone or notifications aren't allowed yet, the page shows "Finish the checks on Lock screen start first" above the steps. The **Open Settings** button opens your phone's Settings app. It doesn't jump straight to a maker's own page.
 
-Samsung, side key double press: open Settings › Advanced features › Side button, turn on **Double press**, pick **Open app**, then pick **Record**.
+Samsung, side key double press: open Settings › Advanced features › Side button, turn on **Double press**, pick **Open app**, then pick **Record**. On a locked Galaxy, Samsung asks you to unlock first, then the recording starts. To record without unlocking, use the Record tile. Samsung's app picker lists one entry per app, so while **Show Record in the app list** is on, Record takes the place of ScribeWorks there. If the side key already opens ScribeWorks, Record is greyed out. Pick any other app, go back in and pick Record.
 
 Pixel, Quick Tap (double tap the back): open Settings › System › Gestures › Quick Tap to start actions, turn it on, pick **Open app**, then pick **Record**.
 
@@ -92,7 +93,7 @@ Nothing, Essential Key: open Settings › Essential Key, pick **Open an app**, t
 
 Any other Android phone: if it has a button or gesture that opens an app, pick **Record**.
 
-Opening Record does what the tile does. On a locked phone it starts a recording and stays locked, with one vibration. Opening it again while recording stops and saves, with two vibrations. On an unlocked phone it starts silently and the app doesn't open. If the lock-screen setting is off, Record asks you to unlock and then starts.
+Opening Record does what the tile does. On a locked phone it starts a recording and stays locked, with one vibration. The exception is a Galaxy's side key, which asks you to unlock first. Opening it again while recording stops and saves, with two vibrations. On an unlocked phone it starts silently and the app doesn't open. If the lock-screen setting is off, Record asks you to unlock and then starts.
 
 Because Record can be opened by a maker's shortcut, another app on screen could open it too. It only exists while **Show Record in the app list** is on, it only records without an unlock while the lock-screen setting is on, and the microphone indicator, the notification and the vibration always happen.
 
@@ -108,17 +109,18 @@ Back Tap: open Settings › Accessibility › Touch › Back Tap, pick **Double 
 
 ### Not supported
 
-Volume keys, Bluetooth shutter remotes and headset buttons can't start a recording. Neither can the S Pen, Camera Control or the XCover key.
+Volume keys, Bluetooth shutter remotes and headset buttons can't start a recording. Neither can the S Pen, Camera Control or the XCover key. Samsung's two shortcuts in the bottom corners of the lock screen ask for your PIN before they open Record, so they don't work for a start without unlocking. The Quick Settings tile doesn't ask.
 
 ## After you stop, while locked
 
 After Stop, ScribeWorks can carry on while the phone stays locked. It transcribes on the phone, then uploads the result to your server. A single card follows the recording from Record to Synced.
 
-Open Settings › While the phone is locked:
+Open Settings › Processing & upload:
 
-- **Transcribe and upload** is on by default. Off means nothing runs after Stop until you open the app, and no card stays behind.
-- **Only while charging** is off by default ("Otherwise it runs on battery too"). With it on, locked sync runs only while the phone is charging.
-- **Lock-screen card** shows On or Off, depending on whether the system lets ScribeWorks show it. On iPhone the row is called Live Activities.
+- **While the phone is locked** is on by default. Off means nothing runs after Stop until you open the app, and no card stays behind.
+- **Only while charging** is off by default. Its line reads "Saves battery; waits for a charger". With it on, locked sync runs only while the phone is charging.
+
+The **Lock-screen card** row is in Settings › Recording. It shows On or Off, depending on whether the system lets ScribeWorks show it. It says Notifications on Android and Live Activities on iPhone, and tapping it opens that system setting.
 
 No card, notification or widget shows a title, a name or transcript text. Only the stage, counts, a percentage and times appear.
 
@@ -154,4 +156,4 @@ Two lock-screen widgets show sync status, with counts and a time and never a tit
 - Transcription runs on the phone's processor, so a long recording takes a while, and locked it may run slower.
 - Nothing runs before the first unlock after a restart, on either platform. The phone's data isn't readable until then.
 - If an Android upload was cut off, it starts again from the beginning.
-- With **Transcribe and upload** off, or with **Only while charging** on and the phone unplugged, an iOS 26 Stop can briefly show "Saving…" before the card closes. The recording syncs when you open the app.
+- With **While the phone is locked** off, or with **Only while charging** on and the phone unplugged, an iOS 26 Stop can briefly show "Saving…" before the card closes. The recording syncs when you open the app.

@@ -3,7 +3,7 @@ title: "Summaries"
 description: "Each recording gets an overview, key points, decisions and action items. How they are made, the templates, regenerating, and what is sent to the model."
 ---
 
-A summary sits above the transcript on a recording's page. It has a short overview, then sections such as key points, decisions and action items. Each point carries a time, and selecting it plays the recording from that moment. The summary is written in the same language as the transcript, so a Thai recording gets a Thai summary.
+A summary sits above the transcript on a recording's page. It has a short overview, then sections such as key points, decisions and action items. Each point carries a time, and selecting it plays the recording from that moment. The summary is written in the recording's main language, the one with the most words, so a Thai recording gets a Thai summary. When a recording mixes languages, the languages under its title say which one the summary is in.
 
 Summaries need an AI model that your admin has set up. If they haven't, the card says "Summaries aren't set up on this server" and, for an admin, offers **Set up summaries**. If you run the server, see [AI models and providers](/admin/ai-models/) and [Summaries settings and a local model](/admin/summaries/).
 
@@ -85,7 +85,7 @@ A recording's AI card says which model made each result, and marks one that a fa
 
 For each summary, ScribeWorks sends the model:
 
-- the recording's title and its language;
+- the recording's title and its main language;
 - the transcript text with its segment times;
 - the speaker names, when speaker identification found more than one person, so action items can say who took them on;
 - the template's instructions.

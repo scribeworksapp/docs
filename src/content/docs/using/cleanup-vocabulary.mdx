@@ -5,7 +5,7 @@ description: "Turn raw transcripts into readable text, and teach ScribeWorks how
 
 Clean-up turns a raw transcript into text you can read: punctuation, casing, paragraphs and, depending on the mode, fewer fillers. It also writes your own words the way you want them, so "cube control" comes out as "kubectl".
 
-The raw transcript is never changed. Every recording keeps both versions, and a switch above the transcript moves between **Clean**, **Changes** and **Raw**. Changes marks what clean-up altered.
+The raw transcript is never changed. Every recording keeps both versions, and a switch above the transcript moves between **Clean**, **Changes** and **Raw**. Changes marks what clean-up altered. When a recording has speakers, Clean shows them too, on the web and on the phone. On the web each speaker's clean paragraphs sit under their name, and you can name a speaker from Clean. Moving and splitting lines is done in Raw. On the phone the switch changes the text of each line and keeps the names and times.
 
 Clean-up needs an AI model set up on the server. Without one, nothing is cleaned up and Settings › Clean-up says so. In that case, ask your admin to set one up; the "For admins" section below says where.
 
@@ -17,9 +17,15 @@ Clean-up needs an AI model set up on the server. Without one, nothing is cleaned
 | Light | Also removes fillers, repeats and false starts, and adds paragraphs. This is the default. |
 | Polished | Also smooths broken sentences and grammar. It never adds facts. |
 
-After the model answers, the server checks each line against its raw text. A line that lost too much of what was said stays raw.
+After the model answers, the server checks each line against its raw text. A line stays raw when:
 
-Under Settings › Clean-up (on the web, or the Clean-up group in the phone's Settings) you choose:
+- it lost too much of what was said;
+- a vocabulary term was dropped, respelled or invented;
+- in Light and Verbatim, a figure changed, was dropped or was invented, or the line gained new words. Polished may reword a line, so it has no limit on added words and may write "15" for "fifteen".
+
+The check works in Thai, Japanese and Chinese too. It also ignores filler sounds, such as "um", in English and 14 other languages, so dropping them doesn't count as losing words.
+
+Under Settings › Clean-up (on the web, or Clean-up & summaries in the phone's Settings) you choose:
 
 - **Clean up new recordings**: on by default. Clean-up runs right after each upload. Off means you press **Clean up** on a recording yourself.
 - **Show first on a recording**: Clean or Raw. The other is always one click away.
@@ -41,11 +47,13 @@ Add words in any of these ways:
 
 - On the web, Settings › Vocabulary, then **Add word**.
 - Select a word or phrase in a transcript and pick **Add to vocabulary** (adds it as it is spelled there), or **Always write as…** to say what it should be written as. You can choose whether the word goes in your list or, if you are an admin, the server's.
-- On the phone, Settings › Vocabulary, or long-press a transcript line and use the Write as sheet.
+- On the phone, Settings › Languages & transcription › Vocabulary, or long-press a transcript line and use the Write as sheet.
 
 There are two lists. **Mine** applies to your recordings. **Server** applies to everyone's recordings and only admins edit it. When both list the same word, yours wins.
 
 After you add a word with a heard-as form, ScribeWorks offers to clean up again the recordings whose raw text contains it.
+
+A heard-as form is matched as a whole word. In Thai, Japanese and Chinese, which are written without spaces, it can also match inside a longer word, so a very short form there may change words you didn't mean. Use a longer form when you can.
 
 ### CSV import and export
 
@@ -61,7 +69,7 @@ An import shows what each row would do before anything changes: new, adds forms 
 
 ## On the phone
 
-The phone downloads your merged list (yours and the server's) so it can show and edit it. The server's clean-up applies the words either way. The phone's own transcription doesn't use them yet: the current speech model needs an extra vocabulary file that isn't downloaded today. Recordings transcribed earlier are not transcribed again.
+The phone downloads your merged list (yours and the server's) so it can show and edit it. The server's clean-up applies the words either way. Whether your words also help the phone's own transcription depends on the speech model. GigaSpeech 2 Thai takes them as hints while it transcribes. Whisper small, SenseVoice Small and Parakeet don't use them. Nobody has measured yet whether the hints help on real Thai recordings. Recordings transcribed earlier are not transcribed again, unless you use Transcribe again on the phone.
 
 ## What leaves the server
 
