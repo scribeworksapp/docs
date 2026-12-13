@@ -90,8 +90,9 @@ With no base URL set and no provider added in Settings › AI, nothing is summar
 |---|---|---|
 | `SCRIBEWORKS_MODELS_PATH` | `/app/models` | The folder with `segmentation.onnx` and `embedding.onnx`, the models the speaker finder uses. The image already contains them, so change this only to use your own copy. |
 | `SCRIBEWORKS_SPEAKERS_MAX_MINUTES` | `240` | The longest recording, in minutes, that the speaker finder decodes. A value that isn't a whole number above 0 is ignored. |
+| `SCRIBEWORKS_VOICE_KEYS_DIR` | unset | The folder for the voice-print key ring, used by [voice profiles](/admin/voice-profiles-law/). Unset on SQLite, the keys go in `<db-path>-keys/voice-prints`. On Postgres voice profiles can't be turned on until it is set. Mount the same folder on every instance. |
 
-Both are read from the process environment, so set them as container environment variables.
+These are read from the process environment, so set them as container environment variables.
 
 A recording longer than `SCRIBEWORKS_SPEAKERS_MAX_MINUTES` gets no speakers. The finder reads one recording at a time, and memory grows with the length of the recording. Measured in the official image on a recording of two voices, the peak was about 360 MiB for 10 minutes, 530 MiB for 30 and 810 MiB for 60, roughly 9 MiB more for each extra minute. Give the container 1 GB for recordings up to an hour and 2 GB up to two hours. At the 240-minute default, expect about 2.5 GB (extrapolated, not measured). The peak includes file cache, which the kernel frees under pressure.
 

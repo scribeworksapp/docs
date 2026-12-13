@@ -9,6 +9,7 @@ By default ScribeWorks needs no database server and no object store. The data is
 |---|---|---|
 | Application data | SQLite file at `SCRIBEWORKS_DB_PATH` | Postgres 17 or later, set with `SCRIBEWORKS_DB_CONNECTION` |
 | Sign-in keys | A `-keys` folder beside the SQLite file | The `DataProtectionKeys` table in the database |
+| Voice-print keys | `<db-path>-keys/voice-prints`, if voice profiles are on | A folder set with `SCRIBEWORKS_VOICE_KEYS_DIR`, on a volume every instance mounts |
 | Audio | Files in `SCRIBEWORKS_BLOB_PATH` | An S3-compatible bucket, set with `SCRIBEWORKS_BLOB_S3_CONNECTION` |
 
 You can switch the two independently. Postgres with a local audio folder works, and so does SQLite with S3.
