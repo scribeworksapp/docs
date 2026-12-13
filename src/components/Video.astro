@@ -1,0 +1,86 @@
+---
+// The ScribeWorks video. It is a link with a picture until someone presses play, so a page loads nothing from YouTube.
+import { Image } from 'astro:assets';
+import poster from '../assets/pitch-video.webp';
+
+const id = '4i-0FOjLd60';
+---
+
+<div class="video not-content">
+  <a data-video={id} href={`https://youtu.be/${id}`}>
+    <Image
+      src={poster}
+      alt="Play the ScribeWorks video, 1 minute 7 seconds, on YouTube"
+      widths={[720, 1280]}
+      sizes="(min-width: 50rem) 45rem, 100vw"
+    />
+    <span class="button" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+  </a>
+</div>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-video]')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`;
+      player.title = 'ScribeWorks video';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allowFullscreen = true;
+      link.replaceWith(player);
+      player.focus();
+    });
+  }
+</script>
+
+<style>
+  .video {
+    aspect-ratio: 16 / 9;
+    margin-block: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: #151210;
+  }
+  .video a {
+    display: block;
+    position: relative;
+    height: 100%;
+  }
+  .video a:focus-visible {
+    outline: 3px solid var(--sl-color-accent);
+    outline-offset: -3px;
+  }
+  .video img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* The script makes the player, so Astro's scoped class is not on it. */
+  .video :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .button {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 4.5rem;
+    height: 4.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #c8401e;
+    box-shadow: 0 8px 30px rgb(0 0 0 / 45%);
+  }
+  .button svg {
+    width: 2.25rem;
+    height: 2.25rem;
+    fill: #fff;
+  }
+</style>
