@@ -11,6 +11,7 @@ The ScribeWorks documentation site (Starlight), published at docs.scribeworks.ap
 | `src/config/site.ts` | Shared values (the image name) |
 | `src/assets/pictures/` | Pictures of the app, a light and a dark WebP each |
 | `src/components/Shot.astro`, `ShotRow.astro` | Put a picture, or a row of phone pictures, on a page |
+| `src/components/Video.astro` | The ScribeWorks video on YouTube; the player loads only after a click |
 
 ## Build
 
