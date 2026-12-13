@@ -3,6 +3,8 @@ title: "Share a recording"
 description: "Let other people on your ScribeWorks server read and play a recording, and how to stop."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 Recordings are private to the person who made them. You can share one with other people on the same server so they can read the transcript and play the audio.
 
 Only the owner shares a recording, and only with people who have an approved account on the server. There are no public links: nobody outside the server can open a shared recording.
@@ -19,18 +21,24 @@ Only the owner shares a recording, and only with people who have an approved acc
 
 The dialog lists you as Owner and each person you added, with the day you added them and whether they have opened it. The third option, "Anyone with the link, signed in or not", is shown as off on this server.
 
+<Shot name="sharing-dialog" alt="The Share dialog for Weekly planning, listing the owner and two people who can view it, with the link set to anyone on this server." />
+
 In the Recordings list, a recording you own is labelled **Private**, **Shared · 2** (the number of people you added) or **Link** when anyone on the server can open it.
 
 ## What the other person sees
 
 A person you share with gets a **Shared with me** view in the Recordings list, with your name as the owner. On the phone, it's the **Shared** chip. Shared recordings play from the server and aren't copied to the phone.
 
+<Shot name="sharing-with-me" alt="The Recordings list on Shared with me, with an Owner column and a Shared column." />
+
 When they open it, a banner says who shared it with them and that they can view it. They can:
 
 - read the transcript and play the audio;
 - download the transcript.
 
-They can't download the audio, rename, share, delete or run a summary of your recording; only you can do those. Viewers also don't see its summary.
+They can't download the audio, rename, share, delete or run a summary of your recording; only you can do those. If the recording has a summary, they can read and copy it, but not change it.
+
+<Shot name="sharing-viewer" alt="A shared recording opened by a viewer: a banner says who shared it, and only Download transcript is offered." />
 
 A viewer can choose **Remove from my list** to tidy it away. That only hides it for them, and it comes back if they open the link again.
 
