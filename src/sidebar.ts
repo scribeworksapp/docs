@@ -46,4 +46,10 @@ export const sidebar = [
     label: 'AI agents',
     items: [{ label: 'Connect an agent over MCP', link: '/agents/mcp/' }],
   },
+  {
+    label: 'Planned',
+    items: [
+      { label: 'Correct a transcript on the web', link: '/planned/correct-transcripts/', badge: 'Planned' },
+    ],
+  },
 ] satisfies StarlightUserConfig['sidebar'];
