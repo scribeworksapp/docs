@@ -8,12 +8,14 @@ import ShotRow from '../../../components/ShotRow.astro';
 
 A voice profile lets ScribeWorks name you in your own recordings. You make it once, by reading three short passages. It is optional, and your admin has to turn voice profiles on first. If Voice profile says they are off on this server, your admin hasn't turned them on yet.
 
+If your admin has also turned on shared matching, you can choose to be named in your colleagues' recordings as well. See [Be named in colleagues' recordings](#be-named-in-colleagues-recordings). Until you sign for that, a profile names you only in your own.
+
 The legal side, and what a server's operator has to do, is in [Voice profiles and the law](/admin/voice-profiles-law/).
 
 ## Make your profile
 
 1. On the web, open Settings › Voice profile. On the phone, open Settings › Speakers & voice › Voice profile. Choose **Create my voice profile**.
-2. Read what you are agreeing to. It explains what a voice print is, says it is used only to name you in your own recordings, and says where it is kept (your server and your phones) and for how long (until you delete it, or 12 months after you last sign in). It also says the print is never sold or shared, and how to delete it.
+2. Read what you are agreeing to. It explains what a voice print is, says it is used only to name you in your own recordings (unless you pick Everyone's recordings, see below), and says where it is kept (your server and your phones) and for how long (until you delete it, or 12 months after you last sign in). It also says the print is never sold or shared, and how to delete it.
 3. Tick the box, type your full name, and choose **Sign and create my profile**. The button stays off until both are done.
 4. Read three short passages aloud, about 10 seconds each and 30 seconds in all. At least 20 seconds has to count.
 
@@ -29,6 +31,30 @@ Each passage is checked for enough speech, a good level, no clipping, little noi
 
 Choose **Test it** to check your profile. The result comes as a word: Strong, OK or Weak. If it says Weak, try again closer to the microphone, or make the profile again.
 
+## Be named in colleagues' recordings
+
+This part only shows when your admin has turned shared matching on, or when you signed for it earlier. It has two choices, under **Where you're named**:
+
+- **My recordings only.** Nobody else's recordings are compared with your voice. This is what a profile did before shared matching, and it is what you have until you sign for the other choice.
+- **Everyone's recordings on this server.** You are named when you speak in a colleague's recording, on any recording on this server, including ones made by people who join later.
+
+To sign for the second choice, pick it on the Voice profile page, on the web or on the phone. You don't read the passages again, and the same voice print is used. The text explains that:
+
+- everyone who can open one of those recordings sees your name in it, and can tell that you have a voice profile,
+- your name also appears in the summaries, exports and anything else made from the transcript,
+- the print stays on your server and your own phones, never on a colleague's phone, and
+- you can go back at any time.
+
+Tick the box that says you agree to being named, and the one that says you live and work outside the places your admin listed (by default the EU or EEA, the UK, Switzerland, Illinois, Texas, Washington and Colorado, or a list the admin edited). ScribeWorks doesn't check where you live. If you can't tick that second box, choose My recordings only. Type your full name and choose **Sign**. If you move to one of the listed places later, go back to My recordings only yourself.
+
+If you have no profile yet, pick Everyone's recordings before you create it. You then sign for both in one go.
+
+If the admin adds a place to the list later, nothing changes for you: you stay named. The new list applies to people who sign from then on.
+
+## Where you're named
+
+After you sign, the page shows how many recordings you are named in, how many people made them, and since when. It lists the ones you can open (the latest ten) so you can go and look. A recording you can't open is only counted: the page doesn't give its title or say who made it.
+
 ## Matched and "Is this you?"
 
 On a recording's page, a speaker that matches your profile is named with your name and gets a **Matched** chip. Hover it to see "Recognised from your voice profile".
@@ -41,8 +67,22 @@ Some rules:
 
 - A match names only a speaker that has no name. It never renames one you named yourself.
 - If you rename a Matched speaker by hand, the match goes away.
-- It works only in your own recordings. For anyone you share a recording with, nothing says who is matched.
 - Names ScribeWorks gives from a match don't send a webhook. Only a rename by hand does.
+- With My recordings only, the match works only in your own recordings, and nothing tells the people you share a recording with that you were matched.
+- With Everyone's recordings, anyone who can open a recording sees your name and its Matched chip on your speaker. Hover it to see "Recognised from Lena's voice profile".
+- Someone who picked My recordings only is never marked for others. Only that person sees the chip on their own name.
+
+### When a colleague is named in your recording
+
+On your recording, a colleague who signed can be named too, with the Matched chip. The server only does this when the voice is a clear match. A weaker match shows nothing, so you never see "Is this Lena?" for a colleague, and nothing says a match was close. The speaker stays Speaker 2, and you can type a name as usual.
+
+If a name is wrong, open the ⋯ menu on that speaker and choose **Not** followed by the name. That takes the name off and the colleague is not matched in that recording again, even if you identify speakers again. You can't switch colleagues' names off for your own recordings. If you don't want this on your server, ask your admin.
+
+A recording you made before a colleague signed is not looked at again on its own. Choose **Identify again** and the colleague can be named.
+
+### When you are named in a colleague's recording
+
+You see the chip on your own name, with "You're named here from your voice profile. Wrong? Not me." Choose **Not me** and your name comes off that recording and you aren't matched in it again. You can do this on any recording you can open. The recording's owner is told so their page refreshes.
 
 ## On the phone
 
@@ -51,6 +91,8 @@ When the phone finds speakers itself, it checks them against your profile. The o
 <Shot phone name="voice-profile-you" alt="A recording where the phone has marked one unnamed speaker with a dashed You chip." />
 
 The dashed mark is only a suggestion, and the phone has no Not me. Matched, "Is this you?" and Not me are on the web.
+
+The phone only ever holds your own print. A colleague's name arrives from the server once it has the recording's audio, so with Upload audio off nobody else is named in that recording. The phone shows the same Where you're named choice as the web, and the same text to sign.
 
 ## Where your profile is
 
@@ -62,21 +104,31 @@ Your own phones get a copy so they can mark you. Nobody else's phone gets it, an
 
 Choose **Make it again** to replace your profile. It always asks you to sign again first, and each profile has its own signed record. A profile never changes by itself from later recordings, so make it again if your voice or your microphone has changed.
 
+If you signed for Everyone's recordings, the web and the phone keep that choice selected and ask you to sign for both again. If you make it again in an older phone app, which shows only the first text, shared matching ends for you, because the last thing you signed says your voice is never used in other people's recordings. Update the app and sign for it again to be named.
+
 If ScribeWorks asks you to make it again after an update or a change on your server, do the same.
+
+## Go back to My recordings only
+
+On the Voice profile page, choose **My recordings only**. Matching in colleagues' recordings stops at once. Your profile stays and still names you in your own recordings.
+
+Names you already have in colleagues' recordings stay unless you tick **Also take my name off** the recordings where your voice was matched. Then you become Speaker N there again. Names someone typed by hand stay, and so do summaries that are already written.
 
 ## Delete it
 
-Choose **Delete my voice profile** on the Voice profile page, on the web or on the phone. That deletes the print from the server now and from your phones at their next sync. Names already in transcripts stay.
+Choose **Delete my voice profile** on the Voice profile page, on the web or on the phone. That deletes the print from the server now and from your phones at their next sync. Names already in transcripts stay, including the ones in colleagues' recordings, unless you tick the box that takes your name off them. That box is on the delete dialog too.
 
 Removing the phone app does not delete it. Use **Delete my voice profile**.
 
 ## Your consent record
 
-On the web, choose **Download your consent record** to get a file with what you signed: when, the text version, the name you typed, the retention policy address and the device. The record stays after you delete the profile, as proof of what you agreed to.
+On the web, choose **Download your consent record** to get a file with what you signed: when, the text version, the name you typed, the retention policy address and the device. Signing for Everyone's recordings adds a line with its own version and the places you confirmed. The record stays after you delete the profile, as proof of what you agreed to.
 
 ## When it is switched off or changes
 
+- **The admin turns shared matching off.** The page says "Paused". You are named in your own recordings only. Your choice is kept, so if the admin turns it on again you are named again, and you don't sign again. While it is paused you can still go back to My recordings only. Nobody's profile or names are deleted, and people who can open a recording where you were named still see your name and its Matched chip.
 - **The admin turns voice profiles off.** Matching stops and your profile is deleted from the server at once and from your phones at their next sync. You see that your profile was deleted. To use it again you make a new one.
+- **The shared matching text or the retention policy address changes.** You are named in your own recordings only until you sign again. The page says what you signed has changed.
 - **The retention policy address or the consent text changes.** You see "What you agreed to has changed. Matching is paused until you sign again." Choose **Review and sign again**, then make your profile again.
 - **Your profile can't be read.** If the server lost its voice key folder, it asks you to make the profile again.
 - **You haven't used ScribeWorks for a long time.** The profile is deleted 12 months after you were last seen, or the number of months your admin set, up to 24.
