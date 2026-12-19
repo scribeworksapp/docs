@@ -3,15 +3,15 @@ title: "Voice profiles and the law"
 description: "What a voice profile is, who is responsible for it, what people can choose, how long it is kept, and what laws on voice prints mean for the person running the server."
 ---
 
-A voice profile lets ScribeWorks put your name next to the things you said in your own transcripts. This page is for the people who run a server and the people asked to make a profile. How to make one is in [Your voice profile](/using/voice-profile/).
+A voice profile lets ScribeWorks put your name next to the things you said in your own transcripts. If your admin turns on shared matching and you sign for it, it also names you in recordings made by your colleagues. This page is for the people who run a server and the people asked to make a profile. How to make one is in [Your voice profile](/using/voice-profile/). Shared matching has [its own section](#shared-matching) below.
 
 ## What a voice profile is
 
 When you make one, ScribeWorks listens to about 30 seconds of you reading three short passages and turns them into a list of numbers that describes how you sound. That list is a voice print. ScribeWorks keeps the print and deletes the audio you read.
 
-The print stays on your server and on your own phones. It is used to name you in your own recordings, and for nothing else.
+The print stays on your server and on your own phones. It is used to name you in your own recordings. If you also choose to be named in colleagues' recordings, it is used for that too, and for nothing else.
 
-Voice profiles are off by default. They stay off until an admin gives the address of a published retention policy and ticks the operator checklist below. Turning them on is logged.
+Voice profiles are off by default. They stay off until an admin gives the address of a published retention policy and ticks the operator checklist below. Turning them on is logged. Shared matching is a second switch under them, also off by default.
 
 ## Who is responsible
 
@@ -29,13 +29,15 @@ So ScribeWorks encrypts prints and deletes them when they aren't needed. A print
 - **Only you can make yours.** Nobody else, an admin included, can make a profile for you.
 - **You sign for it.** You tick a box and type your full name before the profile is made. ScribeWorks keeps that record of your consent after the print is gone, and you can download it on the web.
 - **You can delete it any time.** On the web, go to Settings › Voice profile. On the phone, go to Settings › Speakers & voice › Voice profile. Choose **Delete my voice profile**. The print goes from the server at once and from your phones at their next sync. Names already in your transcripts stay.
-- **Admins can't see who made one.** They see how many people have a profile, never who.
+- **The admin page doesn't say who made one.** It shows how many people have a profile, never who. With shared matching on, an admin who can open a recording sees the same names and marks as everyone else who can open it, so they may recognise someone who signed.
 
 ## Other people's voices
 
 To tell speakers apart, ScribeWorks analyses every voice in a recording and groups them as Speaker 1, Speaker 2 and so on. That happens in memory for that one recording, and nothing about those voices is kept. ScribeWorks never builds a profile of someone who didn't make one, and never tries to recognise them in another recording.
 
-A profile is matched only against its owner's own recordings, never against anyone else's. For a person a recording is shared with, no match is shown.
+With shared matching off, a profile is matched only against its owner's own recordings, never against anyone else's, and for a person a recording is shared with, no match is shown.
+
+With shared matching on, ScribeWorks compares every voice in a recording with the prints of the people who signed for it. That includes the voices of people who never made a profile. It keeps the result only when it names a person who signed. Everything else about that comparison is thrown away, and nothing is built from the voice of someone who didn't sign. See [Shared matching](#shared-matching).
 
 ## The law in brief
 
@@ -54,7 +56,7 @@ The laws that apply depend on where the people in the recordings are, not where 
 | California, CCPA | Biometric information used to identify someone is sensitive personal information. A risk assessment is needed before processing it. | It applies only to businesses above the law's size thresholds. | [Civ. Code 1798.140](https://codes.findlaw.com/ca/civil-code/civ-sect-1798-140/), [CPPA regulations announcement](https://www.cppa.ca.gov/announcements/2025/20250923.html) |
 | EU, GDPR | Biometric data used to identify a person is special category data, so you need explicit consent. A data protection impact assessment is expected before you switch it on. | The household exemption covers purely personal use only. A company never gets it. Employee consent is hard to show as free, so offer a real alternative, which ScribeWorks does by letting you name speakers by hand. | [Article 9](https://gdpr-info.eu/art-9-gdpr/), [Article 35](https://gdpr-info.eu/art-35-gdpr/), [EDPB guidelines on voice assistants](https://www.edpb.europa.eu/system/files/2021-07/edpb_guidelines_202102_on_vva_v2.0_adopted_en.pdf) |
 | UK, UK GDPR | The same structure as the EU. The regulator says explicit consent is likely the only valid basis. | Same as the EU row. | [ICO biometric guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/how-do-we-process-biometric-data-lawfully/) |
-| EU, AI Act | Inferring emotion at work, or inferring sensitive traits from biometrics, is banned. Remote biometric identification systems are high-risk. | ScribeWorks matches only your own print in your own recordings, and infers nothing else. Whether that stays outside the high-risk list is not settled, so watch the Commission's guidance. | [Article 5](https://artificialintelligenceact.eu/article/5/), [Annex III](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3) |
+| EU, AI Act | Inferring emotion at work, or inferring sensitive traits from biometrics, is banned. Remote biometric identification systems are high-risk. | With shared matching off, ScribeWorks matches only your own print in your own recordings, and infers nothing else. Whether that stays outside the high-risk list is not settled, so watch the Commission's guidance. With shared matching on, it compares voices with other people's prints, which is closer to identification, so the question is more open. | [Article 5](https://artificialintelligenceact.eu/article/5/), [Annex III](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3) |
 
 ### Asia-Pacific
 
@@ -82,6 +84,64 @@ Most of the region treats a voice print as sensitive or biometric data and asks 
 
 Brazil, the rest of Latin America, Africa and the Middle East aren't covered here. Many of them also treat biometric data as sensitive.
 
+## Shared matching
+
+Shared matching lets a person who signed for it be named in recordings made by anyone on the same server. It is off by default and the admin turns it on for the whole server. Each person then chooses for themselves between My recordings only and Everyone's recordings. How it works for operators is in [docs/voice-profiles.md](https://github.com/scribeworksapp/scribeworks/blob/main/docs/voice-profiles.md#shared-matching).
+
+This section summarises what the research for this page found as of 19 December 2026. It isn't legal advice. It covers the Asia-Pacific places in the table above, plus the notes in the United States, Europe and the UK rows. The research did not look at whether naming people in colleagues' recordings counts as a new purpose under US, EU or UK law, so ask your own adviser about that.
+
+### What changes: a new purpose
+
+A voice print made to name you in your own recordings is now also used to name you in other people's, and everyone who can open one of those recordings can tell that you have a profile. The research found that this counts as a new purpose in most of the places it covered, and that several of them ask for separate consent for it.
+
+- **Separate consent:** China and South Korea ask for consent kept apart from any other. Vietnam asks for consent for each purpose.
+- **Consent for any new purpose:** Hong Kong, Japan and Taiwan.
+- **A fresh assessment:** New Zealand calls it a new type of processing that needs its own proportionality assessment and notice. China and Indonesia would also expect a new impact assessment.
+
+So ScribeWorks asks for a second consent, with its own tick, its own date and its own line in the consent record. A profile made before shared matching stays on My recordings only until its person signs. Nobody is moved on silently, and people who keep My recordings only don't sign again when the admin turns shared matching on.
+
+### People who never signed are compared too
+
+To find a colleague who signed, the server compares every voice in a recording with the prints of everyone who signed. That includes the voices of people who never made a profile, such as a customer on a call. The result is thrown away unless it names someone who signed, and nothing is kept about a voice that matched nobody.
+
+In February 2026 an Australian tribunal treated a few milliseconds of in-memory face matching, in the Bunnings decision, as collecting the data of people who didn't match ([Clayton Utz summary](https://www.claytonutz.com/insights/2026/february/bunnings-wins-appeal-on-facial-recognition-technology-key-takeaways-for-businesses-and-privacy-law)). The same reading could apply to comparing a speaker with colleagues' prints: as collecting biometric data from people who never enrolled. Nobody has decided that for voice, in Australia or elsewhere, and the research found nothing for the other places.
+
+What it means for you:
+
+- The person recording can't keep colleagues' names out of their recordings. You decide for the server by turning the switch off.
+- The notice to people in your meetings is the only protection people who never signed get. Tell them that voices may be compared with colleagues' voice profiles. A template is in [docs/voice-profiles.md](https://github.com/scribeworksapp/scribeworks/blob/main/docs/voice-profiles.md#template-2-notice-for-other-people-in-recordings).
+- Before you turn this on for real people, have a lawyer look at this point.
+
+### The declaration is not the legal basis
+
+At signing, each person ticks that they live and work outside a list of places. The default list is the EU and EEA, the United Kingdom, Switzerland, Illinois, Texas, Washington and Colorado, and you can edit it. ScribeWorks doesn't check it, and the list changes who can sign from now on, not who already did.
+
+The law follows where the people are, not their nationality and not where the server is. The declaration is a way to keep people in the strictest places out of the group that is matched. For example, the Illinois law gives people a right to sue. It is not the legal basis. The legal basis is the explicit consent to the wider purpose. Blocking sign-ins from the EU or the US would not change that for a company with people there.
+
+### Sending prints abroad
+
+The declaration does nothing for transfer rules, because they depend on where the server is, not where the person lives. In the research:
+
+- South Korea treats storing data abroad as a transfer that needs its own basis, such as separate consent.
+- China needs a filing, a certification or a security assessment to send data out, and the table above says more.
+- Vietnam needs a transfer assessment for data stored abroad, but not for staff data on a cloud service.
+
+If your server is in a different country from your people, check that country's rules for each place your people are in.
+
+### Identification only, never categorisation
+
+Shared matching only checks whether a voice sounds like a person who signed. It never works out emotion, health, age, gender or any other trait. That matters because New Zealand's biometric code and the EU AI Act both ban inferring such traits from biometrics ([Article 5](https://artificialintelligenceact.eu/article/5/)). The EU AI Act also lists remote biometric identification systems as high-risk ([Annex III](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3)). Comparing a voice with many people's prints is closer to that than comparing it with one person's, and whether it falls on the list is not settled.
+
+### A wrong name can still happen
+
+The server only names a colleague on a clear match. On public meeting recordings in English, with 100 or 300 people signed up, this gave a wrong name to none of about 47,500 test speakers at a table microphone and to 0.13 to 0.16 in 100 on headset audio, with an upper limit of 0.45 in 100. About 14 in 100 people who signed stayed Speaker N on a table microphone. The measurement used 28 test people, no Thai or other Asian-language speech, and a script instead of the server's own matching code. Test it with your own consenting people before you rely on it. The full numbers and limits are in [docs/voice-profiles.md](https://github.com/scribeworksapp/scribeworks/blob/main/docs/voice-profiles.md#how-often-a-wrong-name-happens).
+
+A named person can press Not me on a recording they can open, and the recording's owner can press Not followed by that person's name. Either one takes the name off and stops that person being matched in that recording again.
+
+### Dates to check again
+
+Hong Kong's reform goes to its Legislative Council on 21 December 2026. India's DPDP Rules apply from 13 May 2027. Indonesia's GR 33/2026 applies from 16 January 2027. Japan's 2026 changes depend on a Cabinet Order, with commencement by July 2028. Taiwan's 2025 amendment isn't in force yet.
+
 ## Operator checklist
 
 Before you turn voice profiles on:
@@ -92,12 +152,14 @@ Before you turn voice profiles on:
 4. Do an impact assessment where the law asks for one. That means the EU and UK, California businesses over the thresholds, China, Indonesia, the Philippines and Vietnam, where it must also be filed with the Ministry of Public Security within 60 days. In New Zealand, write the proportionality assessment the biometric code asks for. In Australia, Hong Kong and Singapore the regulator expects one, so write one anyway.
 5. Name your lawful basis. In the EU and UK that is explicit consent, not legitimate interest. China and South Korea ask for consent kept separate from any other, and most of the rest of Asia-Pacific asks for explicit consent.
 6. Keep it optional, especially for employees. Don't ask who opted in.
-7. Tell people in your meetings that recordings are analysed to tell speakers apart, and that some may be named from their own voice profile. Laws on recording calls are separate, and still apply.
+7. Tell people in your meetings that recordings are analysed to tell speakers apart, and that some may be named from their own voice profile. If you turn on shared matching, also tell them that voices may be compared with colleagues' voice profiles. Laws on recording calls are separate, and still apply.
 8. Plan for rights requests. For an access request, give the facts about the profile, not the print.
 9. Put voice prints in your breach plan. They are biometric data, and many of these laws give you 72 hours to report a breach.
 10. Don't change ScribeWorks to send prints anywhere, including to a hosted model or an analytics tool.
 
 The admin page asks you to tick three things before it turns voice profiles on: you have published the policy, people here can't be made to create a profile, and you have read this page.
+
+Shared matching has a checklist of its own, with four boxes. Your policy says that profiles can also name people in colleagues' recordings. You tell people in meetings that voices may be compared with colleagues' voice profiles. You have done an impact assessment for it, or checked that you don't need one. You have read the shared matching section of this page. The templates for the first three are in [docs/voice-profiles.md](https://github.com/scribeworksapp/scribeworks/blob/main/docs/voice-profiles.md#templates).
 
 If you change the policy address while voice profiles are on, everyone has to sign again and make their profile again. Until they do, matching stops and their phones stop using their copy. ScribeWorks asks you to confirm and to tick the checklist again before it saves a new address.
 
@@ -106,7 +168,7 @@ If you change the policy address while voice profiles are on, everyone has to si
 - **A profile is deleted 12 months after you were last seen.** The admin can set 1 to 24 months. Being seen means signing in, a phone refreshing its session, a tool calling for you through MCP, or staying signed in on the web. It is counted at most once a day.
 - **It is deleted at once** when you delete it, when your account is removed, rejected or deactivated, and when the admin turns voice profiles off. Turning them off asks the admin to type a confirmation, and deletes every print on the server. It isn't a pause.
 - **Phones** drop their copy when you sign out, when the device is removed, or after 30 days without a sync. A print on a phone is also removed if you reinstall the app. Removing the app does not guarantee this: an iPhone can keep items in its Keychain after an uninstall, so the app checks for a stale print and deletes it the next time it opens.
-- **Names already in transcripts stay.** They are text you or a match put there, not the print.
+- **Names already in transcripts stay.** They are text you or a match put there, not the print. That holds for names a colleague's profile gave, too, unless the person ticks the box that takes their name off when they go back to My recordings only or delete the profile.
 - **The page shows the date.** Nobody is warned before an unused profile is deleted.
 - **Backups:** the print is also in your backups. Purge or destroy backups within 35 days of a deletion, so a deleted print doesn't linger.
 
@@ -126,3 +188,4 @@ This page explains how ScribeWorks is designed and summarises laws as of Decembe
 
 - December 2026: first version, with the voice profile feature.
 - December 2026: added Asia-Pacific laws (Australia, China, Hong Kong, India, Indonesia, Japan, Malaysia, New Zealand, Pakistan, the Philippines, Singapore, South Korea, Taiwan, Thailand and Vietnam), and notes on sending data abroad.
+- December 2026: added the shared matching section.
