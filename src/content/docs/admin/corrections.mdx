@@ -14,7 +14,9 @@ Settings › Corrections, under This server, shows the words the people who join
 - Misheard words for each speech model and each language, as a rate per 1,000 words.
 - The recordings with the most corrections: owner, date, length and speech model. There is no title and no link, so an admin can't open the recording from here.
 
-Only people who joined now are counted, and an undone correction isn't. Admins can see the words before and after, the owner's name, the date, the length and the speech model. They can't open the recording from this page. Everything stays in the server's database, and nothing is sent to ScribeWorks.
+Only people who joined now are counted, and an undone correction isn't. These counts leave out removed lines and corrections that were put back after Clean up again or Transcribe again. The export includes them, so a period with only removed lines can show "No corrections yet" above a panel that has lines in it.
+
+For each correction, admins can see the words before and after, the owner's name, the date, the length and the speech model. They can't open the recording from this page. Everything stays in the server's database, and nothing is sent to ScribeWorks.
 
 ## The server switch
 
@@ -58,7 +60,3 @@ The server makes the zip as it is sent and keeps no copy. Python's `zipfile`, `u
 ### Take care
 
 The clips hold people's voices, and the text can hold what they said, including other people in their recordings. Treat the file like the recordings it came from. Keep it where you keep them, and say in your privacy notice that admins can export it. The sheet people see when they join already says that admins see what they change and that an admin can export the audio of the lines they corrected. If your policy needs more, such as a notice for the people who are recorded, add it where you keep your other notices.
-
-### What the page doesn't show
-
-The counts at the top don't include removed lines or corrections that were put back after Clean up again or Transcribe again, and the export does. A period with only removed lines can show "No corrections yet" above a panel that has lines in it.
