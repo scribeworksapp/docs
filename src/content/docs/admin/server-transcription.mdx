@@ -3,6 +3,8 @@ title: "Transcribing on the server"
 description: "Let phones send audio to your server to be transcribed with bigger models: turn it on, choose models and memory, allow cloud speech models, and see where the audio goes."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 By default the phone transcribes a recording itself and sends the finished transcript to your server. With server transcription, the phone sends the audio with no transcript, and the server transcribes it with a bigger model than a phone can run. The models can run on your server, or you can let people use a cloud speech model through a provider.
 
 This page is for whoever runs the server. It covers turning the feature on, the models and the memory each needs, where the model files live, cloud models and consent, and what happens to a recording.
@@ -30,6 +32,8 @@ Open Settings › Transcription. It sits in the "This server" group and is for a
 4. Choose a **Default**. It is the model people get when they haven't picked one, or when the one they picked is no longer offered. Someone who picked a local model only ever gets another local one. If none is offered, the phone transcribes.
 
 A line above the table shows what the server is doing: Running, Waiting, Last 7 days and Failed.
+
+<Shot name="server-transcription-models" alt="Settings, Transcription, with server transcription on: two models are offered, one is downloading, and one is greyed out because it needs 7 GB of memory and the server has 6 GB." />
 
 Taking a model off the offer, or removing it, doesn't touch recordings that already have a transcript. Removing a model deletes its files, and the server refuses while a recording is being transcribed with it.
 
