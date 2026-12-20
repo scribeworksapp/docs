@@ -104,8 +104,11 @@ A recording longer than `SCRIBEWORKS_SPEAKERS_MAX_MINUTES` gets no speakers. The
 | Variable | Default | What |
 |---|---|---|
 | `SCRIBEWORKS_MCP_GATEWAY_EMAIL_HEADER` | unset | The name of a request header, such as `x-user-email`, that an MCP gateway in front of ScribeWorks sets to the caller's email. On a request to exactly `/mcp`, ScribeWorks trusts that header and needs no agent bearer. Unset or blank, agents sign in with OAuth. |
+| `SCRIBEWORKS_MCP_URL` | unset | The address Settings › Agents copies, for when agents reach MCP through a gateway such as `https://gateway.example/scribe-works/mcp`. An absolute `http` or `https` address. A path is allowed, a trailing slash is dropped, and a user name, query or fragment stops the server at startup. It doesn't move the endpoint: the server still answers at `<SCRIBEWORKS_PUBLIC_URL>/mcp`, and that stays the OAuth resource. Unset, the page copies `<SCRIBEWORKS_PUBLIC_URL>/mcp`. |
+| `SCRIBEWORKS_MCP_GATEWAY_AGENT_HEADER` | unset | The name of a request header that carries the name of a gateway agent, such as a scheduled job with no signed-in person. It works together with `SCRIBEWORKS_MCP_GATEWAY_AGENTS`. Unset or blank, agent headers are ignored. |
+| `SCRIBEWORKS_MCP_GATEWAY_AGENTS` | unset | Comma-separated `name=email` pairs that say which person each gateway agent acts as, for example `nightly=alex@example.com`. Names are case-sensitive and each email must be one usable address. A pair without an email, a repeated name or an unusable email stops the server at startup. Unset or blank, agent mapping is off. |
 
-Only set this when the gateway removes any copy of the header sent by clients and is the only way to reach ScribeWorks. [MCP](/agents/mcp/) has the rules.
+Only set the header variables when the gateway removes any copy of the header sent by clients and is the only way to reach ScribeWorks. [MCP](/agents/mcp/) has the rules.
 
 ## Logging and telemetry
 

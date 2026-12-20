@@ -5,13 +5,15 @@ description: "Let Claude, Cursor, ChatGPT or another MCP client search and read 
 
 import Shot from '../../../components/Shot.astro';
 
-ScribeWorks runs an MCP server, so an AI agent can search your recordings, read their transcripts and summaries, and list your action items. You ask the agent a question such as "what did I decide in last Tuesday's meeting?", and it looks the answer up in your recordings.
+ScribeWorks runs an MCP server, so an AI agent can search your recordings, read their transcripts and summaries, list your action items, read your tags, and look after your vocabulary. You ask the agent a question such as "what did I decide in last Tuesday's meeting?", and it looks the answer up in your recordings.
 
 An agent signs in as you and sees only your own recordings, never anyone else's, not even ones shared with you. It can't delete anything or change settings.
 
 ## The address
 
 The MCP endpoint is your server's public address followed by `/mcp`, for example `https://scribe.example.com/mcp`. It is the server's `SCRIBEWORKS_PUBLIC_URL` plus `/mcp`. Settings › Agents shows it ready to copy, with set-up steps for each client.
+
+If your admin put an MCP gateway in front of ScribeWorks, the address to paste is the gateway's, such as `https://gateway.example/scribe-works/mcp`. Settings › Agents then shows that one. The server itself still answers at `/mcp`.
 
 ScribeWorks speaks MCP over Streamable HTTP. There is no token to paste: the agent signs in with OAuth. A client that can't do OAuth can't connect directly. An admin can put an MCP gateway in front instead, as described under [For admins](#for-admins-through-an-mcp-gateway).
 
@@ -39,8 +41,8 @@ The client must be able to reach your server over the internet or your network, 
 
 The first call to `/mcp` is refused and points the client at the sign-in. The client registers itself and opens a ScribeWorks page in your browser. If you are signed out, it asks you to sign in first, the same way as the web app. Then it shows who is asking and what it would get:
 
-- Read your recordings, transcripts and summaries. This is always included.
-- Rename recordings and speakers. This appears only when the agent asks for it, and it is ticked by default. Untick it to keep the agent read-only.
+- Read your recordings, transcripts and summaries. This is always included, and it covers your tags and your vocabulary too.
+- Rename recordings and speakers, and edit your vocabulary. This appears only when the agent asks for it, and it is ticked by default. Untick it to keep the agent read-only.
 
 <Shot name="mcp-consent" alt="The consent page: Claude wants to use your ScribeWorks, with read access always on, a ticked option to rename, and Deny and Allow buttons." />
 
@@ -50,23 +52,30 @@ If an admin has turned agent access off for the server, the page says so and age
 
 ## What the agent can do
 
-The agent gets these nine tools. All but the last two only read.
+The agent gets these twelve tools. Eight only read. The other four change something, and they need the rename permission you gave on the consent page.
 
-| Tool | What it does |
-|---|---|
-| `list_recordings` | Lists your recordings, newest first, optionally limited by date range or source. Paged, 20 by default and at most 50. |
-| `search_recordings` | Searches your recordings by title and by what was said. Each hit names the recording, and for a transcript match gives the line, its time and speaker. |
-| `get_recording` | One recording: when it was made, its length, where it came from, its main language, and who speaks in it. |
-| `get_transcript` | The transcript of one recording, at most 15 minutes at a time, from a point you choose, with each line's time and speaker. It pages through longer recordings. It returns the cleaned-up text when the recording has it, and the raw transcript otherwise. Ask for `version: raw` to always get the raw text. |
-| `get_audio_link` | A link to a recording's audio, so the file can be saved straight to disk without passing through the model. The link needs no sign-in and stops working after 1 hour. You also get the content type, a suggested file name and the length. A recording with no stored audio gives an error. |
-| `get_summary` | The recording's current summary: overview and sections with their times. It never starts a summary. If there is none, it says so. |
-| `list_action_items` | The action items from summaries, for one recording or for recordings in a date range. |
-| `rename_recording` | Changes a recording's title. |
-| `rename_speaker` | Names a speaker in a recording, or goes back to "Speaker N". |
+| Tool | What it does | Needs |
+|---|---|---|
+| `list_recordings` | Lists your recordings, newest first, optionally limited by date range, source or one tag, and shows each recording's tags. Paged, 20 by default and at most 50. | Read |
+| `search_recordings` | Searches your recordings by title and by what was said. Each hit names the recording, and for a transcript match gives the line, its time and speaker. | Read |
+| `get_recording` | One recording: when it was made, its length, where it came from, its main language, who speaks in it, and its tags. | Read |
+| `get_transcript` | The transcript of one recording, at most 15 minutes at a time, from a point you choose, with each line's time and speaker. It pages through longer recordings. It returns the cleaned-up text, with your corrections, and the raw transcript when the recording was never cleaned up (the result says so). Ask for `version: raw` to always get the raw text. | Read |
+| `get_audio_link` | A link to a recording's audio, so the file can be saved straight to disk without passing through the model. The link needs no sign-in and stops working after 1 hour. You also get the content type, a suggested file name and the length. A recording with no stored audio gives an error. | Read |
+| `get_summary` | The recording's current summary: overview and sections with their times. It never starts a summary. If there is none, it says so. | Read |
+| `list_action_items` | The action items from summaries, for one recording or for recordings in a date range. | Read |
+| `list_vocabulary` | The words in your own vocabulary, each with how to write it and the forms clean-up hears instead. You can search it. Paged. | Read |
+| `rename_recording` | Changes a recording's title. | Rename |
+| `rename_speaker` | Names a speaker in a recording, or goes back to "Speaker N". | Rename |
+| `add_vocabulary_word` | Adds a word to your own vocabulary. With `cleanUpAgain`, it also cleans up again your recordings whose raw text has one of the word's heard-as forms. | Rename |
+| `update_vocabulary_word` | Changes a word in your own vocabulary. Anything left out stays as it is. It takes `cleanUpAgain` too. | Rename |
 
 The language of a recording is its main language, the one with the most words. The language of each line isn't included.
 
-Every result carries a link that opens the recording in ScribeWorks, and where it makes sense, at the exact moment. The two rename tools need the rename permission you gave on the consent page. Without it they are refused.
+Every result carries a link that opens the recording in ScribeWorks, and where it makes sense, at the exact moment. An agent that you kept read-only is refused by the four tools marked Rename. The vocabulary tools work on your own vocabulary only, never on the server's list.
+
+### Tags
+
+An agent can read your tags but not change them: there is no tag tool. `list_recordings` takes a tag's name and ignores capital letters. A name that isn't one of your tags gets an error that lists the ones that are, or says you have none yet. Your tags are set up in [Tags](/using/summaries/#tags), and the activity log records that a tag filter was used, not which tag.
 
 Summaries show up only if the server has an [AI model](/admin/summaries/) set up and the recording has been summarised.
 
@@ -84,13 +93,28 @@ Admins have a switch on the same page, Agent access (MCP). Turning it off stops 
 
 ## For admins: through an MCP gateway
 
-Some companies run an MCP gateway in front of their tools. The gateway signs people in upstream and tells ScribeWorks who is calling by setting a header on `/mcp`. To use it, set `SCRIBEWORKS_MCP_GATEWAY_EMAIL_HEADER` to that header's name, such as `x-user-email`, and restart. With it unset or blank, `/mcp` accepts only OAuth agents.
+Some companies run an MCP gateway in front of their tools. The gateway signs people in upstream and tells ScribeWorks who is calling by setting a header on `/mcp`. To use it, set `SCRIBEWORKS_MCP_URL` to the address people paste into an agent, which is the gateway's, and `SCRIBEWORKS_MCP_GATEWAY_EMAIL_HEADER` to that header's name, such as `x-user-email`, then restart. With the header name unset or blank, `/mcp` accepts only OAuth agents. `SCRIBEWORKS_MCP_URL` only changes the address Settings › Agents copies. The server still answers at `/mcp`, and OAuth still names `<SCRIBEWORKS_PUBLIC_URL>/mcp` as its resource. Both variables are in the [configuration reference](/start/configuration/).
 
 The header value must be exactly one usable email address. ScribeWorks trusts it only on requests whose raw path is exactly `/mcp`, and the gateway needs no agent token.
 
-The setting doesn't make the header trustworthy by itself. If any of these fail, anyone who can reach `/mcp` can act as anyone else:
+### Map a named gateway agent to a person
 
-- The gateway strips or replaces any copy of the header a client sends, on every request that reaches `/mcp`.
+Sometimes the gateway forwards a named agent rather than a signed-in person, such as a scheduled job. Set `SCRIBEWORKS_MCP_GATEWAY_AGENT_HEADER` to the header that carries the agent's name, and `SCRIBEWORKS_MCP_GATEWAY_AGENTS` to a comma-separated list of `name=email` pairs, for example `nightly=alex@example.com,digest=priya@example.com`. Names are case-sensitive. A malformed list stops the server at startup.
+
+On a request to exactly `/mcp`, an agent whose name is in the list acts as that person, with the same approval and agent-access checks as the email header. The agent's activity log records the agent's name. These rules decide the rest:
+
+- A usable email header wins when both headers are present.
+- An agent name that isn't in the list, a blank one, or a header sent twice is refused with a 403. It doesn't fall back to a bearer.
+- A request with no agent header falls back to the email header or the bearer, as usual.
+- With the header name unset, or the list empty, agent headers are ignored.
+
+Whoever can set that header can act as the person it maps to, so the rules below apply to it too.
+
+### Keep the headers safe
+
+The settings don't make a header trustworthy by themselves. If any of these fail, anyone who can reach `/mcp` can act as anyone else:
+
+- The gateway strips or replaces any copy of these headers a client sends, on every request that reaches `/mcp`.
 - Clients can reach ScribeWorks only through the gateway.
 - The gateway forwards the path `/mcp` unchanged, so not `/MCP`, `/mcp/` or a decoded spelling.
 

@@ -7,7 +7,7 @@ import Shot from '../../../components/Shot.astro';
 
 Clean-up turns a raw transcript into text you can read: punctuation, casing, paragraphs and, depending on the mode, fewer fillers. It also writes your own words the way you want them, so "cube control" comes out as "kubectl".
 
-The raw transcript is never changed. Every recording keeps both versions, and a switch above the transcript moves between **Clean**, **Changes** and **Raw**. Changes marks what clean-up altered. When a recording has speakers, Clean shows them too, on the web and on the phone. On the web each speaker's clean paragraphs sit under their name, and you can name a speaker from Clean. Moving and splitting lines is done in Raw. On the phone the switch changes the text of each line and keeps the names and times.
+Clean-up never changes the raw transcript. Every recording keeps both versions, and a switch above the transcript moves between **Clean**, **Changes** and **Raw**. Changes marks what clean-up altered. When a recording has speakers, Clean shows them too, on the web and on the phone. On the web each speaker's clean paragraphs sit under their name, and you can name a speaker from Clean. Moving and splitting lines is done in Raw. The one thing that changes the text itself is a correction you make on purpose: if you have joined Help improve transcription, you can fix a word in Clean or Raw, and the fix goes into both versions. See [Correct a transcript](/using/correct-transcripts/). On the phone the switch changes the text of each line and keeps the names and times.
 
 Clean-up needs an AI model set up on the server. Without one, nothing is cleaned up and Settings › Clean-up says so. In that case, ask your admin to set one up; the "For admins" section below says where.
 

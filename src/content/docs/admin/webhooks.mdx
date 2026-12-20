@@ -26,15 +26,17 @@ To add one, choose Add webhook, give it a name and a URL, tick the events, and c
 | Event | Fires when |
 |---|---|
 | `recording.uploaded` | The phone creates a recording on the server. |
-| `transcript.ready` | A transcript is on the server. It fires once per recording, straight after `recording.uploaded`. |
+| `transcript.ready` | A recording's first transcript is on the server. It fires once per recording. When the phone transcribes, that is straight after `recording.uploaded`. When the server transcribes the recording, it is created with no lines, so `recording.uploaded` comes first and `transcript.ready` follows when the server has saved its first lines, which can be minutes later. |
 | `recording.deleted` | A recording is deleted. It carries who deleted it, and no content or links. |
 | `cleanup.ready` | A clean-up run finishes, fully or with some parts failed. A failed run raises nothing. It adds `cleanup.mode` and `cleanup.state`, which is `ready` or `partial`. The cleaned text isn't sent. |
-| `summary.ready` | A summary is written or written again. A failed summary raises nothing. It adds `summary.template`, the name of the template used, or `null` if there was none. The summary text isn't sent. |
+| `summary.ready` | A summary is written or written again. A failed summary raises nothing. It adds `summary.template`, the name of the template used, or `null` if there was none, and `summary.tags`, the names of the tags on the recording at that moment (an empty list when there are none). The summary text isn't sent. |
 | `speakers.named` | Someone names or renames a speaker, on the web or through an agent. It adds `named_by` and `speaker` with its `id`, `number` and new `name`. A cleared name comes back as `Speaker N`. |
 
-Transcribe again on the phone replaces the transcript on the server and sends nothing: no `transcript.ready` fires for it.
+Transcribe again, on the phone or on the server, replaces the transcript and sends nothing: no `transcript.ready` fires for it. If the phone transcribes a recording that was meant for the server to transcribe, `transcript.ready` fires when the phone's lines arrive. The server's own transcription is set up by an admin, as described under server transcription in the admin pages.
 
 A receiver reads a summary or clean-up from the recording's `url`, because none of these three events carries the text.
+
+The tags in `summary.tags` are the recording owner's own. A personal webhook gets the tags on your recordings. A server webhook gets the tags on everyone's recordings, so an admin who adds one sees how people sort their recordings. Changing a tag by hand doesn't send an event.
 
 In a payload, `language` is the recording's main language, the one with the most words. The language of each line isn't included.
 

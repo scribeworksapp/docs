@@ -26,6 +26,7 @@ export const sidebar = [
       { label: 'Your voice profile', link: '/using/voice-profile/' },
       { label: 'Summaries', link: '/using/summaries/' },
       { label: 'Clean-up and vocabulary', link: '/using/cleanup-vocabulary/' },
+      { label: 'Correct a transcript', link: '/using/correct-transcripts/' },
       { label: 'Share a recording', link: '/using/sharing/' },
     ],
   },
@@ -37,6 +38,7 @@ export const sidebar = [
       { label: 'AI models and providers', link: '/admin/ai-models/' },
       { label: 'Summaries settings and a local model', link: '/admin/summaries/' },
       { label: 'Webhooks', link: '/admin/webhooks/' },
+      { label: 'Corrections and the export', link: '/admin/corrections/' },
       { label: 'Voice profiles and the law', link: '/admin/voice-profiles-law/' },
       { label: 'Database and audio storage', link: '/admin/storage/' },
       { label: 'Live updates and scaling', link: '/admin/live-updates/' },
@@ -45,11 +47,5 @@ export const sidebar = [
   {
     label: 'AI agents',
     items: [{ label: 'Connect an agent over MCP', link: '/agents/mcp/' }],
-  },
-  {
-    label: 'Planned',
-    items: [
-      { label: 'Correct a transcript on the web', link: '/planned/correct-transcripts/', badge: 'Planned' },
-    ],
   },
 ] satisfies StarlightUserConfig['sidebar'];
