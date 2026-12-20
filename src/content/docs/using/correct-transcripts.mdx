@@ -3,6 +3,8 @@ title: "Correct a transcript"
 description: "Fix a wrong word or line in your own transcripts on the web: joining Help improve transcription, correcting, Undo, removing a line, and what the history keeps."
 ---
 
+import Shot from '../../../components/Shot.astro';
+
 Speech models get names and technical words wrong. If you join **Help improve transcription**, you can fix those words in your own recordings on the web, and the fix changes the stored text. Summaries, search, downloads, the Raw view, [AI agents](/agents/mcp/) and webhooks all read the corrected text.
 
 Joining is optional and off by default. If you never join, nothing on this page applies to you, and nobody on the server can correct your transcripts. To make a word come out right in every future recording instead, add it to your vocabulary, as described in [Clean-up and vocabulary](/using/cleanup-vocabulary/).
@@ -33,7 +35,9 @@ The phone only holds the switch. You correct on the web.
 Open one of your own recordings. You can correct when you have joined, the recording's audio is on the server, and the recording is yours: people it is shared with read the corrected text and can't edit it. The Clean and Raw views both allow it. The Changes view doesn't.
 
 - Select a word and choose **Correct**, or hover a line and choose the **Correct** button under it. The line becomes a text box.
-- Press Enter to save, or Escape to cancel.
+- Press Enter to save, or Escape to cancel. **Play line** plays the audio of that line.
+
+<Shot name="corrections-box" alt="A transcript with one line open as a text box, with Play line, Cancel and Save under it." />
 
 A message says "Corrected." for ten seconds, with **Undo**. Undo puts the old words back, unless a later edit, such as splitting the line, has taken the line's place.
 
