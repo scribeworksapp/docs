@@ -68,20 +68,71 @@ If a template changes after a summary was made with it, the summary stays as it 
 
 Regenerate offers the models your server already uses, with what each would cost, local ones first. Pick one to write the summary again with it. Admins also get **Pick another model…**, which opens the full list of the server's models. A pick applies to that one run, and if the model fails there is no fallback.
 
-## Suggested titles
+## Tags
 
-When a summary is ready, ScribeWorks may suggest a title for the recording, taken from the same summary. It appears on the recording's page as "Suggested title from the summary" with three buttons:
+Tags are labels you make for sorting your recordings, such as a customer, a project or a kind of meeting. Each person has their own list, and no one else's tags show on your recordings.
+
+Add them in Settings › Tags with **Add tag**. A tag has:
+
+- a name, up to 40 characters, that no other tag of yours already uses (capital letters don't count);
+- a colour, from the swatches or as a code such as `#1d76db`;
+- the answer to "When does it apply?", up to 200 characters.
+
+You can have 50 tags. The table lists each tag with its description and how many recordings have it. **Edit** changes a tag, and the new name and colour show on every recording that has it. **Delete** asks first, then takes the tag off its recordings. The recordings and their summaries stay as they are.
+
+<Shot name="tags-list" alt="Settings, Tags: five tags, each with when it applies and how many recordings have it. The last one has no description, so it is only added by hand." />
+
+### Why a tag needs a description
+
+When a summary is written, ScribeWorks sends the model the names and descriptions of your tags in the same request, and the model picks the ones that fit, at most five. It has only your description to go on, so say when the tag applies: "Calls with a customer about a contract or a renewal" tells it more than "Customers". A tag with no description is never sent to the model, so it is one you add by hand only.
+
+If none of your tags has a description, the model is offered nothing and a recording keeps the tags it has. A long list leaves less room for the transcript, which on a small model means more recordings are summarised in parts. Settings › Summaries says so when the model is offered tags: "The summary model also gets the names and descriptions of your tags, except tags with no description."
+
+### Changing tags by hand
+
+Under the facts line of a recording on the web, the Tag button opens a list you can search. Tick a tag to add it and tick it again, or press the × on its chip, to take it off. After a removal, a message offers Undo. Type a name that doesn't exist and choose New tag to make it on the spot: it goes on your list and on that recording.
+
+<Shot name="tags-on-recording" alt="A recording with two tags, Planning and Hiring, and the Tag button under its facts line." />
+
+### What a regenerate does
+
+A summary that is written again replaces the recording's tags with the model's new choice, including the ones you added by hand. Adding a tag, or changing its description, doesn't touch recordings that already have a summary. They pick it up the next time they are summarised, or you add it by hand. Changing a tag by hand never starts a summary.
+
+### Finding recordings by tag
+
+On the recordings list, the Tag filter next to the other filters limits the list to one tag. Selecting a tag on a row does the same, and selecting it again clears the filter. In Settings › Tags, the number of recordings is a link to that same list. The filter isn't there under Shared with me, because tags belong to the owner.
+
+### On the phone, and who sees them
+
+The phone shows a recording's tags on its summary and doesn't change them. Add, edit and delete tags on the web.
+
+Only the owner sees a recording's tags. People a recording is shared with don't. Two places carry them out of ScribeWorks:
+
+- An AI agent can read your tags and filter your recordings by one, but can't change them. See [Connect an agent over MCP](/agents/mcp/).
+- The `summary.ready` webhook lists the names of the tags on the recording. A webhook you add in your own settings gets your tags. A server webhook set up by an admin gets the tags of everyone's recordings. See [Webhooks](/admin/webhooks/).
+
+## Suggested titles and automatic names
+
+The model proposes a title in the same request that writes the summary. What happens to it depends on the recording's name.
+
+A recording nobody named has an automatic name, made of its source and the time, such as "Phone mic · 18 Dec 11:32". When its summary is ready, the recording takes the summary's title. It does this once. After that the recording has a real name, and a regenerate only offers its new title as a suggestion. A recording with no summary, for example one that is too short, keeps its automatic name.
+
+Recordings that were summarised before this changed are renamed too. When the server starts, it gives each recording that still has an automatic name the title its summary already has. That covers everyone on the server and makes no model calls.
+
+A name a person typed, and the file name of an imported recording, are never replaced. A rename that lands while the summary is being written wins. For those recordings the page suggests the title instead. It appears as "Suggested title from the summary" with three buttons:
 
 - **Use this title** renames the recording. It is an ordinary rename, and Undo works as usual.
 - **Edit first** lets you change the wording before it is saved.
 - **Not now** hides the suggestion for good on every device, even after you regenerate.
 
-Nothing is renamed on its own. The suggestion shows only while all of these hold:
+The suggestion shows only while all of these hold:
 
 - You own the recording. People it is shared with never see it.
 - Nobody has renamed the recording since it was uploaded, on the web, on the phone or through an AI agent.
 - You haven't chosen Not now for it.
 - The suggestion differs from the current title, ignoring capital letters.
+
+The phone keeps its own copy of each title and doesn't read it back from the server, so its list still shows the automatic names. The web and the MCP tools show the new title.
 
 ## Tokens and cost
 
@@ -92,6 +143,7 @@ A recording's AI card says which model made each result, and marks one that a fa
 For each summary, ScribeWorks sends the model:
 
 - the recording's title and its main language;
+- the names and descriptions of your tags that have a description (see [Tags](#tags));
 - the transcript text with its segment times;
 - the speaker names, when speaker identification found more than one person, so action items can say who took them on;
 - the template's instructions.

@@ -1,0 +1,62 @@
+---
+title: "Corrections and the export"
+description: "See which words your people correct, turn joining off for the server, and export corrected lines with their audio to test and train speech models."
+---
+
+People who join Help improve transcription can fix wrong words in their own transcripts on the web. This page is for whoever runs the server. What people see and do is in [Correct a transcript](/using/correct-transcripts/). It is off for every person until they join, and joining is their own choice.
+
+## What admins can see
+
+Settings › Corrections, under This server, shows the words the people who joined changed, over the last 30 days, 90 days or 12 months:
+
+- Four counts: speech model misheard, clean-up broke a good word, only punctuation or capitals, and line mostly rewritten.
+- The words corrected most often, counting misheard words only: the corrected word, what it was written as, how many times, in how many recordings, and whether it is already in the server vocabulary. **Add to server vocabulary** opens the vocabulary dialog filled in.
+- Misheard words for each speech model and each language, as a rate per 1,000 words.
+- The recordings with the most corrections: owner, date, length and speech model. There is no title and no link, so an admin can't open the recording from here.
+
+Only people who joined now are counted, and an undone correction isn't. These counts leave out removed lines and corrections that were put back after Clean up again or Transcribe again. The export includes them, so a period with only removed lines can show "No corrections yet" above a panel that has lines in it.
+
+For each correction, admins can see the words before and after, the owner's name, the date, the length and the speech model. They can't open the recording from this page. Everything stays in the server's database, and nothing is sent to ScribeWorks.
+
+## The server switch
+
+At the top of the page, the switch **People on this server can join** is on by default. Turning it off asks first. While it is off:
+
+- Nobody can correct words, and Improve transcription disappears from everyone's Settings.
+- People who joined stay joined. They count again when you turn the switch back on.
+- The page shows the switch and how many people joined, and no figures.
+- Corrections stays in the admins' Settings so you can turn the switch back on.
+
+## The export
+
+Admins can download the corrected lines as one zip, to test or train speech models. When there is something to export, a panel at the bottom of Settings › Corrections, "Export for testing and training", says what it holds, for example "187 corrected lines · 19 min of audio · 4 people". Its **Export .zip** button covers the period the page shows. Only admins can download it. While the server switch is off there is no panel, and the download is refused.
+
+### What goes in
+
+A line goes in when someone who has joined now corrected it in the period, and the recording still has its audio on the server. That covers a misheard word, a clean-up that broke a word, and a line that was removed. The period counts from when the correction was saved.
+
+These stay out:
+
+- lines that were mostly rewritten, which probably aren't what was said;
+- lines where only punctuation or capitals changed;
+- corrections that were undone;
+- corrections made on an older transcription: after Transcribe again, only the current one counts;
+- lines a split cut through, because the audio and the words no longer match.
+
+A line that can't be exported for a fault is counted in `export.json` with a reason: `split_cut`, `history_inconsistent`, `no_time_span`, `audio_missing` or `audio_unreadable`. Cutting the clips needs ffmpeg, which the official image has. Without it every line is left out as `audio_unreadable`.
+
+### The files
+
+| File | What it holds |
+|---|---|
+| `audio/<id>.wav` | One clip for each line, from its start to its end, 16 kHz, mono, 16-bit. The id is the recording and the line number, for example `r0001-l0012`. |
+| `manifest.jsonl` | One JSON object for each line. `audio_filepath`, `duration` and `text` are the keys the NeMo toolkit reads, so the file trains as it is. `text` is the line as it reads now, and empty for a removed line. The rest says what the speech model heard (`heard_text`), the cleaned text, the language, what was changed, the speech model and its file version, how it was transcribed, the phone model, the app and system version, whether vocabulary hints were used, and the clean-up mode and model. Anything not known is `null`. |
+| `export.json` | The format and version, the period, the totals for lines, audio seconds, recordings and people, and the count of lines left out for a fault. |
+
+The recordings and people in the zip are numbered (`r0001`, `p01`) for that export only. The file has no names, emails, recording titles or ids, and nothing inside it has a date. The download's name has the day it was made, for example `scribeworks-corrections-2026-12-15.zip`.
+
+The server makes the zip as it is sent and keeps no copy. Python's `zipfile`, `unzip` and .NET read it. Java's `ZipInputStream` doesn't.
+
+### Take care
+
+The clips hold people's voices, and the text can hold what they said, including other people in their recordings. Treat the file like the recordings it came from. Keep it where you keep them, and say in your privacy notice that admins can export it. The sheet people see when they join already says that admins see what they change and that an admin can export the audio of the lines they corrected. If your policy needs more, such as a notice for the people who are recorded, add it where you keep your other notices.

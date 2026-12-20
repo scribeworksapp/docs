@@ -19,8 +19,9 @@ Above the table:
 - **Mine / Shared with me / All** switches between your own recordings and ones other people shared with you. See [Sharing](/using/sharing/).
 - The **source** chips narrow the list to the phone microphone, imported files or a Bluetooth voice recorder.
 - **Summary** filters by whether a recording has a summary: any, has one, none or failed. See [Summaries](/using/summaries/).
+- **Tag** limits the list to one of your tags. It shows once you have a tag, and not under Shared with me. A row shows up to two of its tags, and selecting one filters by it. See [Summaries](/using/summaries/#tags).
 
-Each row shows the title, source, when it was recorded, length, word count, summary state and which phone it came from. A title in italics is still the automatic one, like "Recorder · 5 Dec 07:15". A recording that was started from the phone's lock screen has a **Lock screen** tag next to its title. A recording with no summary has a **Summarise** link in its row.
+Each row shows the title, source, when it was recorded, length, word count, summary state and which phone it came from. A title in italics is still the automatic one, like "Recorder · 5 Dec 07:15". When the recording's summary is ready, it takes the summary's title instead. A recording that was started from the phone's lock screen has a **Lock screen** tag next to its title. A recording with no summary has a **Summarise** link in its row.
 
 <Shot name="web-recordings" alt="The Recordings page: a search box, filters and a table of five recordings with source, date, length, words and summary." />
 
@@ -37,10 +38,12 @@ Click a title to open it.
 - Every transcript line starts with its time as HH:MM:SS. Click a line to play from there. While audio plays, the current line is highlighted. If the recording has speakers, lines are grouped into turns under the speaker's name; see [Speaker identification](/using/speakers/).
 - **Find in transcript** searches the text you are looking at. **Enter** goes to the next match and **Shift+Enter** to the previous one, or use the arrows.
 - **Clean, Changes and Raw** switch between the readable version, what clean-up changed, and the original. See [Clean-up and vocabulary](/using/cleanup-vocabulary/).
+- Under the facts line, the tags on the recording, and a **Tag** button to add or remove them.
+- If you have joined Help improve transcription, **Correct** fixes a word or a line in a recording of your own. See [Correct a transcript](/using/correct-transcripts/).
 - When a recording has more than one language, a line that isn't in the main language carries a small tag such as TH. The languages under the title open a pop-up with a bar of when each language was on, the share of words in each, and the line "The summary is in" the main language. The main language is the one with the most words.
 - **Details** on the side shows source, when it was recorded, and, for your own recordings, when it was **Copied** (from a recorder to the phone), **Transcribed** and **Uploaded**, which phone it came from, the speech model, and whether the audio is on the server or kept on the phone.
 
-If the server has an AI model set up, an **AI** card on the side shows what ran on your recording: the model and provider for each task, the tokens used and the cost, and a total. A mark shows when a fallback model did the work. While a provider is down, a task reads "Waiting for" and the provider's name, and the server retries. When a summary is ready and the title is still the automatic one, ScribeWorks may suggest a title with **Use this title** and **Not now**. The AI card and the suggested title are for the recording's owner. See [Summaries](/using/summaries/) and [AI models and providers](/admin/ai-models/).
+If the server has an AI model set up, an **AI** card on the side shows what ran on your recording: the model and provider for each task, the tokens used and the cost, and a total. A mark shows when a fallback model did the work. While a provider is down, a task reads "Waiting for" and the provider's name, and the server retries. A recording that still has its automatic name takes its summary's title when the summary is ready. For a name you chose, ScribeWorks may suggest a title with **Use this title** and **Not now**. The AI card and the suggested title are for the recording's owner. See [Summaries](/using/summaries/) and [AI models and providers](/admin/ai-models/).
 
 <Shot name="web-languages" alt="The Languages pop-up of a recording in English and Thai: a bar of when each language was on, the share of words in each, and the language of the summary." />
 
@@ -65,13 +68,15 @@ Settings has a column of sections. Everyone sees the ones under "You":
 | Clean-up | When and how recordings are cleaned up. |
 | Summaries | Summary settings. |
 | Summary templates | The shapes summaries can take. |
+| Tags | Your labels for sorting recordings, and when the summary model should use each. See [Summaries](/using/summaries/#tags). |
 | Agents | Connecting AI agents to your recordings. |
 | Webhooks | Sending events to other tools. |
 | AI | Which models write summaries and clean-up. Everyone can read it; only admins can change it. See [AI models and providers](/admin/ai-models/). |
 | Usage | Your own AI use by month, with tokens and cost. Admins see the whole server and can **Export CSV**. |
 | Voice profile | Make, test or delete your voice profile. See [Your voice profile](/using/voice-profile/). |
+| Improve transcription | Join or leave Help improve transcription, which lets you correct words in your own transcripts. It shows only while your admin allows it. See [Correct a transcript](/using/correct-transcripts/). |
 
-Admins also see a "This server" group: People, Sign-in, Storage, Server webhooks and Voice profiles. See [People and sign-in](/admin/people/), [Webhooks](/admin/webhooks/) and [Voice profiles and the law](/admin/voice-profiles-law/).
+Admins also see a "This server" group: People, Sign-in, Storage, Transcription, Server webhooks, Voice profiles and Corrections. Transcription is where the server's own transcription is set up. See [People and sign-in](/admin/people/), [Webhooks](/admin/webhooks/), [Voice profiles and the law](/admin/voice-profiles-law/) and [Corrections and the export](/admin/corrections/).
 
 ## Live updates
 

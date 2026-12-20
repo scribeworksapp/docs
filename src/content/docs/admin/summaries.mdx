@@ -20,9 +20,11 @@ Settings › Summaries no longer holds a model form. It links to Settings › AI
 
 Changes apply to new summaries. Summaries already made are not redone.
 
+A recording that still has its automatic name, such as "Phone mic · 18 Dec 11:32", takes the title of its summary when the summary is ready. When the server starts, it does the same for recordings that already have a summary, so after an upgrade people's lists change names without anyone asking. There is no setting to turn this off. It makes no model calls, and names people typed are left alone. The phone's own list keeps the automatic names.
+
 ## What is sent
 
-The model gets the recording's title, its language, the length and the transcript's lines with their times. When speaker identification has found more than one person, each line also carries the speaker's name, so action items can say who took them on. It never gets audio. If the model is a Cloud one, the transcript goes to that provider. Settings › AI shows everyone which model each task uses and whether it is Local or Cloud.
+The model gets the recording's title, its language, the length and the transcript's lines with their times. If the person has tags with a description, it also gets their names and descriptions, and picks up to five (see [Tags](/using/summaries/#tags)). When speaker identification has found more than one person, each line also carries the speaker's name, so action items can say who took them on. It never gets audio. If the model is a Cloud one, the transcript goes to that provider. Settings › AI shows everyone which model each task uses and whether it is Local or Cloud.
 
 ## Run your own model with llama.cpp
 

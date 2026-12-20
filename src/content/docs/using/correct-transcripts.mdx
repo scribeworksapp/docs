@@ -1,0 +1,92 @@
+---
+title: "Correct a transcript"
+description: "Fix a wrong word or line in your own transcripts on the web: joining Help improve transcription, correcting, Undo, removing a line, and what the history keeps."
+---
+
+import Shot from '../../../components/Shot.astro';
+
+Speech models get names and technical words wrong. If you join **Help improve transcription**, you can fix those words in your own recordings on the web, and the fix changes the stored text. Summaries, search, downloads, the Raw view, [AI agents](/agents/mcp/) and webhooks all read the corrected text.
+
+Joining is optional and off by default. If you never join, nothing on this page applies to you, and nobody on the server can correct your transcripts. To make a word come out right in every future recording instead, add it to your vocabulary, as described in [Clean-up and vocabulary](/using/cleanup-vocabulary/).
+
+## Join
+
+The switch belongs to your account, so the web and every phone agree. It is in one of these places:
+
+- On the web, Settings › Improve transcription.
+- On the phone, in the Upload and privacy step of the setup wizard, or in Settings › Processing & upload › Upload & storage, where the row is called Help improve transcription.
+
+Turning it on opens a sheet with five points, with **Turn on** and **Not now** buttons:
+
+- You can correct words on the web. You never have to.
+- Your recordings and corrections train the speech models on this server.
+- This server's admins can see what you change: the words before and after, whose recording it was and its date. They can't open the recording.
+- It stays on this server unless an admin exports it. An export has the audio of the lines you corrected. Nothing is sent to ScribeWorks.
+- Other people's voices are in your recordings too, so make sure they're happy for you to use them this way.
+
+To join you need at least one recording of your own with its audio on the server. Without one the switch is off and the page says so. If your admin has turned joining off for the server, the page isn't there at all.
+
+On the phone, joining also needs **Upload audio**. The row says "Needs Upload audio" while that is off. Turning Upload audio off on a phone of an account that has joined asks "Turn off Upload audio?" and says that this also turns off Help improve transcription for the whole account. **Turn both off** does both and **Keep both on** does neither. If your account joined on the web or on another phone, a phone with Upload audio off says "On for your account. This phone sends no audio", and your account stays joined.
+
+The phone only holds the switch. You correct on the web.
+
+## Correct a word or a line
+
+Open one of your own recordings. You can correct when you have joined, the recording's audio is on the server, and the recording is yours: people it is shared with read the corrected text and can't edit it. The Clean and Raw views both allow it. The Changes view doesn't.
+
+- Select a word and choose **Correct**, or hover a line and choose the **Correct** button under it. The line becomes a text box.
+- Press Enter to save, or Escape to cancel. **Play line** plays the audio of that line.
+
+<Shot name="corrections-box" alt="A transcript with one line open as a text box, with Play line, Cancel and Save under it." />
+
+A message says "Corrected." for ten seconds, with **Undo**. Undo puts the old words back, unless a later edit, such as splitting the line, has taken the line's place.
+
+When you changed a word, the message also offers **Always write it this way?** It opens the Write as dialog already filled in, so the spelling goes into your vocabulary and later clean-ups use it.
+
+### Remove a line
+
+Empty the box, or leave only characters that aren't letters or digits, and the button reads **Remove line**. The message says "Line removed." and **Undo** puts the line back. Use it for noise that isn't speech.
+
+### When a save is refused
+
+- While clean-up is queued or running on the recording, the page says "Cleaning up… You can correct lines when it's done."
+- If the line changed while the box was open, for example in another tab, the box shows what the line says now and offers **Save mine**. If the line was removed, it says so and you can only cancel.
+
+### What one correction changes
+
+A line has a transcript text and, after clean-up, a cleaned text. A correction changes both in one save. You edit the text you see, and ScribeWorks finds the same words in the other one. When it can't line any words up, the whole transcript line takes the new text. A change to punctuation alone touches only the line you edited.
+
+The summary isn't written again by itself. When you corrected the transcript after the summary was made, its card says "You corrected the transcript after this summary was made." and offers Regenerate. People a recording is shared with don't see that notice.
+
+## When the text is made again
+
+| What runs | What happens to your corrections |
+|---|---|
+| Clean up again | Clean-up reads your corrected transcript, so most corrections carry through. If a corrected word comes back wrong, ScribeWorks puts it back. |
+| Transcribe again, on the phone or on the server | The new lines replace the old. A correction is put back when the same wrong words come out at the same time in the new transcript. The rest leave the transcript and stay in the history. |
+| Split a line | Corrections wholly after the cut move to the new second line. One the cut runs through stays with the first part. |
+
+## What the history keeps, and who sees it
+
+Every change goes into a separate history, which holds no copy of the transcript. The transcript itself is always the current text. A row in the history has:
+
+- the line, its time in the audio, and where in the line the change starts;
+- the words before and after, in the transcript and in the cleaned text when there is one;
+- what kind of change it was: the speech model misheard, clean-up broke a good word, only punctuation or capitals, most of the line rewritten, or the line removed;
+- the speech model, the language, and the clean-up mode and model;
+- who made it and when.
+
+Rows are never deleted. An Undo is another row. The history is what makes Undo, the summary notice and the re-run rules above work.
+
+Who can see it:
+
+- You see the corrected text, and so does anyone you share the recording with. They can't edit it.
+- Admins see the words before and after, your name, the date, the length and the speech model of each correction, on the Corrections page, and only for the people who joined. They can't open the recording from it. See [Corrections and the export](/admin/corrections/).
+- Admins can also export corrected lines with a short audio clip of each, with no names in the file. The same page says what is in it.
+- Nothing goes to ScribeWorks or anyone outside your server.
+
+If you turn the switch off, the words you corrected stay corrected, and you can't correct more. Your recordings and corrections drop out of the admin page and from every later export. If you join again, they count again.
+
+### What each phone says about a transcript
+
+This part doesn't depend on joining. When a phone uploads a recording, and every time you use Transcribe again, it tells the server how that transcript was made: the speech model and its file version, the phone model, the system and app version, when it finished, how long it took, how often it paused for heat or low battery, and whether vocabulary hints were used. The phone's What leaves this phone sheet lists most of these. These rows hold no transcript text. They are why a correction can say which speech model got a word wrong.
