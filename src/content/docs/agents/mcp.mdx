@@ -7,7 +7,7 @@ import Shot from '../../../components/Shot.astro';
 
 ScribeWorks runs an MCP server, so an AI agent can search your recordings, read their transcripts and summaries, and list your action items. You ask the agent a question such as "what did I decide in last Tuesday's meeting?", and it looks the answer up in your recordings.
 
-An agent signs in as you and sees only your own recordings, never anyone else's, not even ones shared with you. It can't delete anything or download audio.
+An agent signs in as you and sees only your own recordings, never anyone else's, not even ones shared with you. It can't delete anything or change settings.
 
 ## The address
 
@@ -50,7 +50,7 @@ If an admin has turned agent access off for the server, the page says so and age
 
 ## What the agent can do
 
-The agent gets these eight tools. All but the last two only read.
+The agent gets these nine tools. All but the last two only read.
 
 | Tool | What it does |
 |---|---|
@@ -58,6 +58,7 @@ The agent gets these eight tools. All but the last two only read.
 | `search_recordings` | Searches your recordings by title and by what was said. Each hit names the recording, and for a transcript match gives the line, its time and speaker. |
 | `get_recording` | One recording: when it was made, its length, where it came from, its main language, and who speaks in it. |
 | `get_transcript` | The transcript of one recording, at most 15 minutes at a time, from a point you choose, with each line's time and speaker. It pages through longer recordings. It returns the cleaned-up text when the recording has it, and the raw transcript otherwise. Ask for `version: raw` to always get the raw text. |
+| `get_audio_link` | A link to a recording's audio, so the file can be saved straight to disk without passing through the model. The link needs no sign-in and stops working after 1 hour. You also get the content type, a suggested file name and the length. A recording with no stored audio gives an error. |
 | `get_summary` | The recording's current summary: overview and sections with their times. It never starts a summary. If there is none, it says so. |
 | `list_action_items` | The action items from summaries, for one recording or for recordings in a date range. |
 | `rename_recording` | Changes a recording's title. |
