@@ -5,7 +5,7 @@ description: Add AI providers, choose a model and a fallback for each task, and 
 
 import Shot from '../../../components/Shot.astro';
 
-ScribeWorks sends transcript text to an AI model to write [summaries](/using/summaries/) and to [clean up transcripts](/using/cleanup-vocabulary/). This page is for whoever runs the server. It covers adding providers, giving each task a model and a fallback, what happens when a provider is down, and where tokens and cost show up. Audio never goes to a model, only transcript text.
+ScribeWorks sends transcript text to an AI model to write [summaries](/using/summaries/) and to [clean up transcripts](/using/cleanup-vocabulary/). This page is for whoever runs the server. It covers adding providers, giving each task a model and a fallback, what happens when a provider is down, and where tokens and cost show up. Audio never goes to these chat models, only transcript text. Speech models, which turn audio into text, are separate and off by default (see [Chat models and speech models](#chat-models-and-speech-models)).
 
 ## Who can change it
 
@@ -43,6 +43,15 @@ An admin can add the server's first provider from the phone, without opening the
 For OpenRouter there is also the switch "Only hosts that don't keep the text". It is the same privacy switch the web has, described [below](#the-openrouter-privacy-switch).
 
 You don't choose models on the phone. The server picks them. For OpenRouter it takes recommended models for clean-up and summaries from its own short lists, the first one OpenRouter offers that the privacy switch allows. For a model server you run, it takes the first chat model that server lists. Default and Clean-up get the clean-up pick, and Summary gets the summary pick. If the key is refused, the address can't be reached or no model is usable, nothing is kept, and the phone says why. Once a provider exists, the phone no longer offers this. Changes and extra providers go through the web, under Settings › AI.
+
+## Chat models and speech models
+
+A provider can offer two kinds of model, and they are set up in different places.
+
+- **Chat models** read transcript text. They write summaries and clean up transcripts, and you choose them here, in Settings › AI, for each task.
+- **Speech models** turn audio into a transcript. A cloud speech model is added, offered and allowed in Settings › Transcription, not here. Settings › AI only shows how many speech models each provider has on offer, such as "2 speech models". A Local server provider has no speech models to add.
+
+Allowing a provider for summaries doesn't let it hear audio. Audio goes to a provider only when an admin switches on **Allow cloud speech models**, offers one of its models, and the person has agreed to that provider. The OpenRouter privacy switch below applies to speech models too. A recording queued for a model on your server never falls back to a cloud model. See [Transcribing on the server](/admin/server-transcription/).
 
 ## Local and Cloud
 
@@ -108,6 +117,8 @@ The [phone app](/using/phone/) shows the server's models read-only, as Local or 
 
 ## What is sent
 
-Each call sends transcript text only. Summaries also get the title, the language and the timestamps, and clean-up gets the vocabulary. The server's logs name the provider, host, model and kind of failure, and never a key or transcript text.
+Chat calls send transcript text only. The one case where audio goes out is a cloud speech model: each phrase of a recording is sent to that model's provider, and only for people who agreed to it. See [Transcribing on the server](/admin/server-transcription/#cloud-models-and-consent).
+
+Summaries also get the title, the language and the timestamps, and clean-up gets the vocabulary. The server's logs name the provider, host, model and kind of failure, and never a key or transcript text.
 
 For a model that runs on your own hardware, see [Summaries settings and a local model](/admin/summaries/).

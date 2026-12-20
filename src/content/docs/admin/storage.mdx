@@ -79,9 +79,15 @@ For a service that needs no signature:
 SCRIBEWORKS_BLOB_S3_CONNECTION="bucket=scribeworks;serviceUrl=http://minio:9000;forcePathStyle=true;anonymous=true"
 ```
 
+The bucket also holds the speech models the server downloads for [server transcription](/admin/server-transcription/), under `models/` after your `prefix`. They are copies of public model files, not recordings, and removing a model in Settings › Transcription deletes them. So the credentials need to read, write and delete under that prefix. With a folder for audio there is no such copy: the models live in `SCRIBEWORKS_SPEECH_MODELS_PATH` (default `/data/speech-models`) on a volume you keep.
+
 Create the bucket first, because ScribeWorks does not. An unknown key, a missing `bucket` or a bad true or false value stops the server at start with a message naming `SCRIBEWORKS_BLOB_S3_CONNECTION`. When it starts, the server logs a description of the connection without the secret key and checks that it can reach the bucket.
 
 With S3 set, `SCRIBEWORKS_BLOB_PATH` is not used for audio. The server still needs a writable temporary area on its own disk. Uploads are copied to a temporary file before they go to the bucket, and speaker identification downloads the audio to a temporary file while it works. Leave room for your largest upload and for the jobs that run at once.
+
+## Speech model files
+
+If you turn on [server transcription](/admin/server-transcription/), each downloaded model is a folder under `SCRIBEWORKS_SPEECH_MODELS_PATH` (default `/data/speech-models`), 0.7 to 2.9 GB a model. Mount it on a volume so a restart doesn't download the files again, and back it up only if you want to skip the download. With S3 they are also cached in the bucket, as above.
 
 ## Check disk use
 

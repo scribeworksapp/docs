@@ -1,12 +1,12 @@
 ---
 title: "The phone app"
-description: "Record or import audio, transcribe it on your phone, and send it to your ScribeWorks server."
+description: "Record or import audio, transcribe it on your phone or on your server, and send it to your ScribeWorks server."
 ---
 
 import Shot from '../../../components/Shot.astro';
 import ShotRow from '../../../components/ShotRow.astro';
 
-The phone app is where recordings start. It brings audio in, turns it into text on the phone, and uploads the result to your server. You read and manage the recordings in the [web app](/using/web/).
+The phone app is where recordings start. It brings audio in, turns it into text, and sends it to your server. By default the phone does the transcribing; if your admin allows it, your server can do it instead (see [Transcribe on your server](#transcribe-on-your-server)). You read and manage the recordings in the [web app](/using/web/).
 
 The app is built for Android and iOS. Builds go to testers through TestFlight and Google Play internal testing; there is no public store listing yet, so ask whoever runs your server how to get the app.
 
@@ -92,7 +92,7 @@ A recording started from the lock screen, and a file you import, use the list as
 
 ## Speech models
 
-Audio is transcribed on the phone, not on the server. Under Settings › Languages & transcription, the **Speech model** row shows the model in use. Tap it to see the list. There are four:
+By default audio is transcribed on the phone. Under Settings › Languages & transcription, the **Speech model** row shows the model in use. Tap it to see the list. There are four:
 
 | Model | Download | Languages | Note |
 |---|---|---|---|
@@ -105,13 +105,30 @@ Audio is transcribed on the phone, not on the server. Under Settings › Languag
 
 A model has to be downloaded before it can run. Tap **Download model**; the speaker models come down with it. Until the model is on the phone, recordings wait with a "Waiting for model" label.
 
-[First-run setup](/using/setup/) picks the model that fits your languages best the first time. After that the model changes only when you choose another. If the model doesn't know your default language, the app says so and offers the first model that does. Who made each model and under which licence is under Settings › About & help › **Speech model credits**.
+These are the models the phone runs. They matter only when the phone transcribes: with [Transcribe on your server](#transcribe-on-your-server) on, the phone doesn't use one. [First-run setup](/using/setup/) picks the model that fits your languages best the first time. After that the model changes only when you choose another. If the model doesn't know your default language, the app says so and offers the first model that does. Who made each model and under which licence is under Settings › About & help › **Speech model credits**.
 
 Transcription pauses when the battery drops below 20% and the phone isn't charging, and carries on when you plug in.
 
+After the model decodes a phrase, the phone drops lines that are only a noise label such as `[static]`, and joins one speaker's sentence fragments into a single line. A thin piece, with too few words for its length, is decoded a second time and kept only if that gives more words. The server does the same when it transcribes.
+
+### Transcribe on your server
+
+Your server can transcribe instead of the phone, with bigger models than a phone can run and no battery used for transcribing. It is off twice. An admin has to turn it on and offer models (see [Transcribing on the server](/admin/server-transcription/)), and then you turn it on for yourself. Until the admin does, the row doesn't show.
+
+Under Settings › Languages & transcription, switch on **Transcribe on your server**. The description reads "Bigger models, and no battery used for transcribing". It then shows a model row. Until you pick a model, the row says **Pick a model** and recordings are transcribed on the phone. Tap it to open **Speech model on your server**:
+
+- **On your server** lists the models that run on your server.
+- **Cloud · audio leaves your server** lists cloud models, if your admin allowed any. The first time you use one, the phone asks "Send meeting audio to" that provider, with **Send to** the provider or **Use a server model**. Agreeing to one provider doesn't cover another.
+- A model that doesn't know a language you record in says so, and is greyed while another in its group knows them all. The best one for your languages is marked **Best fit**, and the admin's choice is marked **Default**.
+
+A change applies to recordings made from now on. If the admin takes your model away or turns cloud models off, the row says so and you get the server's default instead. If your admin turns server transcription off, the switch is greyed with the admin's words, your choice is kept, and recordings are transcribed on the phone.
+
+Under the switch the phone says where the audio goes: "Every recording's audio goes to" your server "to be transcribed, even with Upload audio off", and, for a cloud model, which provider your server sends it on to. **What leaves this phone** shows the same.
+
+While it is on, a new recording is uploaded with no transcript and the phone doesn't transcribe it or find speakers on the phone. The server finds speakers once it has the transcript. The recording's label shows how far the server has got, for example "Queued · on your server" or "Transcribing 62% · on your server", then "Getting the transcript · from your server". If your server can't be reached it reads "Waiting for your server". If the server fails twice, the recording says "Your server couldn't transcribe this" with the reason, and **Try again** and, while the audio is still on the phone, **Transcribe on this phone**.
 ### Transcribe again
 
-Use **Transcribe again** in a recording's menu, for example after changing model. It needs the audio to still be on the phone. A sheet asks which languages to use:
+Use **Transcribe again** in a recording's menu, for example after changing model. With server transcription on and the recording's audio on the server, the sheet first asks **Where**: **On your server** or **On this phone**. On your server, the new transcript replaces the old one, your corrections stay in the history, and the server uses the languages the recording was made with. On the phone, it needs the audio to still be on the phone. The sheet asks which languages to use:
 
 - **As recorded** keeps the languages the recording was made with.
 - **The same for the whole recording** replaces them with one set you pick.
@@ -150,9 +167,9 @@ The **Details** sheet lists when and with which model the recording was transcri
 
 ## Upload
 
-Once a recording is transcribed, the phone sends it to your server. Under Settings › Processing & upload:
+Once a recording is transcribed, the phone sends it to your server. With Transcribe on your server, the phone sends the audio first. Under Settings › Processing & upload:
 
-- **Upload audio** is on by default. Turn it off to send only the text and keep the audio on the phone. The phone finds speakers on its own; when it can't, your server needs the audio (see [Speakers found on the phone](/using/speakers-on-phone/)). On a single recording, **Upload audio for this one** sends just that file.
+- **Upload audio** is on by default. Turn it off to send only the text and keep the audio on the phone. It doesn't apply when you transcribe on your server: that sends every recording's audio. The phone finds speakers on its own; when it can't, your server needs the audio (see [Speakers found on the phone](/using/speakers-on-phone/)). On a single recording, **Upload audio for this one** sends just that file.
 - **Use mobile data** is off by default, so uploads wait for Wi-Fi.
 - **Keep audio on phone** sets how long the phone keeps audio the server already has: 7 days, 30 days, 90 days or Forever.
 
@@ -163,9 +180,10 @@ Each recording on the phone has a label for where it is:
 | Label | Meaning |
 |---|---|
 | Copying | Being copied from a recorder. |
-| Queued, Transcribing | Waiting for, or running, transcription. |
+| Queued, Transcribing | Waiting for, or running, transcription on the phone. |
+| Queued on server, Server | The audio is up and your server is working on it. With a percent when the server reports one. |
 | Paused · battery | Waiting for charge. |
-| Waiting for model | The selected speech model isn't downloaded yet. |
+| Waiting for model | The selected speech model isn't downloaded yet. Not shown for a recording your server transcribes. |
 | Transcribed | Text is ready on the phone. |
 | Uploading | On its way to the server. |
 | Waiting for Wi-Fi | Mobile data is off and there is no Wi-Fi. |
@@ -177,7 +195,7 @@ The recording's page on the web shows the same history in its details panel: **C
 
 ## When you're offline
 
-Nothing is lost. Recording, importing, copying from a recorder and transcribing all work without a connection. Uploads wait, then retry on their own: if the server can't be reached, the phone tries again after about 5 seconds, then about 10, and so on, doubling up to roughly 10 minutes between tries, and gives up after eight tries with an "Upload failed" label. Speaker names you set while offline are queued and sent later.
+Nothing is lost. Recording, importing, copying from a recorder and transcribing on the phone all work without a connection. A recording your server transcribes waits to upload. Uploads wait, then retry on their own: if the server can't be reached, the phone tries again after about 5 seconds, then about 10, and so on, doubling up to roughly 10 minutes between tries, and gives up after eight tries with an "Upload failed" label. Speaker names you set while offline are queued and sent later.
 
 ## Settings on the phone
 
@@ -185,8 +203,8 @@ Settings starts with **Search settings** and an account card, then these groups,
 
 | Group | What is in it |
 |---|---|
-| Languages & transcription | **Languages you record in**, **Speech model** and **Vocabulary**. See [Clean-up and vocabulary](/using/cleanup-vocabulary/). |
-| Speakers & voice | **Find speakers on this phone**, **Voice profile** and **Speaker models**. See [Speakers found on the phone](/using/speakers-on-phone/) and [Your voice profile](/using/voice-profile/). |
+| Languages & transcription | **Languages you record in**, **Speech model**, **Transcribe on your server** (when your admin offers it) and **Vocabulary**. See [Clean-up and vocabulary](/using/cleanup-vocabulary/). |
+| Speakers & voice | **Find speakers on this phone**, **Speaker models** and **Voice profile**. See [Speakers found on the phone](/using/speakers-on-phone/) and [Your voice profile](/using/voice-profile/). |
 | Clean-up & summaries | **Clean up new recordings**, **Default mode**, **Show first** and **AI on your server**. The last lists the model each AI task uses with a Local or Cloud mark, and says "AI isn't set up on your server" when none is set. See [AI models and providers](/admin/ai-models/). |
 | Recording | **Permissions** (Microphone, Notifications, Run in the background), **Start from the lock screen**, **Buttons and shortcuts**, **Lock-screen card** and **Haptics**, a light tap when you start, stop or pick something. See [Use it with the phone locked](/using/locked-phone/). |
 | Processing & upload | **When to transcribe**, **While the phone is locked**, **Only while charging**, **Upload audio**, **Use mobile data**, **Keep audio on phone** and **What leaves this phone**. See [Use it with the phone locked](/using/locked-phone/). |

@@ -97,7 +97,15 @@ With no base URL set and no provider added in Settings › AI, nothing is summar
 
 These are read from the process environment, so set them as container environment variables.
 
-A recording longer than `SCRIBEWORKS_SPEAKERS_MAX_MINUTES` gets no speakers. The finder reads one recording at a time, and memory grows with the length of the recording. Measured in the official image on a recording of two voices, the peak was about 360 MiB for 10 minutes, 530 MiB for 30 and 810 MiB for 60, roughly 9 MiB more for each extra minute. Give the container 1 GB for recordings up to an hour and 2 GB up to two hours. At the 240-minute default, expect about 2.5 GB (extrapolated, not measured). The peak includes file cache, which the kernel frees under pressure.
+A recording longer than `SCRIBEWORKS_SPEAKERS_MAX_MINUTES` gets no speakers. The finder reads one recording at a time, and memory grows with the length of the recording. Measured in the official image on a recording of two voices, the peak was about 360 MiB for 10 minutes, 530 MiB for 30 and 810 MiB for 60, roughly 9 MiB more for each extra minute. Give the container 1 GB for recordings up to an hour and 2 GB up to two hours. A speech model for [server transcription](/admin/server-transcription/#memory) needs more than that on its own. At the 240-minute default, expect about 2.5 GB (extrapolated, not measured). The peak includes file cache, which the kernel frees under pressure.
+
+## Server transcription
+
+| Variable | Default | What |
+|---|---|---|
+| `SCRIBEWORKS_SPEECH_MODELS_PATH` | `/data/speech-models` | The folder for the speech models the server downloads when server transcription is on, one folder per model, 0.7 to 2.9 GB each. Put it on a mounted volume so a restart doesn't download them again. With an S3 audio store the files are also cached in the bucket under `models/`. It isn't the speaker models' folder, `SCRIBEWORKS_MODELS_PATH`. |
+
+Server transcription is off until an admin turns it on in Settings › Transcription, and then each person chooses it on their phone. The switches and the models offered are saved in the database, not set by environment variables. The models need 2.5 to 7 GB of memory each, so none fits a 1.5 GB container. See [Transcribing on the server](/admin/server-transcription/) for the figures and how to give a container more.
 
 ## AI agents
 

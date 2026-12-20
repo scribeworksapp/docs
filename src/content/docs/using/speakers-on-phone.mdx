@@ -6,7 +6,7 @@ description: "How the phone finds who spoke when before it uploads, what leaves 
 import Shot from '../../../components/Shot.astro';
 import ShotRow from '../../../components/ShotRow.astro';
 
-The phone finds who spoke when, then transcribes, and gives each line a speaker before anything uploads. A recording has speakers even when you're offline and even when Upload audio is off.
+When the phone transcribes, it finds who spoke when first, then transcribes, and gives each line a speaker before anything uploads. A recording has speakers even when you're offline and even when Upload audio is off.
 
 ## What happens after you record
 
@@ -25,7 +25,9 @@ The first time, the phone downloads the speaker models (about 34 MB) along with 
 
 Voice embeddings and the voice summaries made from them never leave the phone. The one thing it sends about you is a hint from your [voice profile](/using/voice-profile/), if you made one: the number of the speaker that sounds like you, a score and the model id.
 
-What the upload carries depends on **Upload audio**. With it on, the audio goes to your server as it always has. With it off, the audio stays on the phone, and only the transcript, a speaker number on each line, the names you gave and who spoke when go. The phone never uploads audio on its own. **Upload audio for this one** on a recording sends that one file when you press it.
+With [Transcribe on your server](/using/phone/#transcribe-on-your-server) on, none of this happens on the phone. The audio goes up with no transcript, and your server transcribes it and then finds the speakers, as in [Speaker identification](/using/speakers/).
+
+Otherwise, what the upload carries depends on **Upload audio**. With it on, the audio goes to your server as it always has. With it off, the audio stays on the phone, unless you transcribe on your server, which sends every recording's audio. Then only the transcript, a speaker number on each line, the names you gave and who spoke when go. The phone never uploads audio on its own. **Upload audio for this one** on a recording sends that one file when you press it.
 
 ## Change the number of people
 

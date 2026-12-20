@@ -15,7 +15,7 @@ This video shows it in about a minute. It is on YouTube, and nothing loads from 
 ## How it works
 
 1. Record with the phone's microphone, import an audio file, or copy recordings off a Bluetooth voice recorder. The recorder needs a one-time unlock that signs in to its maker's account, and after that it works without any cloud service. See [the phone app](/using/phone/).
-2. The app turns the audio into text on the phone, in the languages you choose, then uploads the audio and transcript to your server. A short [first-run setup](/using/setup/) opens after the first sign-in and sets those languages, a speech model and permissions.
+2. The app turns the audio into text on the phone, in the languages you choose, then uploads the audio and transcript to your server. If an admin turns on [server transcription](/admin/server-transcription/) and you choose it, the phone sends the audio and your server does the transcribing. A short [first-run setup](/using/setup/) opens after the first sign-in and sets those languages, a speech model for the phone and permissions.
 3. Recordings appear in the web app as they arrive, with search, titles and the transcript. See [the web app](/using/web/).
 
 <Shot name="web-recording" alt="A finished recording in the web app, with its summary above the transcript." />
@@ -32,6 +32,7 @@ Once recordings are in, the server can do more with them:
 - [With the phone locked](/using/locked-phone/): start a recording without unlocking, control it from the lock screen, and sync while locked.
 - [The watch remote](/using/watch/): pause, bookmark and stop from a Wear OS or Apple Watch.
 - [MCP for AI agents](/agents/mcp/): let an assistant such as Claude read your recordings, transcripts and summaries.
+- [Transcribing on the server](/admin/server-transcription/): bigger speech models on your server, off by default, with cloud models only if you allow them.
 - [Live updates](/admin/live-updates/): screens refresh by themselves, in the browser and on the phone.
 
 ## Who it is for
