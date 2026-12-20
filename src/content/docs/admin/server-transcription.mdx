@@ -1,0 +1,141 @@
+---
+title: "Transcribing on the server"
+description: "Let phones send audio to your server to be transcribed with bigger models: turn it on, choose models and memory, allow cloud speech models, and see where the audio goes."
+---
+
+import Shot from '../../../components/Shot.astro';
+
+By default the phone transcribes a recording itself and sends the finished transcript to your server. With server transcription, the phone sends the audio with no transcript, and the server transcribes it with a bigger model than a phone can run. The models can run on your server, or you can let people use a cloud speech model through a provider.
+
+This page is for whoever runs the server. It covers turning the feature on, the models and the memory each needs, where the model files live, cloud models and consent, and what happens to a recording.
+
+## Two people have to turn it on
+
+An admin turns it on first, then each person turns it on for themselves.
+
+- Until an admin switches on Server transcription and offers at least one model, phones show no server choice and everything works as before.
+- Then each person switches on **Transcribe on your server** on their phone and picks one of the models you offer. See [Transcribe on your server](/using/phone/#transcribe-on-your-server). Someone who never does this never sends audio for transcribing.
+
+## Where the audio goes
+
+- A person who chooses the server sends every new recording's audio to your server to be transcribed, even with **Upload audio** off. The phone says so under the switch.
+- Audio reaches a cloud provider only when you have allowed cloud speech models, you have offered one, and the person has agreed to send audio to that provider. See [Cloud models and consent](#cloud-models-and-consent).
+- A local model never falls back to a cloud one. A recording queued for a model that runs on your server is never sent to a provider, whatever goes wrong. Each time a cloud model is opened, the server checks again that cloud models are allowed, that the provider still exists and that the model is still offered. If not, the recording fails. It is never switched to another model.
+
+## Turn it on
+
+Open Settings › Transcription. It sits in the "This server" group and is for admins only.
+
+1. Switch on **Server transcription**. The note under it reads "On, but no model is offered yet, so phones show nothing." until you offer a model.
+2. Under **Models on this server**, choose **Download** on each model you want. The server fetches the files from Hugging Face at a fixed revision, checks every file against its published checksum, and only then uses it. The download runs in the background and the row shows its progress.
+3. Tick **Offer** on a downloaded model. A model can't be offered until it is downloaded, and a model that needs more memory than the server has is greyed out and can't be offered (see [Memory](#memory)).
+4. Choose a **Default**. It is the model people get when they haven't picked one, or when the one they picked is no longer offered. Someone who picked a local model only ever gets another local one. If none is offered, the phone transcribes.
+
+A line above the table shows what the server is doing: Running, Waiting, Last 7 days and Failed.
+
+<Shot name="server-transcription-models" alt="Settings, Transcription, with server transcription on: two models are offered, one is downloading, and one is greyed out because it needs 7 GB of memory and the server has 6 GB." />
+
+Taking a model off the offer, or removing it, doesn't touch recordings that already have a transcript. Removing a model deletes its files, and the server refuses while a recording is being transcribed with it.
+
+If you offer no model, phones say that you haven't offered one.
+
+## Models
+
+| Model | Languages | Download | Memory it needs | Agreement |
+|---|---|---|---|---|
+| Whisper large-v3-turbo · int8 | 99 | 1.0 GB | 3.5 GB | 89.19% |
+| Cohere Transcribe · int8 | 14 | 2.9 GB | 5 GB | 90.43% |
+| Parakeet TDT 0.6B v3 · int8 | 25 European languages | 0.7 GB | 2.5 GB | 88.09% |
+| Whisper large-v3 · int8 | 99 | 1.8 GB | 7 GB | 89.54% |
+
+For comparison, Whisper small, the model the phone downloads by default, scored 87.45%.
+
+Agreement is how closely a model's text matched reference transcripts of three test meetings, pooled over all three. The meetings are private recordings, so they aren't published, and three meetings are a small sample. Treat gaps of a point or two as small, and try a model on your own recordings before you rely on the numbers. The page makes no other quality claim.
+
+Cohere Transcribe knows English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Chinese (Mandarin), Japanese, Korean, Vietnamese and Arabic. The two Whisper models cover 99 languages. The phone only lets someone pick a model that knows the languages they record in, when one does.
+
+## Memory
+
+None of these models fits in a 1.5 GB container. Parakeet, the smallest, needs 2.5 GB.
+
+The figures above were measured in a test harness, not in a running server: the same speech library as the server, four CPU cores, and each model run over the three test meetings. Each figure is the harness's highest memory use plus about a quarter for headroom, rounded up to half a gigabyte. A running server may use less or more. Take a figure as a safe minimum for the model on its own, and leave room for the rest of the server on top. The server runs one transcription or speaker-finding job at a time, so two models never load together.
+
+The server reads its limit from the container (cgroup v2, then v1) or, with no container limit, from the machine's memory. Settings › Transcription shows it, for example "6 GB on this server". A model that needs more is greyed out with the reason, such as "Needs 5 GB of memory; this server has 3 GB". When the server can't read a limit it says "Memory limit unknown" and greys nothing, so check it yourself.
+
+### Giving a container more memory
+
+Set the limit when you start the container, then reload Settings › Transcription. Pick a limit above the table's figure for the model you want, because speaker finding and the rest of the server need room too. The speaker finder's own figures are in [the configuration reference](/start/configuration/#speakers).
+
+With Docker:
+
+```bash
+docker run --memory 8g ...
+```
+
+With Docker Compose:
+
+```yaml
+services:
+  scribe-works:
+    deploy:
+      resources:
+        limits:
+          memory: 8g
+```
+
+On Kubernetes, raise `resources.limits.memory` on the container. On a virtual machine or a hosting plan, choose a size with more memory than the model needs.
+
+## Where the model files live
+
+Each model is a folder under `SCRIBEWORKS_SPEECH_MODELS_PATH` (default `/data/speech-models`). Keep it on a mounted volume, so a restart doesn't download the files again, with room for the download sizes above. Nothing else is stored there. The speaker models have their own folder, `SCRIBEWORKS_MODELS_PATH`.
+
+If your audio is in an S3-compatible bucket, the server also keeps the model files in that bucket under `models/`, after your connection's own `prefix`. An instance that needs a model looks on its own disk first, then in the bucket, and only then goes to Hugging Face. What it fetches goes up to the bucket, so several instances download a model once between them. If the upload fails, the instance keeps its own copy and logs a warning. With the folder store there is no bucket, and each instance keeps its own files. The bucket's credentials need to read, write and delete under `models/`. See [Database and audio storage](/admin/storage/#audio-in-s3).
+
+The files in the bucket are copies of public model files, and none of them is a recording. Removing a model in Settings › Transcription deletes them there too.
+
+## Cloud models and consent
+
+Cloud speech models are a different kind of model from the chat models used for summaries and clean-up. See [AI models and providers](/admin/ai-models/#chat-models-and-speech-models). Set them up in Settings › Transcription, under **Cloud speech models**:
+
+1. Switch on **Allow cloud speech models**. It is off by default. The dialog "Allow cloud speech models?" says that people who pick one send their meeting audio to that provider, which may keep it, and that each person is asked once before their first recording goes there.
+2. Choose **Add a cloud speech model** and pick one from a provider's list. Providers are the ones in Settings › AI. A Local server provider has no speech models to add.
+3. Tick **Offer** and, if you want, make it the **Default**.
+
+What happens to the audio:
+
+- The server cuts the recording into short phrases and sends each phrase as its own request. It doesn't send the whole recording, and it takes the line times from its own cuts, not from the provider.
+- Each person agrees once per provider, and agreeing to one provider doesn't cover another. The phone asks before the first recording that uses a cloud model. A recording is queued for a cloud model only when that person has agreed to that provider. If they haven't, the server uses its default model instead.
+- With Allow cloud speech models off, the server refuses cloud models even if an old phone asks for one.
+- OpenRouter passes the audio on to the company that runs the model. That company's own data policy applies. With the OpenRouter privacy switch in Settings › AI on (it is on by default), each request asks OpenRouter to use only hosts that don't keep or collect data. The server can't check that the hosts comply.
+- No provider is promised to keep nothing, so read its policy before you allow it. People who don't want their audio to leave the server should pick a local model.
+- The server follows no redirects when it sends audio, so a provider address that has moved fails instead of sending audio to a host nobody agreed to.
+
+Provider keys stay on the server and are never written to its logs. The logs name the host, the model and the kind of failure, not transcript text.
+
+## What happens to a recording
+
+A phone with server transcription on creates the recording with no transcript lines, uploads the audio, and the server queues it. While it waits, the recording shows that it is queued or running.
+
+- The server transcribes queued recordings oldest first, one at a time on each instance. Speaker finding and transcription share that one slot.
+- If a run fails, the server tries again once on its own, about 30 seconds later. After a second failure the recording shows Failed with the reason, and the person can try again or transcribe on the phone instead.
+- With more than one instance, each recording is claimed by one instance. A claim lasts two minutes and the instance renews it every 30 seconds, so if an instance stops, another takes the recording over.
+- Clean-up, the summary and speaker finding start when the lines land, not before.
+- The `transcript.ready` webhook fires when the server's first lines are saved, not when the recording is created. See [Webhooks](/admin/webhooks/).
+- The server cuts the same way the phone does: lines that are only noise labels such as `[static]` are dropped, and a speaker's sentence fragments are joined into one line.
+
+**Transcribe again** on the phone can send a recording to the server again when its audio is on the server.
+
+## Usage and cost
+
+Server transcription shows in Settings › Usage as a Transcription row, with audio time where the other tasks show tokens. Each person sees their own, and admins see everyone's. A local model shows audio time and no cost. A cloud model shows the cost the provider reports, when it reports one.
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| `SCRIBEWORKS_SPEECH_MODELS_PATH` | Folder for the downloaded speech models, one folder per model. Default `/data/speech-models`. |
+| `SCRIBEWORKS_BLOB_S3_CONNECTION` | When set, audio and the speech model cache both use this bucket. |
+| `SCRIBEWORKS_BLOB_PATH` | Folder for uploaded audio when there is no bucket. Default `/data/blobs`. |
+| `SCRIBEWORKS_MODELS_PATH` | Folder for the speaker models. It isn't the speech model folder. |
+
+The switches, the offered models and the default are saved in the server's database and set in Settings › Transcription, not in environment variables. See [the configuration reference](/start/configuration/#server-transcription).

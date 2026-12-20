@@ -70,13 +70,17 @@ Phones need `https` to reach your server, and plain `http` is accepted only on y
 
 1. Open your public URL and sign in with the admin email. You are now an approved admin.
 2. Decide who else may sign in. By default, new people wait in Settings › People until an admin approves them. In Settings › People, under **Who can join**, you can switch to "Only people you invite", or list **Allowed domains** to approve a whole email domain at once. See [People and sign-in](/admin/people/).
-3. Pair a phone. Install the app, type your server's address and tap **Sign in**. See [the phone app](/using/phone/). Setup opens after the first sign-in: it asks for the recording languages, a speech model and permissions, and as an admin you can also choose who can join and connect an AI provider there. [First-run setup](/using/setup/) walks through it. The phone then appears under Settings › Phones.
+3. Pair a phone. Install the app, type your server's address and tap **Sign in**. See [the phone app](/using/phone/). Setup opens after the first sign-in: it asks for the recording languages, a speech model for the phone and permissions, and as an admin you can also choose who can join and connect an AI provider there. [First-run setup](/using/setup/) walks through it. The phone then appears under Settings › Phones.
 
 <Shot name="web-recording" alt="A finished recording in the web app." />
 
 ## Optional: summaries
 
 Summaries and clean-up need an AI model, such as OpenRouter, OpenAI, Ollama or llama.cpp. Without one, nothing is summarised. Sign in as an admin and add a provider in Settings › AI, then choose its model for each task. On a server with no provider yet, you can also connect OpenRouter or your own model server from the phone's setup. See [AI models and providers](/admin/ai-models/). You can also point the server at one OpenAI-compatible endpoint with `SCRIBEWORKS_LLM_BASE_URL`, `SCRIBEWORKS_LLM_MODEL` and, if the endpoint needs it, `SCRIBEWORKS_LLM_API_KEY` in the environment. For a local model, see [Summaries settings and a local model](/admin/summaries/).
+
+## Optional: transcribe on the server
+
+By default phones transcribe recordings themselves. To let people use bigger models on your server instead, turn on Server transcription in Settings › Transcription. It needs 2.5 to 7 GB of container memory for a model, so size the container first. See [Transcribing on the server](/admin/server-transcription/).
 
 ## Next
 

@@ -12,6 +12,7 @@ Open ScribeWorks screens update when something changes on the server, without a 
 | `devicesChanged` | the person | a phone signs in, or a phone's session ends |
 | `accountChanged` | the person | an admin approves or rejects them |
 | `peopleChanged` | every admin | someone signs up and waits, or a person is approved or rejected |
+| `transcriptionChanged` | every admin | the server transcription settings change, a model download moves on, or a transcription on the server starts or ends |
 
 Someone with no connection open misses the event, and their screens read fresh data the next time they load. When a phone's session is ended from the web, the server closes its connection at once and the phone signs out.
 
@@ -79,6 +80,8 @@ Several instances need three shared pieces. With the default SQLite database and
 - Live events use Redis as the SignalR backplane, so an event raised on one instance reaches a person connected to any instance.
 - When a phone's session ends on one instance, every instance closes that phone's connections at once.
 - The webhook event queue and retry schedule live in Redis, so the instances share them and each event is delivered once. See [Webhooks](/admin/webhooks/).
+
+If you use [server transcription](/admin/server-transcription/), each recording is claimed by one instance, and another takes it over if that instance stops. The S3 bucket then also holds the speech models, so every instance gets them from one download.
 
 Put the instances behind a load balancer with cookie-based sticky sessions. A SignalR connection starts with a negotiate request, and the connection it sets up lives on the instance that answered it, so every later request from that client must reach the same instance. IP-based affinity is unreliable for phones, which change IP on cellular.
 

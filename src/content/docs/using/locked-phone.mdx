@@ -123,7 +123,7 @@ Volume keys, Bluetooth shutter remotes and headset buttons can't start a recordi
 
 ## After you stop, while locked
 
-After Stop, ScribeWorks can carry on while the phone stays locked. It transcribes on the phone, then uploads the result to your server. A single card follows the recording from Record to Synced.
+After Stop, ScribeWorks can carry on while the phone stays locked. It transcribes on the phone, then uploads the result to your server. If you turned on [Transcribe on your server](/using/phone/#transcribe-on-your-server), the phone has nothing to transcribe and uploads the audio for your server to transcribe. A single card follows the recording from Record to Synced.
 
 Open Settings › Processing & upload:
 
@@ -153,6 +153,8 @@ When the work has to wait, the card turns into a silent one you can swipe away:
 
 The work runs in short windows of up to about 9 minutes, even if you swiped the app away. A long recording carries on across windows, with about a minute between them. After two retry windows in a row make no progress, Android stops retrying until you open the app or tap the button on the card.
 
+Each window that gets nothing done makes the next wait longer, 1 minute, then 2, 4 and so on. After several in a row the next can be up to an hour away, even if you join Wi-Fi or plug in sooner. Opening the app, or tapping the card's button, starts the work at once. A window that moves a recording further on lets the next one open as soon as Android sees what it was waiting for.
+
 ### iPhone
 
 On iOS 26 and later the system's own progress card takes over after Stop. It reads "Saving…", then "Transcribing" with "ScribeWorks · 1 of 2 · then uploads" and a bar, then "Uploading". There is no percentage in the title. The system can refuse to run the work, and the cross on the card stops it. In both cases the recording syncs when you open the app, and the card reads "Saved · syncs when you open ScribeWorks" for 15 minutes.
@@ -163,7 +165,7 @@ Two lock-screen widgets show sync status, with counts and a time and never a tit
 
 ### Limits
 
-- Transcription runs on the phone's processor, so a long recording takes a while, and locked it may run slower.
+- Transcription on the phone runs on its processor, so a long recording takes a while, and locked it may run slower. A recording your server transcribes doesn't have this limit.
 - Nothing runs before the first unlock after a restart, on either platform. The phone's data isn't readable until then.
 - If an Android upload was cut off, it starts again from the beginning.
 - With **While the phone is locked** off, or with **Only while charging** on and the phone unplugged, an iOS 26 Stop can briefly show "Saving…" before the card closes. The recording syncs when you open the app.

@@ -36,6 +36,7 @@ export const sidebar = [
       { label: 'People and sign-in', link: '/admin/people/' },
       { label: 'Sign in through an identity proxy', link: '/admin/identity-proxy/' },
       { label: 'AI models and providers', link: '/admin/ai-models/' },
+      { label: 'Transcribing on the server', link: '/admin/server-transcription/' },
       { label: 'Summaries settings and a local model', link: '/admin/summaries/' },
       { label: 'Webhooks', link: '/admin/webhooks/' },
       { label: 'Corrections and the export', link: '/admin/corrections/' },
