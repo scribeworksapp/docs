@@ -6,13 +6,14 @@ description: "How the phone finds who spoke when before it uploads, what leaves 
 import Shot from '../../../components/Shot.astro';
 import ShotRow from '../../../components/ShotRow.astro';
 
-When the phone transcribes, it first works out who spoke when, then transcribes, and gives each line a speaker before anything uploads. A recording has speakers even when you're offline and even when Upload audio is off.
+When the phone transcribes, it first works out who spoke when, then transcribes, and gives each line a speaker before anything uploads. A recording has speakers even when you're offline and even when Upload audio is off. With [Start while recording](/using/phone/#start-while-recording) on, both begin while you are still recording.
 
 ## What happens after you record
 
 The phone runs three steps and shows one progress bar over all of them: **Finding speakers**, **Transcribing**, then the upload. The pill on the list, the recording page and the lock-screen card all show the step's name with its own percent, such as `Finding speakers 40%`.
 
 - It splits the audio into 10-minute pieces and finds the speakers in each one. Each piece is saved as it finishes, so a stop for any reason carries on from the last saved piece.
+- With Start while recording on, the pieces found during the recording are 5 minutes long. After Stop the progress bar starts part of the way along, and the rest is found in 10-minute pieces.
 - It then joins the speakers across the pieces, so one person is one speaker for the whole recording. A speaker with very little speech (under 2% of the recording or under 10 seconds) is folded into the voice closest to it.
 - Transcription cuts each line where the speaker changes, so every line has one speaker.
 - A hot phone, or a battery under 20% that isn't charging, pauses Finding speakers the same way it pauses transcription.
