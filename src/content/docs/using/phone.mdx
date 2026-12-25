@@ -46,7 +46,9 @@ The Sources tab lists Other recorders, Watched folder and Cloud accounts as Late
 
 Importing the same file twice opens the recording you already have instead of adding a copy.
 
-New recordings are called after their source and time, for example "Recorder · 5 Dec 07:15". Rename one on the phone (the recording's menu) or on the web.
+New recordings are called after their source and time, for example "Recorder · 5 Dec 07:15". When the summary is ready, the server names the recording after it (see [Summaries](/using/summaries/#suggested-titles-and-automatic-names)), and the phone shows that name too. The phone reads the names of your own recordings when the app opens, when you come back to it and when the server says one has changed, so a later rename on the web reaches the phone as well.
+
+You can rename a recording on the web or on the phone (the recording's menu). If you rename one on the phone, the phone keeps your name. A rename you make on the phone after the recording has uploaded isn't sent to the server, so the web keeps the old name.
 
 ### Connecting a Bluetooth voice recorder
 
@@ -74,6 +76,37 @@ On the Record screen, tap the record button to start and **Stop** to finish. Whi
 If notifications (Android) or Live Activities (iPhone) are off, a banner says "Notifications are off" or "Live Activities are off", because the lock screen then can't show the recording or its Stop button. Tap **Turn on** to fix it in the phone's settings.
 
 You can also start a recording without unlocking the phone, and keep transcribing and uploading while it stays locked. See [Use it with the phone locked](/using/locked-phone/). A recording started that way carries a "Lock screen" tag in the web app. Controlling a recording from your wrist is covered in [The watch remote](/using/watch/).
+
+### Start while recording
+
+Normally the phone starts on a recording after you tap **Stop**. With **Start while recording** on, it finds the speakers and transcribes while you are still recording, and after Stop it does what is left. The switch is under Settings › Processing & upload. It is off by default and belongs to this phone. It hasn't been checked on a phone yet, so we don't know how much time it saves, or what it costs in battery and heat.
+
+It works on recordings made with the phone's microphone, not on imported files or recordings copied from a Bluetooth voice recorder. It also needs:
+
+- Parakeet, SenseVoice or GigaSpeech 2 Thai as your speech model, already downloaded. With Whisper small the switch is greyed out and reads "Not available with Whisper small. Pick another speech model to use it."
+- At least 5 GB of memory. On a phone that reports less, the switch reads "This phone doesn't have enough memory for it."
+- The phone doing the transcribing. It does nothing with [Transcribe on your server](#transcribe-on-your-server) on.
+- On Android, Android 10 or later.
+
+Nothing shows on screen while it works, and the audio and the text stay on the phone until you tap Stop. After that the recording uploads as usual.
+
+#### The extra copy
+
+The app can't read a recording until it is finished, so it writes a second copy of the audio beside it, about 115 MB an hour. The copy is deleted once the recording is saved. With less than 500 MB free when you start, there is no copy and the recording is processed after Stop. The copy also ends if free space drops under 200 MB, or if something goes wrong with it. The recording itself carries on.
+
+#### When the early work runs
+
+It waits while the battery is below 20% and the phone isn't charging, while the phone is hot, and, with **Only while charging** on, until you plug in. It carries on when it can, and whatever it didn't reach is done after Stop. On Android it also runs with the phone locked or another app open, if **While the phone is locked** is on. On iPhone it runs only while ScribeWorks is on the screen. **Use mobile data** and **Upload audio** don't affect it.
+
+If you change the speech model, or turn **Find speakers on this phone** on or off, before the recording has been transcribed, the early work is thrown away and the whole recording is processed after Stop.
+
+#### If the app is killed
+
+A recording in progress is normally lost when the app is killed. With the switch on and the copy running, the next time you open ScribeWorks the recording comes back from the copy, unless it was under a second long. It is a WAV file rather than an m4a, so it is much bigger, and it has no bookmarks. The server accepts audio up to 500 MB, which is about 4.5 hours of this WAV.
+
+#### The join between early and late work
+
+The phone joins the early work to the rest at a pause in speech. If nobody pauses for a moment near that point, a short sound can be transcribed twice, or up to about 160 ms of speech can be missing. A little speech can also be missed if the early work stopped in the middle of a sentence and carried on later.
 
 ## Languages you record in
 
@@ -209,7 +242,7 @@ Settings starts with **Search settings** and an account card, then these groups,
 | Speakers & voice | **Find speakers on this phone**, **Speaker models** and **Voice profile**. See [Speakers found on the phone](/using/speakers-on-phone/) and [Your voice profile](/using/voice-profile/). |
 | Clean-up & summaries | **Clean up new recordings**, **Default mode**, **Show first** and **AI on your server**. The last lists the model each AI task uses with a Local or Cloud mark, and says "AI isn't set up on your server" when none is set. See [AI models and providers](/admin/ai-models/). |
 | Recording | **Permissions** (Microphone, Notifications, Run in the background), **Start from the lock screen**, **Buttons and shortcuts**, **Lock-screen card** and **Haptics**, a light tap when you start, stop or pick something. See [Use it with the phone locked](/using/locked-phone/). |
-| Processing & upload | **When to transcribe**, **While the phone is locked**, **Only while charging**, **Upload audio**, **Use mobile data**, **Keep audio on phone** and **What leaves this phone**. See [Use it with the phone locked](/using/locked-phone/). |
+| Processing & upload | **When to transcribe**, **Start while recording**, **While the phone is locked**, **Only while charging**, **Upload audio**, **Use mobile data**, **Keep audio on phone** and **What leaves this phone**. See [Start while recording](#start-while-recording) and [Use it with the phone locked](/using/locked-phone/). |
 | Connections | **Connected agents** and **Webhooks**. Agents and webhooks are added and edited on the web. See [MCP for AI agents](/agents/mcp/) and [Webhooks](/admin/webhooks/). |
 | About & help | **Run setup again** and **Finish setting up** (see [First-run setup](/using/setup/)), **Guides**, **Send feedback**, the version, open-source licences and **Speech model credits**. |
 
@@ -219,7 +252,7 @@ The account card opens Account & server: the server, **This phone**, **Sign this
 
 ## Live updates
 
-While the app is open and you're signed in, it keeps a live connection to the server. When an admin approves you, the app moves on without a restart. When a phone is signed out on the web, the server ends its connection and the app returns to the sign-in screen. If you have a recording's clean-up open on the phone, it reloads when the server finishes changing it. Other recordings on the server don't update live on the phone. See [Live updates](/admin/live-updates/) if you run the server.
+While the app is open and you're signed in, it keeps a live connection to the server. When an admin approves you, the app moves on without a restart. When a phone is signed out on the web, the server ends its connection and the app returns to the sign-in screen. If you have a recording's clean-up open on the phone, it reloads when the server finishes changing it. The names of your own recordings update as described under [Bring audio in](#bring-audio-in). Nothing else on the server updates live on the phone. See [Live updates](/admin/live-updates/) if you run the server.
 
 ## Phones list on the web
 
