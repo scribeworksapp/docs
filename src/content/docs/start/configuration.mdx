@@ -23,7 +23,15 @@ A few rules apply to every variable on this page:
 | `SCRIBEWORKS_DB_CONNECTION` | unset | An Npgsql connection string, such as `Host=postgres;Port=5432;Database=scribeworks;Username=scribeworks;Password=replace-me`. Set, ScribeWorks uses Postgres 17 or later instead of SQLite, and keeps the cookie-signing keys in the database (the `DataProtectionKeys` table). Do not add `Multiplexing=true`. |
 | `SCRIBEWORKS_BLOB_S3_CONNECTION` | unset | Keeps audio in an S3-compatible bucket instead of a folder. Semicolon-separated `key=value` pairs: `bucket` (required), `serviceUrl` or `region`, `accessKey` and `secretKey` (both or neither), and optional `prefix`, `forcePathStyle` and `anonymous`. The bucket must already exist. |
 
-By default, put the database and the audio folder on the same local volume, as the example compose file does with `/data`. SQLite can corrupt its file on a network share (NFS, SMB, 9p). Keep that volume in your backups. [Database and audio storage](/admin/storage/) covers the Postgres and S3 setups in full.
+Backups are set up under Settings › Backups, not here. These change how they run (see [Backups and restore](/admin/backups/)):
+
+| Variable | Default | What it does |
+|---|---|---|
+| `SCRIBEWORKS_BACKUP_TEMP` | the system's temporary folder | Folder for a backup's temporary files. It must exist, with room for a few times the database and for your largest recording. |
+| `SCRIBEWORKS_BACKUP_PG_DUMP` | `pg_dump` on the PATH | Path of the `pg_dump` that backs up Postgres. The image has version 18. |
+| `SCRIBEWORKS_BACKUP_PASSPHRASE` | unset | Read only by the restore commands. The server ignores it. |
+
+By default, put the database and the audio folder on the same local volume, as the example compose file does with `/data`. SQLite can corrupt its file on a network share (NFS, SMB, 9p). Set up [backups](/admin/backups/) so that a lost disk doesn't lose it. [Database and audio storage](/admin/storage/) covers the Postgres and S3 setups in full.
 
 ## Sign-in and sign-up
 

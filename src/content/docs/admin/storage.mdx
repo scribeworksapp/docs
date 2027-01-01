@@ -18,7 +18,7 @@ You can switch the two independently. Postgres with a local audio folder works, 
 
 ## The default: SQLite and a folder
 
-The example compose file keeps both under `/data` on one volume. Back that volume up. Keep it on a local disk, because SQLite can corrupt its file on a network share (NFS, SMB, 9p).
+The example compose file keeps both under `/data` on one volume. Set up [backups](/admin/backups/) so that a lost disk doesn't lose it. Keep it on a local disk, because SQLite can corrupt its file on a network share (NFS, SMB, 9p).
 
 The file of pending events, `pending-events.jsonl`, is always written in the folder of `SCRIBEWORKS_DB_PATH`. See [Live updates](/admin/live-updates/).
 
