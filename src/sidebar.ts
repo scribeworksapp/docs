@@ -42,6 +42,7 @@ export const sidebar = [
       { label: 'Corrections and the export', link: '/admin/corrections/' },
       { label: 'Voice profiles and the law', link: '/admin/voice-profiles-law/' },
       { label: 'Database and audio storage', link: '/admin/storage/' },
+      { label: 'Backups and restore', link: '/admin/backups/' },
       { label: 'Live updates and scaling', link: '/admin/live-updates/' },
     ],
   },
